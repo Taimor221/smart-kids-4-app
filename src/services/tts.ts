@@ -1,3 +1,5 @@
+import { Capacitor } from '@capacitor/core';
+import { TextToSpeech } from '@capacitor-community/text-to-speech';
 import type { SpeechRate } from './storage';
 
 export interface SpeakOptions {
@@ -8,6 +10,7 @@ export interface SpeakOptions {
 }
 
 let activeTimers: number[] = [];
+let speechSeq = 0;
 
 function clearTimers(): void {
   for (const id of activeTimers) {
@@ -16,8 +19,22 @@ function clearTimers(): void {
   activeTimers = [];
 }
 
+function delay(ms: number): Promise<void> {
+  return new Promise((resolve) => {
+    const id = window.setTimeout(resolve, ms);
+    activeTimers.push(id);
+  });
+}
+
 export function stopSpeaking(): void {
+  speechSeq += 1;
   clearTimers();
+
+  if (Capacitor.isNativePlatform()) {
+    void TextToSpeech.stop().catch(() => {});
+    return;
+  }
+
   if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
     window.speechSynthesis.cancel();
   }
@@ -37,7 +54,7 @@ function pickEnglishVoice(): SpeechSynthesisVoice | null {
 
 /**
  * Tokenizes a sentence into word tokens while keeping character start offsets
- * so both Web Speech `onboundary` and Android WebView fallback highlighting stay in sync.
+ * so both Web Speech `onboundary` and native Android timed Karaoke highlighting stay in sync.
  */
 export function tokenizeWords(text: string): { word: string; start: number; end: number }[] {
   const regex = /\S+/g;
@@ -53,12 +70,77 @@ export function tokenizeWords(text: string): { word: string; start: number; end:
   return tokens;
 }
 
+function scheduleFallbackKaraoke(
+  tokens: { word: string; start: number; end: number }[],
+  rate: number,
+  seq: number,
+  onWordIndex: (wordIndex: number) => void,
+  shouldSkip?: () => boolean
+): void {
+  if (tokens.length === 0) return;
+  let elapsedMs = 0;
+  const baseMsPerChar = rate <= 0.8 ? 95 : 68;
+
+  tokens.forEach((tok, idx) => {
+    const timerId = window.setTimeout(() => {
+      if (seq !== speechSeq || shouldSkip?.()) return;
+      onWordIndex(idx);
+    }, elapsedMs);
+    activeTimers.push(timerId);
+    const cleanLen = Math.max(2, tok.word.replace(/[^a-zA-Z0-9]/g, '').length);
+    const pauseExtra = /[.,!?]$/.test(tok.word) ? 160 : 55;
+    elapsedMs += cleanLen * baseMsPerChar + pauseExtra;
+  });
+}
+
+async function speakNative(
+  text: string,
+  lang: string,
+  rate: SpeechRate,
+  tokens: { word: string; start: number; end: number }[],
+  seq: number,
+  options: SpeakOptions
+): Promise<void> {
+  try {
+    await TextToSpeech.stop().catch(() => {});
+    if (seq !== speechSeq) return;
+
+    if (options.onWordIndex && tokens.length > 0) {
+      options.onWordIndex(0);
+      scheduleFallbackKaraoke(tokens, rate, seq, options.onWordIndex);
+    }
+
+    await TextToSpeech.speak({
+      text,
+      lang,
+      rate,
+      pitch: 1.0,
+      volume: 1.0,
+      category: 'ambient',
+    });
+  } catch {
+    // Ignore native TTS interruption or playback errors gracefully
+  } finally {
+    if (seq === speechSeq) {
+      clearTimers();
+      options.onWordIndex?.(-1);
+      options.onEnd?.();
+    }
+  }
+}
+
 export function speakText(text: string, options: SpeakOptions = {}): void {
   stopSpeaking();
+  const seq = speechSeq;
 
-  const rate = options.rate ?? 1.0;
+  const rate: SpeechRate = options.rate ?? 1.0;
   const lang = options.lang ?? 'en-US';
   const tokens = tokenizeWords(text);
+
+  if (Capacitor.isNativePlatform()) {
+    void speakNative(text, lang, rate, tokens, seq, options);
+    return;
+  }
 
   if (typeof window === 'undefined' || !('speechSynthesis' in window)) {
     options.onEnd?.();
@@ -77,34 +159,22 @@ export function speakText(text: string, options: SpeakOptions = {}): void {
 
   let nativeBoundaryFired = false;
 
-  // Fallback karaoke scheduler for Android WebView where `onboundary` may not fire
-  const scheduleFallbackHighlight = () => {
-    if (!options.onWordIndex || tokens.length === 0) return;
-    let elapsedMs = 0;
-    const baseMsPerChar = rate <= 0.8 ? 95 : 68;
-
-    tokens.forEach((tok, idx) => {
-      const timerId = window.setTimeout(() => {
-        if (!nativeBoundaryFired) {
-          options.onWordIndex?.(idx);
-        }
-      }, elapsedMs);
-      activeTimers.push(timerId);
-      const cleanLen = Math.max(2, tok.word.replace(/[^a-zA-Z0-9]/g, '').length);
-      const pauseExtra = /[.,!?]$/.test(tok.word) ? 160 : 55;
-      elapsedMs += cleanLen * baseMsPerChar + pauseExtra;
-    });
-  };
-
   utterance.onstart = () => {
+    if (seq !== speechSeq) return;
     if (options.onWordIndex && tokens.length > 0) {
       options.onWordIndex(0);
-      scheduleFallbackHighlight();
+      scheduleFallbackKaraoke(
+        tokens,
+        rate,
+        seq,
+        options.onWordIndex,
+        () => nativeBoundaryFired
+      );
     }
   };
 
   utterance.onboundary = (event) => {
-    if (!options.onWordIndex || event.name !== 'word') return;
+    if (seq !== speechSeq || !options.onWordIndex || event.name !== 'word') return;
     nativeBoundaryFired = true;
     clearTimers();
     const charIndex = event.charIndex;
@@ -117,18 +187,78 @@ export function speakText(text: string, options: SpeakOptions = {}): void {
   };
 
   utterance.onend = () => {
+    if (seq !== speechSeq) return;
     clearTimers();
     options.onWordIndex?.(-1);
     options.onEnd?.();
   };
 
   utterance.onerror = () => {
+    if (seq !== speechSeq) return;
     clearTimers();
     options.onWordIndex?.(-1);
     options.onEnd?.();
   };
 
   window.speechSynthesis.speak(utterance);
+}
+
+async function speakPhonicsBlendNative(
+  onset: string,
+  rime: string,
+  fullWord: string,
+  rate: SpeechRate,
+  seq: number,
+  onStep?: (step: 'onset' | 'rime' | 'word' | 'idle') => void
+): Promise<void> {
+  try {
+    await TextToSpeech.stop().catch(() => {});
+    if (seq !== speechSeq) return;
+
+    onStep?.('onset');
+    await TextToSpeech.speak({
+      text: onset,
+      lang: 'en-US',
+      rate: Math.max(0.65, rate - 0.15),
+      pitch: 1.0,
+      volume: 1.0,
+      category: 'ambient',
+    });
+    if (seq !== speechSeq) return;
+
+    await delay(220);
+    if (seq !== speechSeq) return;
+
+    onStep?.('rime');
+    await TextToSpeech.speak({
+      text: rime,
+      lang: 'en-US',
+      rate: Math.max(0.7, rate - 0.1),
+      pitch: 1.0,
+      volume: 1.0,
+      category: 'ambient',
+    });
+    if (seq !== speechSeq) return;
+
+    await delay(260);
+    if (seq !== speechSeq) return;
+
+    onStep?.('word');
+    await TextToSpeech.speak({
+      text: fullWord,
+      lang: 'en-US',
+      rate,
+      pitch: 1.0,
+      volume: 1.0,
+      category: 'ambient',
+    });
+  } catch {
+    // Ignore interruption errors
+  } finally {
+    if (seq === speechSeq) {
+      onStep?.('idle');
+    }
+  }
 }
 
 /**
@@ -142,6 +272,13 @@ export function speakPhonicsBlend(
   onStep?: (step: 'onset' | 'rime' | 'word' | 'idle') => void
 ): void {
   stopSpeaking();
+  const seq = speechSeq;
+
+  if (Capacitor.isNativePlatform()) {
+    void speakPhonicsBlendNative(onset, rime, fullWord, rate, seq, onStep);
+    return;
+  }
+
   if (typeof window === 'undefined' || !('speechSynthesis' in window)) return;
 
   const voice = pickEnglishVoice();
@@ -158,25 +295,37 @@ export function speakPhonicsBlend(
   const uRime = makeUtterance(rime, Math.max(0.7, rate - 0.1));
   const uWord = makeUtterance(fullWord, rate);
 
-  uOnset.onstart = () => onStep?.('onset');
+  uOnset.onstart = () => {
+    if (seq === speechSeq) onStep?.('onset');
+  };
   uOnset.onend = () => {
+    if (seq !== speechSeq) return;
     const t = window.setTimeout(() => {
-      window.speechSynthesis.speak(uRime);
+      if (seq === speechSeq) window.speechSynthesis.speak(uRime);
     }, 220);
     activeTimers.push(t);
   };
 
-  uRime.onstart = () => onStep?.('rime');
+  uRime.onstart = () => {
+    if (seq === speechSeq) onStep?.('rime');
+  };
   uRime.onend = () => {
+    if (seq !== speechSeq) return;
     const t = window.setTimeout(() => {
-      window.speechSynthesis.speak(uWord);
+      if (seq === speechSeq) window.speechSynthesis.speak(uWord);
     }, 260);
     activeTimers.push(t);
   };
 
-  uWord.onstart = () => onStep?.('word');
-  uWord.onend = () => onStep?.('idle');
-  uWord.onerror = () => onStep?.('idle');
+  uWord.onstart = () => {
+    if (seq === speechSeq) onStep?.('word');
+  };
+  uWord.onend = () => {
+    if (seq === speechSeq) onStep?.('idle');
+  };
+  uWord.onerror = () => {
+    if (seq === speechSeq) onStep?.('idle');
+  };
 
   window.speechSynthesis.speak(uOnset);
 }
