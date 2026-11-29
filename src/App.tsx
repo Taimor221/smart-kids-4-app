@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useMemo } from 'react';
 import {
   Settings,
   Camera,
@@ -16,7 +16,7 @@ import {
   ArrowLeft,
 } from 'lucide-react';
 import { ALL_UNITS, getUnitById } from './data/units';
-import type { StationId } from './types/curriculum';
+import type { StationId, UnitData } from './types/curriculum';
 import {
   getProgressMap,
   getStoredSpeechRate,
@@ -47,71 +47,81 @@ interface StationMeta {
   icon: typeof BookOpen;
 }
 
-const STATIONS: StationMeta[] = [
-  {
-    id: 'foundations',
-    number: 1,
-    titleAr: 'بطاقة التأسيس',
-    titleEn: 'Foundations Bridge',
-    durationAr: '3 دقائق',
-    descAr: 'ضمائر الفاعل (I, he, she, they)، والفرق بين a / an، والجمع بـ s.',
-    icon: BookOpen,
-  },
-  {
-    id: 'conversation',
-    number: 2,
-    titleAr: 'المحادثة التفاعلية',
-    titleEn: 'Conversation',
-    durationAr: '4 دقائق',
-    descAr: 'حوار الوحدة سطراً بسطر مع تظليل الكلمات ووضع تبادل الأدوار.',
-    icon: MessageCircle,
-  },
-  {
-    id: 'vocabs',
-    number: 3,
-    titleAr: 'المفردات والأفعال',
-    titleEn: 'Vocabs & Actions',
-    durationAr: '5 دقائق',
-    descAr: '6 مهن و6 أفعال ببطاقات صوتية ومطابقة بالسحب والإفلات.',
-    icon: Briefcase,
-  },
-  {
-    id: 'phonics',
-    number: 4,
-    titleAr: 'الصوتيات',
-    titleEn: 'Phonics (fl / cl / bl)',
-    durationAr: '4 دقائق',
-    descAr: 'بطاقات دمج الأصوات الساكنة وقراءة الكلمات مقطعياً باللمس.',
-    icon: Layers,
-  },
-  {
-    id: 'grammar',
-    number: 5,
-    titleAr: 'مختبر القواعد',
-    titleEn: 'Grammar Lab',
-    durationAr: '5 دقائق',
-    descAr: 'تركيب جمل أفعال الكينونة (am / is / are) والنفي بـ not.',
-    icon: Puzzle,
-  },
-  {
-    id: 'reading',
-    number: 6,
-    titleAr: 'القصة المصورة',
-    titleEn: 'The Peacock and the Crane',
-    durationAr: '4 دقائق',
-    descAr: 'قراءة القصة جملة تلو الأخرى مع مسطرة قراءة ومعنى فوري لكل كلمة.',
-    icon: BookOpenText,
-  },
-  {
-    id: 'review',
-    number: 7,
-    titleAr: 'المراجعة والواجب',
-    titleEn: 'Link & Review',
-    durationAr: '4 دقائق',
-    descAr: '5 أسئلة مراجعة شاملة للوحدة الأولى مع كاميرا الواجبات.',
-    icon: ClipboardCheck,
-  },
-];
+function buildStationsForUnit(unit: UnitData): StationMeta[] {
+  const blendsLabel = unit.phonics
+    ? unit.phonics.blends
+        .map((b) => (b.position === 'end' ? `-${b.blend}` : b.blend))
+        .join(' / ')
+    : 'Phonics';
+
+  return [
+    {
+      id: 'foundations',
+      number: 1,
+      titleAr: 'بطاقة التأسيس',
+      titleEn: 'Foundations Bridge',
+      durationAr: '3 دقائق',
+      descAr:
+        unit.foundationsDescAr ??
+        'تمهيد بصري سريع وسؤال تطبيقي لربط أساسيات الوحدة.',
+      icon: BookOpen,
+    },
+    {
+      id: 'conversation',
+      number: 2,
+      titleAr: 'المحادثة التفاعلية',
+      titleEn: 'Conversation',
+      durationAr: '4 دقائق',
+      descAr: 'حوار الوحدة سطراً بسطر مع تظليل الكلمات ووضع تبادل الأدوار.',
+      icon: MessageCircle,
+    },
+    {
+      id: 'vocabs',
+      number: 3,
+      titleAr: 'المفردات والأفعال',
+      titleEn: 'Vocabs & Actions',
+      durationAr: '5 دقائق',
+      descAr: `${unit.vocabs?.vocabLabelAr ?? 'بطاقات المفردات'} والأفعال بمطابقة صوتية وسحب وإفلات.`,
+      icon: Briefcase,
+    },
+    {
+      id: 'phonics',
+      number: 4,
+      titleAr: 'الصوتيات',
+      titleEn: `Phonics (${blendsLabel})`,
+      durationAr: '4 دقائق',
+      descAr: unit.phonics?.titleAr ?? 'بطاقات دمج الأصوات وقراءة الكلمات مقطعياً باللمس.',
+      icon: Layers,
+    },
+    {
+      id: 'grammar',
+      number: 5,
+      titleAr: 'مختبر القواعد',
+      titleEn: unit.grammar?.titleEn ?? 'Grammar Lab',
+      durationAr: '5 دقائق',
+      descAr: unit.grammar?.titleAr ?? 'تركيب الجمل بالسحب والإفلات مع نطق كل كلمة.',
+      icon: Puzzle,
+    },
+    {
+      id: 'reading',
+      number: 6,
+      titleAr: 'القصة المصورة',
+      titleEn: unit.reading?.titleEn ?? 'Reading',
+      durationAr: '4 دقائق',
+      descAr: `قراءة قصة «${unit.reading?.titleAr ?? 'القصة'}» جملة تلو الأخرى مع مسطرة قراءة ومعنى فوري لكل كلمة.`,
+      icon: BookOpenText,
+    },
+    {
+      id: 'review',
+      number: 7,
+      titleAr: 'المراجعة والواجب',
+      titleEn: 'Link & Review',
+      durationAr: '4 دقائق',
+      descAr: `5 أسئلة مراجعة شاملة لوحدة «${unit.titleAr}» مع كاميرا الواجبات.`,
+      icon: ClipboardCheck,
+    },
+  ];
+}
 
 export default function App() {
   const [selectedUnitId, setSelectedUnitId] = useState<string | null>(null);
@@ -122,6 +132,10 @@ export default function App() {
   const [cameraTutorOpen, setCameraTutorOpen] = useState(false);
 
   const selectedUnit = selectedUnitId ? getUnitById(selectedUnitId) : null;
+  const stationsForUnit = useMemo(
+    () => (selectedUnit ? buildStationsForUnit(selectedUnit) : []),
+    [selectedUnit]
+  );
 
   const toggleSpeechRate = () => {
     const next: SpeechRate = speechRate === 1.0 ? 0.75 : 1.0;
@@ -171,6 +185,7 @@ export default function App() {
         {activeStation === 'vocabs' && selectedUnit.vocabs && (
           <VocabsActionsStation
             items={selectedUnit.vocabs.items}
+            vocabLabelAr={selectedUnit.vocabs.vocabLabelAr}
             languagePatterns={selectedUnit.vocabs.languagePatterns}
             speechRate={speechRate}
             onToggleRate={toggleSpeechRate}
@@ -192,6 +207,8 @@ export default function App() {
 
         {activeStation === 'grammar' && selectedUnit.grammar && (
           <GrammarLabStation
+            titleEn={selectedUnit.grammar.titleEn}
+            titleAr={selectedUnit.grammar.titleAr}
             rules={selectedUnit.grammar.rules}
             tasks={selectedUnit.grammar.tasks}
             speechRate={speechRate}
@@ -218,6 +235,8 @@ export default function App() {
 
         {activeStation === 'review' && selectedUnit.review && (
           <ReviewStation
+            unitTitleEn={selectedUnit.titleEn}
+            unitTitleAr={selectedUnit.titleAr}
             questions={selectedUnit.review.questions}
             speechRate={speechRate}
             onToggleRate={toggleSpeechRate}
@@ -243,14 +262,12 @@ export default function App() {
     );
   }
 
-  // --- MAIN SHELL (HOME OR UNIT MAP) ---
   const completedInUnit = selectedUnit
     ? progress[selectedUnit.id]?.completedStations ?? []
     : [];
 
   return (
     <div className="min-h-screen bg-[#FAF9F6] text-[#1F2937] flex flex-col">
-      {/* Calm Top Navigation */}
       <header className="sticky top-0 z-20 bg-[#FAF9F6]/95 backdrop-blur-sm border-b border-[#E7E5DF] safe-top">
         <div className="max-w-3xl mx-auto px-4 py-3.5 flex items-center justify-between gap-3">
           {selectedUnit ? (
@@ -315,18 +332,16 @@ export default function App() {
         </div>
       </header>
 
-      <main className="flex-1 w-full max-w-3xl mx-auto px-4 py-6 pb-24 space-y-6">
+      <main className="flex-1 w-full max-w-3xl mx-auto px-4 py-6 pb-20 space-y-6">
         {!selectedUnit ? (
           <>
-            {/* Intro Banner */}
             <section className="bg-white border border-[#E5E2DC] rounded-3xl p-6 space-y-2">
-              <h2 className="text-xl font-bold text-[#1F2937]">خطة المنهج الدراسي</h2>
+              <h2 className="text-xl font-bold text-[#1F2937]">خطة المنهج الدراسي الكاملة</h2>
               <p className="text-sm text-[#4B5563] leading-relaxed">
-                اختاري وحدة للبدء. كل محطة مصممة لتركيز هادئ لمدة 3 إلى 5 دقائق دون مؤقتات ضاغطة.
+                جميع الوحدات الست مفعّلة بالكامل. اختاري وحدة للبدء بتركيز هادئ لمدة 3 إلى 5 دقائق لكل محطة دون مؤقتات ضاغطة.
               </p>
             </section>
 
-            {/* 6 Units Grid */}
             <section className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {ALL_UNITS.map((unit) => {
                 const isActive = unit.status === 'active';
@@ -379,7 +394,7 @@ export default function App() {
                     </div>
 
                     <div className="w-full pt-3 border-t border-[#E7E5DF] flex items-center justify-between text-xs">
-                      <span className="font-en text-[#6B7280] truncate max-w-[72%]">
+                      <span className="font-en text-[#6B7280] truncate max-w-[70%]">
                         {unit.syllabusPreview.grammar}
                       </span>
                       {isActive && (
@@ -396,7 +411,6 @@ export default function App() {
           </>
         ) : (
           <>
-            {/* Unit Header */}
             <section className="bg-white border border-[#E5E2DC] rounded-3xl p-6 space-y-4">
               <div className="flex items-center justify-between flex-wrap gap-2">
                 <div>
@@ -413,9 +427,8 @@ export default function App() {
                 </span>
               </div>
 
-              {/* Clean segmented unit progress bar */}
               <div className="grid grid-cols-7 gap-2" aria-label="تقدم الوحدة">
-                {STATIONS.map((s) => {
+                {stationsForUnit.map((s) => {
                   const done = completedInUnit.includes(s.id);
                   return (
                     <div
@@ -429,9 +442,8 @@ export default function App() {
               </div>
             </section>
 
-            {/* 7 Stations List */}
             <section className="space-y-3">
-              {STATIONS.map((station) => {
+              {stationsForUnit.map((station) => {
                 const Icon = station.icon;
                 const isDone = completedInUnit.includes(station.id);
 

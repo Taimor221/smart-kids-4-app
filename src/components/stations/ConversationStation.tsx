@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useMemo } from 'react';
 import { Volume2, Users, ArrowLeft, Repeat, Eye, EyeOff } from 'lucide-react';
 import type { ConversationLine } from '../../types/curriculum';
 import type { SpeechRate } from '../../services/storage';
@@ -6,6 +6,7 @@ import { speakText, stopSpeaking } from '../../services/tts';
 import { StationShell } from '../ui/StationShell';
 import { KaraokeText } from '../ui/KaraokeText';
 import { StationCompleteCard } from '../ui/StationCompleteCard';
+import { StoryImage } from '../ui/StoryImage';
 
 interface Props {
   sceneImage: string;
@@ -24,17 +25,28 @@ export function ConversationStation({
   onComplete,
   onExit,
 }: Props) {
-  // Steps 0..lines.length-1 = Listen mode line-by-line
-  // Step lines.length = Roleplay intro/practice through all lines
+  const speakers = useMemo(() => {
+    const map = new Map<string, string>();
+    for (const line of lines) {
+      if (!map.has(line.speaker)) {
+        map.set(line.speaker, line.speakerAr);
+      }
+    }
+    return Array.from(map.entries()).map(([speaker, speakerAr]) => ({ speaker, speakerAr }));
+  }, [lines]);
+
+  const defaultLearner =
+    lines.find((l) => l.role === 'learner')?.speaker ?? speakers[0]?.speaker ?? 'Speaker 1';
+
   const totalSteps = lines.length + 1;
   const [step, setStep] = useState(0);
   const [activeWordIndex, setActiveWordIndex] = useState(-1);
   const [showArabic, setShowArabic] = useState(false);
 
-  // Roleplay state
   const [roleplayIndex, setRoleplayIndex] = useState(0);
-  const [userSpeaker, setUserSpeaker] = useState<'Daughter' | 'Mom'>('Daughter');
+  const [userSpeaker, setUserSpeaker] = useState<string>(defaultLearner);
   const [isSpeaking, setIsSpeaking] = useState(false);
+  const [popCount, setPopCount] = useState(0);
   const [finished, setFinished] = useState(false);
 
   const isRoleplay = step === lines.length;
@@ -44,6 +56,7 @@ export function ConversationStation({
 
   const playLine = (text: string) => {
     setIsSpeaking(true);
+    setPopCount((c) => c + 1);
     speakText(text, {
       rate: speechRate,
       onWordIndex: (idx) => setActiveWordIndex(idx),
@@ -54,7 +67,6 @@ export function ConversationStation({
     });
   };
 
-  // In roleplay mode, automatically speak the partner's line when entering it
   useEffect(() => {
     if (!isRoleplay || finished || !activeLine) return;
     if (activeLine.speaker !== userSpeaker) {
@@ -84,6 +96,14 @@ export function ConversationStation({
     }
   };
 
+  const swapSpeaker = () => {
+    if (speakers.length < 2) return;
+    stopSpeaking();
+    const other = speakers.find((s) => s.speaker !== userSpeaker) ?? speakers[0];
+    setUserSpeaker(other.speaker);
+    setRoleplayIndex(0);
+  };
+
   if (finished) {
     return (
       <StationShell
@@ -104,6 +124,7 @@ export function ConversationStation({
   }
 
   const isUserTurn = isRoleplay && activeLine.speaker === userSpeaker;
+  const userSpeakerAr = speakers.find((s) => s.speaker === userSpeaker)?.speakerAr ?? userSpeaker;
 
   return (
     <StationShell
@@ -115,39 +136,34 @@ export function ConversationStation({
       onExit={onExit}
     >
       <div className="bg-white border border-[#E5E2DC] rounded-3xl p-6 sm:p-8 shadow-xs space-y-6">
-        {/* Mode header */}
         <div className="flex items-center justify-between gap-2 flex-wrap">
           <span className="inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1 rounded-full bg-[#CCFBF1] text-[#115E59]">
             {isRoleplay ? <Users className="w-3.5 h-3.5" /> : <Volume2 className="w-3.5 h-3.5" />}
             <span>{isRoleplay ? 'وضع تبادل الأدوار' : 'الاستماع سطراً بسطر'}</span>
           </span>
 
-          {isRoleplay && (
+          {isRoleplay && speakers.length >= 2 && (
             <button
               type="button"
-              onClick={() => {
-                stopSpeaking();
-                setUserSpeaker((prev) => (prev === 'Daughter' ? 'Mom' : 'Daughter'));
-                setRoleplayIndex(0);
-              }}
+              onClick={swapSpeaker}
               className="inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1.5 rounded-xl bg-[#F3F1EC] text-[#374151] hover:bg-[#E7E5DF] transition"
             >
               <Repeat className="w-3.5 h-3.5" />
-              <span>دورك: {userSpeaker === 'Daughter' ? 'الابنة' : 'الأم'} (تبديل)</span>
+              <span>دورك: {userSpeakerAr} (تبديل)</span>
             </button>
           )}
         </div>
 
-        {/* Calm scene illustration */}
         <div className="flex justify-center">
-          <img
+          <StoryImage
             src={sceneImage}
             alt="Conversation scene"
-            className="w-56 h-40 object-contain rounded-2xl"
+            popTrigger={popCount}
+            onClick={() => playLine(activeLine.textEn)}
+            className="w-52 h-52 object-contain rounded-2xl"
           />
         </div>
 
-        {/* Focused single sentence card */}
         <div
           className={`p-5 rounded-2xl border-2 space-y-4 transition ${
             isUserTurn
@@ -155,7 +171,7 @@ export function ConversationStation({
               : 'bg-[#FAF9F6] border-[#E7E5DF]'
           }`}
         >
-          <div className="flex items-center justify-between">
+          <div className="flex items-center justify-between gap-2 flex-wrap">
             <span className="text-sm font-bold text-[#0F766E]">
               {activeLine.speakerAr} ({activeLine.speaker})
             </span>
@@ -179,7 +195,6 @@ export function ConversationStation({
           )}
         </div>
 
-        {/* Controls */}
         <div className="flex flex-wrap items-center gap-3">
           <button
             type="button"

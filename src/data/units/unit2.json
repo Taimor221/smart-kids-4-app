@@ -3,11 +3,519 @@
   "number": 2,
   "titleEn": "Occupations 2",
   "titleAr": "المهن ٢",
-  "subtitleAr": "أسئلة نعم ولا باستخدام (Is / Are) ومهن جديدة",
-  "status": "coming_soon",
+  "subtitleAr": "أسئلة نعم ولا بقلب الفاعل والفعل (Is / Are) والاختصارات (isn't / aren't)",
+  "status": "active",
+  "foundationsDescAr": "قلب الفاعل والفعل لتكوين السؤال (Is she? / Are they?) والاختصارات isn't و aren't.",
   "syllabusPreview": {
     "vocabs": ["a dentist", "a cook", "a mechanic", "a singer", "a farmer", "a policeman"],
     "grammar": "Be: Yes / No Questions & Short Answers",
     "reading": "The Wolf and the Goat"
+  },
+  "foundations": [
+    {
+      "id": "u2-f1",
+      "titleAr": "قلب الفاعل والفعل لتكوين سؤال (المفرد)",
+      "ruleEn": "She is a dentist.  →  Is she a dentist?",
+      "explanationAr": "لتحويل الجملة إلى سؤال معناه (هل)، نبدّل مكان الكلمتين الأوليين: نضع Is قبل He أو She أو It.",
+      "examples": [
+        { "en": "He is a farmer. → Is he a farmer?", "ar": "هل هو مزارع؟", "highlight": "Is he" },
+        { "en": "She is a singer. → Is she a singer?", "ar": "هل هي مغنية؟", "highlight": "Is she" }
+      ],
+      "quickCheck": {
+        "promptAr": "اختاري بداية السؤال الصحيحة لمفرد (طبيبة أسنان):",
+        "sentenceBefore": "",
+        "sentenceAfter": "she a dentist?",
+        "options": ["Is", "Are", "Am"],
+        "correctAnswer": "Is",
+        "hintAr": "مع الضمير المفرد she نبدأ السؤال بـ Is.",
+        "speakFull": "Is she a dentist?"
+      }
+    },
+    {
+      "id": "u2-f2",
+      "titleAr": "تكوين السؤال للجمع وضمير المخاطب (Are)",
+      "ruleEn": "They are cooks.  →  Are they cooks?",
+      "explanationAr": "مع ضمائر الجمع They و You نضع Are في بداية السؤال.",
+      "examples": [
+        { "en": "Are they mechanics?", "ar": "هل هم ميكانيكيون؟", "highlight": "Are they" },
+        { "en": "Are you a policeman?", "ar": "هل أنت شرطي؟", "highlight": "Are you" }
+      ],
+      "quickCheck": {
+        "promptAr": "اختاري الفعل الصحيح في بداية السؤال للجمع:",
+        "sentenceBefore": "",
+        "sentenceAfter": "they cooks?",
+        "options": ["Is", "Are", "Am"],
+        "correctAnswer": "Are",
+        "hintAr": "الضمير they للجمع، لذلك يبدأ السؤال بـ Are.",
+        "speakFull": "Are they cooks?"
+      }
+    },
+    {
+      "id": "u2-f3",
+      "titleAr": "الاختصارات في النفي (isn't / aren't)",
+      "ruleEn": "is not = isn't  |  are not = aren't",
+      "explanationAr": "نختصر is not لتصبح isn't، ونختصر are not لتصبح aren't في الإجابات القصيرة المنفية.",
+      "examples": [
+        { "en": "No, he isn't.", "ar": "لا، ليس كذلك (مفرد).", "highlight": "isn't" },
+        { "en": "No, they aren't.", "ar": "لا، ليسوا كذلك (جمع).", "highlight": "aren't" }
+      ],
+      "quickCheck": {
+        "promptAr": "اختاري الاختصار الصحيح للنفي مع المفرد (he):",
+        "sentenceBefore": "No, he",
+        "sentenceAfter": ".",
+        "options": ["isn't", "aren't", "am not"],
+        "correctAnswer": "isn't",
+        "hintAr": "الضمير he يأخذ is، واختصار is not هو isn't.",
+        "speakFull": "No, he isn't."
+      }
+    },
+    {
+      "id": "u2-f4",
+      "titleAr": "الإجابة القصيرة المثبتة (بدون اختصار)",
+      "ruleEn": "Yes, she is.  (NOT Yes, she's.)",
+      "explanationAr": "تنبيه مهم من الكتاب: في الإجابة القصيرة بـ Yes نكتب الفعل كاملاً بدون اختصار.",
+      "examples": [
+        { "en": "Yes, I am.", "ar": "نعم، أنا كذلك.", "highlight": "I am" },
+        { "en": "Yes, she is.", "ar": "نعم، هي كذلك.", "highlight": "she is" },
+        { "en": "Yes, they are.", "ar": "نعم، هم كذلك.", "highlight": "they are" }
+      ],
+      "quickCheck": {
+        "promptAr": "اختاري الإجابة القصيرة المثبتة الصحيحة لسؤال (Are they singers?):",
+        "sentenceBefore": "",
+        "sentenceAfter": "",
+        "options": ["Yes, they are.", "Yes, they're.", "Yes, they is."],
+        "correctAnswer": "Yes, they are.",
+        "hintAr": "في الإجابة المثبتة القصيرة لا نستخدم الاختصار، نكتب Yes, they are.",
+        "speakFull": "Yes, they are."
+      }
+    }
+  ],
+  "conversation": {
+    "titleEn": "Listen and Repeat",
+    "sceneImage": "./assets/unit2/conversation_phone.webp",
+    "lines": [
+      {
+        "id": "u2-c1",
+        "speaker": "Friend",
+        "speakerAr": "الصديق",
+        "role": "learner",
+        "textEn": "Aref, would you like to go shopping with me?",
+        "meaningAr": "عارف، هل تود أن تذهب للتسوق معي؟"
+      },
+      {
+        "id": "u2-c2",
+        "speaker": "Aref",
+        "speakerAr": "عارف",
+        "role": "partner",
+        "textEn": "Yes. That would be nice.",
+        "meaningAr": "نعم، سيكون ذلك لطيفاً."
+      },
+      {
+        "id": "u2-c3",
+        "speaker": "Aref",
+        "speakerAr": "عارف",
+        "role": "partner",
+        "textEn": "When do you want to go?",
+        "meaningAr": "متى تريد أن نذهب؟"
+      },
+      {
+        "id": "u2-c4",
+        "speaker": "Friend",
+        "speakerAr": "الصديق",
+        "role": "learner",
+        "textEn": "Is today OK?",
+        "meaningAr": "هل اليوم مناسب؟"
+      },
+      {
+        "id": "u2-c5",
+        "speaker": "Aref",
+        "speakerAr": "عارف",
+        "role": "partner",
+        "textEn": "Sorry, I can't go today.",
+        "meaningAr": "آسف، لا أستطيع الذهاب اليوم."
+      }
+    ]
+  },
+  "vocabs": {
+    "vocabLabelAr": "بطاقات المهن الجديدة",
+    "languagePatterns": [
+      {
+        "questionEn": "Is he a student?",
+        "answerEn": "Yes, he is. / No, he isn't.",
+        "noteAr": "للسؤال بـ هل عن شخص مفرد نبدأ بـ Is."
+      },
+      {
+        "questionEn": "Are they students?",
+        "answerEn": "Yes, they are. / No, they aren't.",
+        "noteAr": "للسؤال بـ هل عن مجموعة نبدأ بـ Are."
+      }
+    ],
+    "items": [
+      {
+        "id": "u2-v-dentist",
+        "category": "vocab",
+        "wordEn": "a dentist",
+        "article": "a",
+        "pluralEn": "dentists",
+        "meaningAr": "طبيب / طبيبة أسنان",
+        "exampleEn": "Is she a dentist? Yes, she is.",
+        "image": "./assets/unit2/dentist.webp"
+      },
+      {
+        "id": "u2-v-cook",
+        "category": "vocab",
+        "wordEn": "a cook",
+        "article": "a",
+        "pluralEn": "cooks",
+        "meaningAr": "طبّاخ / طبّاخة",
+        "exampleEn": "We are cooks.",
+        "image": "./assets/unit2/cook.webp"
+      },
+      {
+        "id": "u2-v-mechanic",
+        "category": "vocab",
+        "wordEn": "a mechanic",
+        "article": "a",
+        "pluralEn": "mechanics",
+        "meaningAr": "ميكانيكي سيارات",
+        "exampleEn": "Are they mechanics? Yes, they are.",
+        "image": "./assets/unit2/mechanic.webp"
+      },
+      {
+        "id": "u2-v-singer",
+        "category": "vocab",
+        "wordEn": "a singer",
+        "article": "a",
+        "pluralEn": "singers",
+        "meaningAr": "مغنّي / مغنّية",
+        "exampleEn": "Is she a singer? Yes, she is.",
+        "image": "./assets/unit2/singer.webp"
+      },
+      {
+        "id": "u2-v-farmer",
+        "category": "vocab",
+        "wordEn": "a farmer",
+        "article": "a",
+        "pluralEn": "farmers",
+        "meaningAr": "مزارع",
+        "exampleEn": "Is he a farmer? Yes, he is.",
+        "image": "./assets/unit2/farmer.webp"
+      },
+      {
+        "id": "u2-v-policeman",
+        "category": "vocab",
+        "wordEn": "a policeman",
+        "article": "a",
+        "pluralEn": "policemen",
+        "meaningAr": "شرطي",
+        "exampleEn": "Are you a policeman? Yes, I am.",
+        "image": "./assets/unit2/policeman.webp"
+      },
+      {
+        "id": "u2-a-bathe",
+        "category": "action",
+        "wordEn": "bathe",
+        "meaningAr": "يستحم",
+        "exampleEn": "Children bathe in warm water.",
+        "image": "./assets/unit2/bathe.webp"
+      },
+      {
+        "id": "u2-a-brush",
+        "category": "action",
+        "wordEn": "brush",
+        "meaningAr": "يفرّش أسنانه",
+        "exampleEn": "I brush my teeth every day.",
+        "image": "./assets/unit2/brush.webp"
+      },
+      {
+        "id": "u2-a-comb",
+        "category": "action",
+        "wordEn": "comb",
+        "meaningAr": "يمشّط شعره",
+        "exampleEn": "She can comb her hair.",
+        "image": "./assets/unit2/comb.webp"
+      },
+      {
+        "id": "u2-a-shave",
+        "category": "action",
+        "wordEn": "shave",
+        "meaningAr": "يحلق ذقنه",
+        "exampleEn": "He can shave in the morning.",
+        "image": "./assets/unit2/shave.webp"
+      },
+      {
+        "id": "u2-a-sweep",
+        "category": "action",
+        "wordEn": "sweep",
+        "meaningAr": "يكنس بالمكنسة",
+        "exampleEn": "They sweep the floor.",
+        "image": "./assets/unit2/sweep.webp"
+      },
+      {
+        "id": "u2-a-mop",
+        "category": "action",
+        "wordEn": "mop",
+        "meaningAr": "يمسح الأرضية بالممسحة",
+        "exampleEn": "He helps mop the floor.",
+        "image": "./assets/unit2/mop.webp"
+      }
+    ]
+  },
+  "phonics": {
+    "titleAr": "دمج الأصوات الساكنة: br / cr / fr",
+    "blends": [
+      { "blend": "br", "soundHintAr": "ينطق /b/ ثم /r/ متصلين بسلاسة", "position": "start" },
+      { "blend": "cr", "soundHintAr": "ينطق /k/ ثم /r/ متصلين بسلاسة", "position": "start" },
+      { "blend": "fr", "soundHintAr": "ينطق /f/ ثم /r/ متصلين بسلاسة", "position": "start" }
+    ],
+    "words": [
+      { "id": "u2-p-bride", "blend": "br", "onset": "br", "rime": "ide", "wordEn": "bride", "meaningAr": "عروس", "image": "./assets/unit2/bride.webp" },
+      { "id": "u2-p-brake", "blend": "br", "onset": "br", "rime": "ake", "wordEn": "brake", "meaningAr": "مكبح / فرامل", "image": "./assets/unit2/brake.webp" },
+      { "id": "u2-p-brave", "blend": "br", "onset": "br", "rime": "ave", "wordEn": "brave", "meaningAr": "شجاع", "image": "./assets/unit2/brave.webp" },
+      { "id": "u2-p-brick", "blend": "br", "onset": "br", "rime": "ick", "wordEn": "brick", "meaningAr": "طوبة بناء", "image": "./assets/unit2/brick.webp" },
+      { "id": "u2-p-crab", "blend": "cr", "onset": "cr", "rime": "ab", "wordEn": "crab", "meaningAr": "سلطعون", "image": "./assets/unit2/crab.webp" },
+      { "id": "u2-p-crack", "blend": "cr", "onset": "cr", "rime": "ack", "wordEn": "crack", "meaningAr": "شق / صدع", "image": "./assets/unit2/crack.webp" },
+      { "id": "u2-p-crane", "blend": "cr", "onset": "cr", "rime": "ane", "wordEn": "crane", "meaningAr": "رافعة بناء", "image": "./assets/unit2/crane.webp" },
+      { "id": "u2-p-crib", "blend": "cr", "onset": "cr", "rime": "ib", "wordEn": "crib", "meaningAr": "سرير رضيع", "image": "./assets/unit2/crib.webp" },
+      { "id": "u2-p-frog", "blend": "fr", "onset": "fr", "rime": "og", "wordEn": "frog", "meaningAr": "ضفدع", "image": "./assets/unit2/frog.webp" },
+      { "id": "u2-p-frame", "blend": "fr", "onset": "fr", "rime": "ame", "wordEn": "frame", "meaningAr": "إطار صورة", "image": "./assets/unit2/frame.webp" },
+      { "id": "u2-p-front", "blend": "fr", "onset": "fr", "rime": "ont", "wordEn": "front", "meaningAr": "أمام / واجهة", "image": "./assets/unit2/front.webp" },
+      { "id": "u2-p-frost", "blend": "fr", "onset": "fr", "rime": "ost", "wordEn": "frost", "meaningAr": "صقيع", "image": "./assets/unit2/frost.webp" }
+    ]
+  },
+  "grammar": {
+    "titleEn": "Be: Yes / No Questions & Short Answers",
+    "titleAr": "أسئلة نعم ولا بـ (Is / Are) والإجابات القصيرة",
+    "rules": [
+      {
+        "id": "u2-g1",
+        "pronoun": "Is he / she / it ...?",
+        "beVerb": "Yes, ... is.",
+        "contraction": "isn't = is not",
+        "negative": "No, ... isn't.",
+        "exampleEn": "Is she a dentist? Yes, she is.",
+        "negativeExampleEn": "Is he a doctor? No, he isn't.",
+        "explanationAr": "للمفرد نبدأ السؤال بـ Is ونجيب بـ is أو isn't."
+      },
+      {
+        "id": "u2-g2",
+        "pronoun": "Are they / we ...?",
+        "beVerb": "Yes, ... are.",
+        "contraction": "aren't = are not",
+        "negative": "No, ... aren't.",
+        "exampleEn": "Are they mechanics? Yes, they are.",
+        "negativeExampleEn": "Are you cooks? No, we aren't.",
+        "explanationAr": "للجمع نبدأ السؤال بـ Are ونجيب بـ are أو aren't."
+      },
+      {
+        "id": "u2-g3",
+        "pronoun": "Are you ...?",
+        "beVerb": "Yes, I am.",
+        "contraction": "I am not",
+        "negative": "No, I am not.",
+        "exampleEn": "Are you a policeman? Yes, I am.",
+        "negativeExampleEn": "Are you a doctor? No, I am not.",
+        "explanationAr": "عند السؤال بـ Are you لمفرد تكون الإجابة باستخدام I am."
+      }
+    ],
+    "tasks": [
+      {
+        "id": "u2-gt1",
+        "mode": "question",
+        "promptAr": "رتّبي الكلمات لتكوين سؤال صحيح عن طبيبة الأسنان:",
+        "image": "./assets/unit2/dentist.webp",
+        "targetWords": ["Is", "she", "a", "dentist?"],
+        "distractorWords": ["Are"],
+        "hintAr": "نبدأ السؤال للمفرد المؤنث بكلمة Is ثم she.",
+        "keyWordIndex": 0
+      },
+      {
+        "id": "u2-gt2",
+        "mode": "question",
+        "promptAr": "كوّني سؤالاً عن مجموعة الميكانيكيين:",
+        "image": "./assets/unit2/mechanic.webp",
+        "targetWords": ["Are", "they", "mechanics?"],
+        "distractorWords": ["Is"],
+        "hintAr": "الجمع they يأخذ Are في بداية السؤال.",
+        "keyWordIndex": 0
+      },
+      {
+        "id": "u2-gt3",
+        "mode": "negative",
+        "promptAr": "كوّني إجابة قصيرة منفية عن السؤال:",
+        "questionEn": "Is he an engineer?",
+        "image": "./assets/unit2/mechanic.webp",
+        "targetWords": ["No,", "he", "isn't."],
+        "distractorWords": ["aren't."],
+        "hintAr": "الضمير المفرد he يأخذ الاختصار isn't.",
+        "keyWordIndex": 2
+      },
+      {
+        "id": "u2-gt4",
+        "mode": "negative",
+        "promptAr": "كوّني إجابة قصيرة منفية للجمع:",
+        "questionEn": "Are they cooks?",
+        "image": "./assets/unit2/singer.webp",
+        "targetWords": ["No,", "they", "aren't."],
+        "distractorWords": ["isn't."],
+        "hintAr": "للجمع they نستخدم الاختصار aren't.",
+        "keyWordIndex": 2
+      },
+      {
+        "id": "u2-gt5",
+        "mode": "build",
+        "promptAr": "أجيبي بنعم عن السؤال (إجابة قصيرة مثبتة):",
+        "questionEn": "Are you a policeman?",
+        "image": "./assets/unit2/policeman.webp",
+        "targetWords": ["Yes,", "I", "am."],
+        "distractorWords": ["is."],
+        "hintAr": "السؤال Are you يجاب عنه بـ Yes, I am.",
+        "keyWordIndex": 2
+      }
+    ]
+  },
+  "reading": {
+    "titleEn": "The Wolf and the Goat",
+    "titleAr": "الذئب والماعز",
+    "moralEn": "Don't let others exploit your gentleness.",
+    "moralAr": "العِبرة: لا تدع الآخرين يستغلّون طيبتك ولُطفك.",
+    "sentences": [
+      {
+        "id": "u2-r1",
+        "textEn": "Once a wolf saw a goat atop a hill and said, \"Come down here, Miss Goat!\"",
+        "image": "./assets/unit2/story_wolf_goat.webp",
+        "speakerNoteAr": "الذئب ينادي الماعز من أسفل التل"
+      },
+      {
+        "id": "u2-r2",
+        "textEn": "\"The grass here is greener and longer.\"",
+        "image": "./assets/unit2/story_wolf_goat.webp",
+        "speakerNoteAr": "محاولة الذئب لإغراء الماعز بالعشب"
+      },
+      {
+        "id": "u2-r3",
+        "textEn": "\"Thank you,\" answered the goat, \"The grass down there may be much better.\"",
+        "image": "./assets/unit2/story_wolf_goat.webp",
+        "speakerNoteAr": "رد الماعز الذكي والمهذب"
+      },
+      {
+        "id": "u2-r4",
+        "textEn": "\"But, if I come down you will get a good meal.\"",
+        "image": "./assets/unit2/story_wolf_goat.webp",
+        "speakerNoteAr": "الماعز يدرك حيلة الذئب"
+      },
+      {
+        "id": "u2-r5",
+        "textEn": "\"So, I prefer to stay here where you can't reach. At least I am quite safe.\"",
+        "image": "./assets/unit2/story_wolf_goat.webp",
+        "speakerNoteAr": "قرار الماعز بالبقاء في مكان آمن"
+      }
+    ],
+    "glossary": {
+      "once": "ذات مرة",
+      "a": "أداة نكرة",
+      "wolf": "ذئب",
+      "saw": "رأى",
+      "goat": "ماعز",
+      "atop": "فوق قمة",
+      "hill": "تل",
+      "and": "و",
+      "said": "قال",
+      "come": "تعالي",
+      "down": "إلى الأسفل",
+      "here": "هنا",
+      "miss": "الآنسة",
+      "the": "الـ",
+      "grass": "العشب",
+      "is": "يكون",
+      "greener": "أكثر اخضراراً",
+      "longer": "أطول",
+      "thank": "شكراً",
+      "you": "لك",
+      "answered": "أجابت",
+      "there": "هناك",
+      "may": "ربما",
+      "be": "يكون",
+      "much": "بكثير",
+      "better": "أفضل",
+      "but": "لكن",
+      "if": "إذا",
+      "i": "أنا",
+      "will": "سوف",
+      "get": "تحصل على",
+      "good": "جيدة",
+      "meal": "وجبة طعام",
+      "so": "لذلك",
+      "prefer": "أفضّل",
+      "to": "أن",
+      "stay": "أبقى",
+      "where": "حيث",
+      "can't": "لا تستطيع",
+      "reach": "الوصول",
+      "at": "على",
+      "least": "الأقل",
+      "am": "أكون",
+      "quite": "تماماً",
+      "safe": "آمنة",
+      "don't": "لا",
+      "let": "تدع",
+      "others": "الآخرين",
+      "exploit": "يستغلّون",
+      "your": "خاصتك",
+      "gentleness": "لُطفك وطيبتك"
+    }
+  },
+  "review": {
+    "questions": [
+      {
+        "id": "u2-rev1",
+        "type": "vocab",
+        "promptAr": "انظري للصورة واختاري السؤال الصحيح:",
+        "image": "./assets/unit2/farmer.webp",
+        "options": ["Is he a farmer?", "Is she a dentist?", "Are they cooks?"],
+        "correctAnswer": "Is he a farmer?",
+        "hintAr": "الصورة لشخص مفرد يعمل مزارعاً (farmer)."
+      },
+      {
+        "id": "u2-rev2",
+        "type": "action",
+        "promptAr": "ما الفعل الذي تعبّر عنه هذه الصورة؟",
+        "image": "./assets/unit2/sweep.webp",
+        "options": ["sweep", "bathe", "shave"],
+        "correctAnswer": "sweep",
+        "hintAr": "استخدام المكنسة لتنظيف الأرضية هو sweep."
+      },
+      {
+        "id": "u2-rev3",
+        "type": "grammar",
+        "promptAr": "اختاري الإجابة القصيرة الصحيحة:",
+        "promptEn": "Is she a cook?",
+        "audioText": "Is she a cook?",
+        "image": "./assets/unit2/dentist.webp",
+        "options": ["No, she isn't.", "No, she aren't.", "Yes, she are."],
+        "correctAnswer": "No, she isn't.",
+        "hintAr": "الصورة لطبيبة أسنان وليست طباخة، ونستخدم مع she الاختصار isn't."
+      },
+      {
+        "id": "u2-rev4",
+        "type": "grammar",
+        "promptAr": "حوّلي الجملة (He is a dentist.) إلى سؤال:",
+        "promptEn": "He is a dentist.",
+        "audioText": "He is a dentist.",
+        "options": ["Is he a dentist?", "Are he a dentist?", "He is not a dentist?"],
+        "correctAnswer": "Is he a dentist?",
+        "hintAr": "لتكوين السؤال نقلب مكان الكلمتين الأوليين: Is قبل he."
+      },
+      {
+        "id": "u2-rev5",
+        "type": "conversation",
+        "promptAr": "اختاري الرد المناسب من محادثة الوحدة:",
+        "promptEn": "Is today OK?",
+        "audioText": "Is today OK?",
+        "options": ["Sorry, I can't go today.", "Yes, she is a singer.", "No, they aren't."],
+        "correctAnswer": "Sorry, I can't go today.",
+        "hintAr": "في المحادثة اعتذر عارف عن الذهاب اليوم."
+      }
+    ]
   }
 }

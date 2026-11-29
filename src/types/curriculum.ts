@@ -32,7 +32,7 @@ export interface FoundationCard {
 
 export interface ConversationLine {
   id: string;
-  speaker: 'Daughter' | 'Mom' | string;
+  speaker: string;
   speakerAr: string;
   role: 'learner' | 'partner';
   textEn: string;
@@ -41,7 +41,7 @@ export interface ConversationLine {
 
 export interface VocabItem {
   id: string;
-  category: 'occupation' | 'action';
+  category: 'occupation' | 'vocab' | 'action';
   wordEn: string;
   article?: 'a' | 'an' | '';
   pluralEn?: string;
@@ -55,6 +55,7 @@ export interface PhonicsWord {
   blend: string;
   onset: string;
   rime: string;
+  position?: 'start' | 'end';
   wordEn: string;
   meaningAr: string;
   image: string;
@@ -63,7 +64,7 @@ export interface PhonicsWord {
 export interface GrammarRuleCard {
   id: string;
   pronoun: string;
-  beVerb: 'am' | 'is' | 'are';
+  beVerb: string;
   contraction: string;
   negative: string;
   exampleEn: string;
@@ -73,7 +74,7 @@ export interface GrammarRuleCard {
 
 export interface GrammarBuilderTask {
   id: string;
-  mode: 'build' | 'negative';
+  mode: 'build' | 'negative' | 'question';
   promptAr: string;
   questionEn?: string;
   image?: string;
@@ -114,6 +115,7 @@ export interface UnitData {
     grammar: string;
     reading: string;
   };
+  foundationsDescAr?: string;
   foundations?: FoundationCard[];
   conversation?: {
     titleEn: string;
@@ -121,12 +123,13 @@ export interface UnitData {
     lines: ConversationLine[];
   };
   vocabs?: {
+    vocabLabelAr?: string;
     languagePatterns: { questionEn: string; answerEn: string; noteAr: string }[];
     items: VocabItem[];
   };
   phonics?: {
     titleAr: string;
-    blends: { blend: string; soundHintAr: string }[];
+    blends: { blend: string; soundHintAr: string; position?: 'start' | 'end' }[];
     words: PhonicsWord[];
   };
   grammar?: {

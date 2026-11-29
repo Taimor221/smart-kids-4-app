@@ -96,7 +96,7 @@ export function FoundationsBridgeStation({
       >
         <StationCompleteCard
           stationTitleAr="بطاقة التأسيس"
-          summaryAr="راجعتِ ضمائر الفاعل (I, He, She, They)، والفرق بين (a / an)، وصيغة الجمع بإضافة (s)."
+          summaryAr="أكملتِ مراجعة بطاقات التأسيس وتطبيقاتها السريعة لهذه الوحدة."
           onContinue={onExit}
         />
       </StationShell>

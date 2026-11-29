@@ -6,6 +6,7 @@ import { speakText, stopSpeaking } from '../../services/tts';
 import { StationShell } from '../ui/StationShell';
 import { KaraokeText } from '../ui/KaraokeText';
 import { StationCompleteCard } from '../ui/StationCompleteCard';
+import { StoryImage } from '../ui/StoryImage';
 
 interface Props {
   titleEn: string;
@@ -32,11 +33,11 @@ export function ReadingStation({
   onComplete,
   onExit,
 }: Props) {
-  // sentences.length sentences + 1 moral screen
   const totalSteps = sentences.length + 1;
   const [step, setStep] = useState(0);
   const [activeWordIndex, setActiveWordIndex] = useState(-1);
   const [isSpeaking, setIsSpeaking] = useState(false);
+  const [popCount, setPopCount] = useState(0);
   const [selectedWord, setSelectedWord] = useState<{
     clean: string;
     raw: string;
@@ -51,6 +52,7 @@ export function ReadingStation({
 
   const handlePlaySentence = (text: string) => {
     setIsSpeaking(true);
+    setPopCount((c) => c + 1);
     speakText(text, {
       rate: speechRate,
       onWordIndex: (idx) => setActiveWordIndex(idx),
@@ -63,9 +65,10 @@ export function ReadingStation({
 
   const handleWordTap = (clean: string, raw: string) => {
     if (!clean) return;
-    const meaning = glossary[clean] ?? 'كلمة من القصة';
-    setSelectedWord({ clean, raw: raw.replace(/[^a-zA-Z']/g, ''), meaningAr: meaning });
-    speakText(clean, { rate: speechRate });
+    const rawKey = raw.toLowerCase().replace(/^[^a-z'-]+|[^a-z'-]+$/gi, '');
+    const meaning = glossary[rawKey] ?? glossary[clean] ?? 'كلمة من القصة';
+    setSelectedWord({ clean, raw: raw.replace(/[^a-zA-Z'-]/g, ''), meaningAr: meaning });
+    speakText(rawKey || clean, { rate: speechRate });
   };
 
   if (finished) {
@@ -155,7 +158,6 @@ export function ReadingStation({
       onExit={onExit}
     >
       <div className="bg-white border border-[#E5E2DC] rounded-3xl p-6 sm:p-8 shadow-xs space-y-5">
-        {/* Story header */}
         <div className="flex items-center justify-between gap-2 flex-wrap">
           <span className="inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1 rounded-full bg-[#CCFBF1] text-[#115E59]">
             <BookOpenText className="w-3.5 h-3.5" />
@@ -164,16 +166,16 @@ export function ReadingStation({
           <span className="font-en text-xs font-bold text-[#6B7280]">{titleEn}</span>
         </div>
 
-        {/* Scene Image */}
         <div className="flex justify-center">
-          <img
+          <StoryImage
             src={currentSentence.image}
             alt={titleEn}
-            className="w-60 h-44 object-contain rounded-2xl"
+            popTrigger={popCount}
+            onClick={() => handlePlaySentence(currentSentence.textEn)}
+            className="w-56 h-56 object-contain rounded-2xl"
           />
         </div>
 
-        {/* Reading Ruler Box — focuses vision on this single sentence only */}
         <div className="relative p-5 rounded-2xl bg-[#FAF9F6] border-2 border-[#0F766E]/35 shadow-inner space-y-3">
           {currentSentence.speakerNoteAr && (
             <p className="text-xs font-bold text-[#6B7280]">{currentSentence.speakerNoteAr}</p>
@@ -188,7 +190,6 @@ export function ReadingStation({
           <div className="h-1 w-full rounded-full bg-[#0F766E]/25" aria-hidden="true" />
         </div>
 
-        {/* Instant single-word Arabic dictionary lookup (does NOT translate full sentence) */}
         <div className="min-h-[54px] flex items-center justify-center">
           {selectedWord ? (
             <div className="w-full px-4 py-3 rounded-2xl bg-[#FEF3C7] border border-[#F59E0B]/40 flex items-center justify-between gap-3">

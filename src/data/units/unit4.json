@@ -3,11 +3,484 @@
   "number": 4,
   "titleEn": "Sports",
   "titleAr": "الرياضات",
-  "subtitleAr": "التعبير عن القدرة والرياضات المفضلة",
-  "status": "coming_soon",
+  "subtitleAr": "التعبير عن القدرة (can / can't) والرياضات المفضلة وحروف الجر المكانية",
+  "status": "active",
+  "foundationsDescAr": "إضافة s للفعل مع المفرد الغائب (He likes)، وحروف الجر المكانية (under / over there)، واستخدام can.",
   "syllabusPreview": {
     "vocabs": ["baseball", "basketball", "ice skating", "skiing", "soccer", "swimming"],
     "grammar": "Ability (can / can't)",
     "reading": "The Crow and the Pitcher"
+  },
+  "foundations": [
+    {
+      "id": "u4-f1",
+      "titleAr": "إضافة حرف s للفعل مع المفرد الغائب",
+      "ruleEn": "I like soccer.  |  He likes soccer.",
+      "explanationAr": "مع الضمير I نكتب الفعل like بدون إضافة، أما مع He و She فنضيف حرف s لنهاية الفعل ليصبح likes.",
+      "examples": [
+        { "en": "I like soccer.", "ar": "أنا أحب كرة القدم.", "highlight": "like" },
+        { "en": "He likes soccer.", "ar": "هو يحب كرة القدم.", "highlight": "likes" },
+        { "en": "She likes swimming.", "ar": "هي تحب السباحة.", "highlight": "likes" }
+      ],
+      "quickCheck": {
+        "promptAr": "اختاري الفعل الصحيح مع الضمير المفرد He:",
+        "sentenceBefore": "He",
+        "sentenceAfter": "basketball.",
+        "options": ["like", "likes", "liking"],
+        "correctAnswer": "likes",
+        "hintAr": "مع المفرد الغائب He نضيف حرف s إلى الفعل: likes.",
+        "speakFull": "He likes basketball."
+      }
+    },
+    {
+      "id": "u4-f2",
+      "titleAr": "حروف الجر المكانية (تحديد المكان)",
+      "ruleEn": "under the bench  |  over there",
+      "explanationAr": "نستخدم under بمعنى (تحت) و over there بمعنى (هناك) لتحديد مكان الأشياء.",
+      "examples": [
+        { "en": "It's over there.", "ar": "إنها هناك.", "highlight": "over there" },
+        { "en": "Under the bench.", "ar": "تحت المقعد.", "highlight": "Under" }
+      ],
+      "quickCheck": {
+        "promptAr": "اختاري حرف الجر الذي يعني (تحت المقعد):",
+        "sentenceBefore": "The ball is",
+        "sentenceAfter": "the bench.",
+        "options": ["under", "over", "likes"],
+        "correctAnswer": "under",
+        "hintAr": "كلمة under تعني (تحت).",
+        "speakFull": "The ball is under the bench."
+      }
+    },
+    {
+      "id": "u4-f3",
+      "titleAr": "التعبير عن القدرة بـ can و can't",
+      "ruleEn": "can (يستطيع)  |  can't = cannot (لا يستطيع)",
+      "explanationAr": "تأتي can و can't مع جميع الضمائر بنفس الشكل تماماً، ويأتي بعدها الفعل بصيغته الأساسية دون أي إضافة.",
+      "examples": [
+        { "en": "Fish can swim.", "ar": "الأسماك تستطيع السباحة.", "highlight": "can" },
+        { "en": "Horses can't fly.", "ar": "الخيول لا تستطيع الطيران.", "highlight": "can't" }
+      ],
+      "quickCheck": {
+        "promptAr": "اختاري الكلمة الصحيحة عن الأسماك (Fish):",
+        "sentenceBefore": "Fish",
+        "sentenceAfter": "fly.",
+        "options": ["can", "can't", "is"],
+        "correctAnswer": "can't",
+        "hintAr": "الأسماك تسبح لكنها لا تستطيع الطيران، لذلك نختار can't.",
+        "speakFull": "Fish can't fly."
+      }
+    }
+  ],
+  "conversation": {
+    "titleEn": "Listen and Repeat",
+    "sceneImage": "./assets/unit4/conversation_ball.webp",
+    "lines": [
+      {
+        "id": "u4-c1",
+        "speaker": "Friend",
+        "speakerAr": "الصديق",
+        "role": "partner",
+        "textEn": "Hi, Ali. What's up?",
+        "meaningAr": "مرحباً علي. ما الأمر؟"
+      },
+      {
+        "id": "u4-c2",
+        "speaker": "Ali",
+        "speakerAr": "علي",
+        "role": "learner",
+        "textEn": "I'm looking for my ball.",
+        "meaningAr": "أبحث عن كرتي."
+      },
+      {
+        "id": "u4-c3",
+        "speaker": "Friend",
+        "speakerAr": "الصديق",
+        "role": "partner",
+        "textEn": "Look. It's over there.",
+        "meaningAr": "انظر. إنها هناك."
+      },
+      {
+        "id": "u4-c4",
+        "speaker": "Ali",
+        "speakerAr": "علي",
+        "role": "learner",
+        "textEn": "Where? I can't see it.",
+        "meaningAr": "أين؟ لا أستطيع رؤيتها."
+      },
+      {
+        "id": "u4-c5",
+        "speaker": "Friend",
+        "speakerAr": "الصديق",
+        "role": "partner",
+        "textEn": "Under the bench.",
+        "meaningAr": "تحت المقعد."
+      },
+      {
+        "id": "u4-c6",
+        "speaker": "Ali",
+        "speakerAr": "علي",
+        "role": "learner",
+        "textEn": "Oh, I see it now. Thanks.",
+        "meaningAr": "أوه، أراها الآن. شكراً."
+      }
+    ]
+  },
+  "vocabs": {
+    "vocabLabelAr": "بطاقات الرياضات",
+    "languagePatterns": [
+      {
+        "questionEn": "What do you like?",
+        "answerEn": "I like soccer.",
+        "noteAr": "للسؤال عن الرياضة المفضلة للمخاطب نستخدم do you."
+      },
+      {
+        "questionEn": "What does he like?",
+        "answerEn": "He likes soccer.",
+        "noteAr": "للسؤال عن المفرد الغائب نستخدم does he ونضيف s إلى likes."
+      }
+    ],
+    "items": [
+      {
+        "id": "u4-v-baseball",
+        "category": "vocab",
+        "wordEn": "baseball",
+        "meaningAr": "كرة القاعدة (البيسبول)",
+        "exampleEn": "She can play baseball.",
+        "image": "./assets/unit4/baseball.webp"
+      },
+      {
+        "id": "u4-v-basketball",
+        "category": "vocab",
+        "wordEn": "basketball",
+        "meaningAr": "كرة السلة",
+        "exampleEn": "She can play basketball.",
+        "image": "./assets/unit4/basketball.webp"
+      },
+      {
+        "id": "u4-v-iceskating",
+        "category": "vocab",
+        "wordEn": "ice skating",
+        "meaningAr": "التزلج على الجليد",
+        "exampleEn": "They like ice skating.",
+        "image": "./assets/unit4/ice_skating.webp"
+      },
+      {
+        "id": "u4-v-skiing",
+        "category": "vocab",
+        "wordEn": "skiing",
+        "meaningAr": "التزلج على الثلج",
+        "exampleEn": "He likes skiing.",
+        "image": "./assets/unit4/skiing.webp"
+      },
+      {
+        "id": "u4-v-soccer",
+        "category": "vocab",
+        "wordEn": "soccer",
+        "meaningAr": "كرة القدم",
+        "exampleEn": "I like soccer.",
+        "image": "./assets/unit4/soccer.webp"
+      },
+      {
+        "id": "u4-v-swimming",
+        "category": "vocab",
+        "wordEn": "swimming",
+        "meaningAr": "السباحة",
+        "exampleEn": "He likes swimming.",
+        "image": "./assets/unit4/swimming.webp"
+      },
+      {
+        "id": "u4-a-ride",
+        "category": "action",
+        "wordEn": "ride",
+        "meaningAr": "يركب الدراجة",
+        "exampleEn": "He can ride a bike.",
+        "image": "./assets/unit4/ride.webp"
+      },
+      {
+        "id": "u4-a-skate",
+        "category": "action",
+        "wordEn": "skate",
+        "meaningAr": "يتزلج باللوح",
+        "exampleEn": "He can skate well.",
+        "image": "./assets/unit4/skate.webp"
+      },
+      {
+        "id": "u4-a-ski",
+        "category": "action",
+        "wordEn": "ski",
+        "meaningAr": "يتزلج على الثلج",
+        "exampleEn": "They can ski.",
+        "image": "./assets/unit4/ski.webp"
+      },
+      {
+        "id": "u4-a-hike",
+        "category": "action",
+        "wordEn": "hike",
+        "meaningAr": "يتسلق / يمشي في الطبيعة",
+        "exampleEn": "We can hike on the hill.",
+        "image": "./assets/unit4/hike.webp"
+      },
+      {
+        "id": "u4-a-sail",
+        "category": "action",
+        "wordEn": "sail",
+        "meaningAr": "يُبحر بقارب شراعي",
+        "exampleEn": "He can sail a boat.",
+        "image": "./assets/unit4/sail.webp"
+      },
+      {
+        "id": "u4-a-hop",
+        "category": "action",
+        "wordEn": "hop",
+        "meaningAr": "يقفز على قدم واحدة",
+        "exampleEn": "She can hop.",
+        "image": "./assets/unit4/hop.webp"
+      }
+    ]
+  },
+  "phonics": {
+    "titleAr": "دمج الأصوات الساكنة: dr / pr / tr",
+    "blends": [
+      { "blend": "dr", "soundHintAr": "ينطق /d/ ثم /r/ متصلين بسلاسة", "position": "start" },
+      { "blend": "pr", "soundHintAr": "ينطق /p/ ثم /r/ متصلين بسلاسة", "position": "start" },
+      { "blend": "tr", "soundHintAr": "ينطق /t/ ثم /r/ متصلين بسلاسة", "position": "start" }
+    ],
+    "words": [
+      { "id": "u4-p-drum", "blend": "dr", "onset": "dr", "rime": "um", "wordEn": "drum", "meaningAr": "طبل", "image": "./assets/unit4/drum.webp" },
+      { "id": "u4-p-dragon", "blend": "dr", "onset": "dr", "rime": "agon", "wordEn": "dragon", "meaningAr": "تنين", "image": "./assets/unit4/dragon.webp" },
+      { "id": "u4-p-dress", "blend": "dr", "onset": "dr", "rime": "ess", "wordEn": "dress", "meaningAr": "فستان", "image": "./assets/unit4/dress.webp" },
+      { "id": "u4-p-drive", "blend": "dr", "onset": "dr", "rime": "ive", "wordEn": "drive", "meaningAr": "يقود سيارة", "image": "./assets/unit4/drive.webp" },
+      { "id": "u4-p-prize", "blend": "pr", "onset": "pr", "rime": "ize", "wordEn": "prize", "meaningAr": "جائزة / كأس", "image": "./assets/unit4/prize.webp" },
+      { "id": "u4-p-press", "blend": "pr", "onset": "pr", "rime": "ess", "wordEn": "press", "meaningAr": "يضغط", "image": "./assets/unit4/press.webp" },
+      { "id": "u4-p-price", "blend": "pr", "onset": "pr", "rime": "ice", "wordEn": "price", "meaningAr": "سعر", "image": "./assets/unit4/price.webp" },
+      { "id": "u4-p-print", "blend": "pr", "onset": "pr", "rime": "int", "wordEn": "print", "meaningAr": "يطبع", "image": "./assets/unit4/print.webp" },
+      { "id": "u4-p-truck", "blend": "tr", "onset": "tr", "rime": "uck", "wordEn": "truck", "meaningAr": "شاحنة", "image": "./assets/unit4/truck.webp" },
+      { "id": "u4-p-trace", "blend": "tr", "onset": "tr", "rime": "ace", "wordEn": "trace", "meaningAr": "يتتبّع بالرسم", "image": "./assets/unit4/trace.webp" },
+      { "id": "u4-p-track", "blend": "tr", "onset": "tr", "rime": "ack", "wordEn": "track", "meaningAr": "مضمار جري", "image": "./assets/unit4/track.webp" },
+      { "id": "u4-p-trumpet", "blend": "tr", "onset": "tr", "rime": "umpet", "wordEn": "trumpet", "meaningAr": "بوق موسيقي", "image": "./assets/unit4/trumpet.webp" }
+    ]
+  },
+  "grammar": {
+    "titleEn": "Ability (can / can't)",
+    "titleAr": "التعبير عن القدرة (can) وعدم القدرة (can't)",
+    "rules": [
+      {
+        "id": "u4-g1",
+        "pronoun": "I / He / She / It / We / They",
+        "beVerb": "can + فعل",
+        "contraction": "لا يتغير مع أي ضمير",
+        "negative": "can't = cannot",
+        "exampleEn": "He can ride a bike.",
+        "negativeExampleEn": "He can't ride a bike.",
+        "explanationAr": "نستخدم can للتعبير عن القدرة على فعل شيء مع جميع الضمائر."
+      },
+      {
+        "id": "u4-g2",
+        "pronoun": "Negative Ability",
+        "beVerb": "can't + فعل",
+        "contraction": "can't = can not",
+        "negative": "النفي",
+        "exampleEn": "Birds can fly.",
+        "negativeExampleEn": "The baby can't swim.",
+        "explanationAr": "لتحويل الجملة إلى النفي نستبدل can بـ can't مباشرة."
+      }
+    ],
+    "tasks": [
+      {
+        "id": "u4-gt1",
+        "mode": "build",
+        "promptAr": "رتّبي الكلمات لتكوين جملة عن ركوب الدراجة:",
+        "image": "./assets/unit4/ride.webp",
+        "targetWords": ["He", "can", "ride", "a", "bike."],
+        "distractorWords": ["can't"],
+        "hintAr": "نضع can مباشرة بعد الفاعل He ثم الفعل الأساسي ride.",
+        "keyWordIndex": 1
+      },
+      {
+        "id": "u4-gt2",
+        "mode": "build",
+        "promptAr": "رتّبي الجملة عن التزلج:",
+        "image": "./assets/unit4/ski.webp",
+        "targetWords": ["They", "can", "ski."],
+        "distractorWords": ["is"],
+        "hintAr": "الفاعل They ثم can ثم الفعل ski.",
+        "keyWordIndex": 1
+      },
+      {
+        "id": "u4-gt3",
+        "mode": "negative",
+        "promptAr": "حوّلي الجملة إلى النفي (لا تستطيع لعب البيسبول):",
+        "questionEn": "She can play baseball.",
+        "image": "./assets/unit4/baseball.webp",
+        "targetWords": ["She", "can't", "play", "baseball."],
+        "distractorWords": ["can"],
+        "hintAr": "لتحويل الجملة إلى النفي نغيّر can إلى can't.",
+        "keyWordIndex": 1
+      },
+      {
+        "id": "u4-gt4",
+        "mode": "negative",
+        "promptAr": "كوّني جملة منفية صحيحة عن الخيول والطيران:",
+        "targetWords": ["Horses", "can't", "fly."],
+        "distractorWords": ["can"],
+        "hintAr": "الخيول لا تطير، لذلك نضع can't قبل fly.",
+        "keyWordIndex": 1
+      },
+      {
+        "id": "u4-gt5",
+        "mode": "build",
+        "promptAr": "كوّني جملة عن السباحة:",
+        "image": "./assets/unit4/swimming.webp",
+        "targetWords": ["We", "can", "swim."],
+        "distractorWords": ["are"],
+        "hintAr": "مع can لا نحتاج are، نكتب We can swim.",
+        "keyWordIndex": 1
+      }
+    ]
+  },
+  "reading": {
+    "titleEn": "The Crow and the Pitcher",
+    "titleAr": "الغراب والإبريق",
+    "moralEn": "Will finds the way.",
+    "moralAr": "العِبرة: الإرادة والتفكير يجدان دائماً الحل.",
+    "sentences": [
+      {
+        "id": "u4-r1",
+        "textEn": "A thirsty crow once found a pitcher with a little water in it.",
+        "image": "./assets/unit4/story_crow_pitcher.webp",
+        "speakerNoteAr": "الغراب العطشان يجد إبريقاً فيه قليل من الماء"
+      },
+      {
+        "id": "u4-r2",
+        "textEn": "But when he tried to drink the water, he could not.",
+        "image": "./assets/unit4/story_crow_pitcher.webp",
+        "speakerNoteAr": "مشكلة الغراب في الوصول إلى الماء"
+      },
+      {
+        "id": "u4-r3",
+        "textEn": "The pitcher was tall and his beak didn't reach the water.",
+        "image": "./assets/unit4/story_crow_pitcher.webp",
+        "speakerNoteAr": "عنق الإبريق طويل جداً"
+      },
+      {
+        "id": "u4-r4",
+        "textEn": "The clever crow thought and hit upon a plan.",
+        "image": "./assets/unit4/story_crow_pitcher.webp",
+        "speakerNoteAr": "الغراب يفكّر في خطة ذكية"
+      },
+      {
+        "id": "u4-r5",
+        "textEn": "He went on dropping pebbles into the pitcher.",
+        "image": "./assets/unit4/story_crow_pitcher.webp",
+        "speakerNoteAr": "إلقاء الحصى الصغيرة داخل الإبريق"
+      },
+      {
+        "id": "u4-r6",
+        "textEn": "The water rose up to its neck and he quenched his thirst.",
+        "image": "./assets/unit4/story_crow_pitcher.webp",
+        "speakerNoteAr": "ارتفاع الماء ونجاح خطة الغراب"
+      }
+    ],
+    "glossary": {
+      "a": "أداة نكرة",
+      "thirsty": "عطشان",
+      "crow": "غراب",
+      "once": "ذات مرة",
+      "found": "وجدَ",
+      "pitcher": "إبريق ماء",
+      "with": "به / مع",
+      "little": "قليل من",
+      "water": "ماء",
+      "in": "في",
+      "it": "هو (للإبريق)",
+      "but": "لكن",
+      "when": "عندما",
+      "he": "هو",
+      "tried": "حاولَ",
+      "to": "أن",
+      "drink": "يشرب",
+      "the": "الـ",
+      "could": "استطاع",
+      "not": "لا / لم",
+      "was": "كان",
+      "tall": "طويل",
+      "and": "و",
+      "his": "خاصته",
+      "beak": "منقار",
+      "didn't": "لم",
+      "reach": "يصل إلى",
+      "clever": "ذكي",
+      "thought": "فكّرَ",
+      "hit": "اهتدى إلى",
+      "upon": "إلى",
+      "plan": "خطة",
+      "went": "استمر",
+      "on": "في",
+      "dropping": "إسقاط / رمي",
+      "pebbles": "حصى صغيرة",
+      "into": "داخل",
+      "rose": "ارتفعَ",
+      "up": "إلى الأعلى",
+      "its": "خاصته",
+      "neck": "عنق الإبريق",
+      "quenched": "أروى",
+      "thirst": "عطشه",
+      "will": "الإرادة والعزيمة",
+      "finds": "تجد",
+      "way": "الطريق / الحل"
+    }
+  },
+  "review": {
+    "questions": [
+      {
+        "id": "u4-rev1",
+        "type": "vocab",
+        "promptAr": "ما الرياضة التي تظهر في الصورة؟",
+        "image": "./assets/unit4/soccer.webp",
+        "options": ["soccer", "skiing", "swimming"],
+        "correctAnswer": "soccer",
+        "hintAr": "الفتاة تلعب كرة القدم (soccer)."
+      },
+      {
+        "id": "u4-rev2",
+        "type": "action",
+        "promptAr": "اختاري الفعل الصحيح للصورة:",
+        "image": "./assets/unit4/sail.webp",
+        "options": ["sail", "hike", "hop"],
+        "correctAnswer": "sail",
+        "hintAr": "الإبحار في الماء بالقارب الشراعي هو sail."
+      },
+      {
+        "id": "u4-rev3",
+        "type": "grammar",
+        "promptAr": "أكملي الجملة بكلمة can أو can't:",
+        "promptEn": "Birds ___ fly.",
+        "audioText": "Birds fly.",
+        "options": ["can", "can't", "is"],
+        "correctAnswer": "can",
+        "hintAr": "الطيور تستطيع الطيران، نختار can."
+      },
+      {
+        "id": "u4-rev4",
+        "type": "grammar",
+        "promptAr": "اختاري الإجابة الصحيحة لسؤال المفرد الغائب:",
+        "promptEn": "What does he like?",
+        "audioText": "What does he like?",
+        "image": "./assets/unit4/basketball.webp",
+        "options": ["He likes basketball.", "He like basketball.", "He are basketball."],
+        "correctAnswer": "He likes basketball.",
+        "hintAr": "مع He نضيف حرف s للفعل ليصبح likes."
+      },
+      {
+        "id": "u4-rev5",
+        "type": "conversation",
+        "promptAr": "أين كانت الكرة في محادثة الوحدة؟",
+        "promptEn": "Where? I can't see it.",
+        "audioText": "Where? I can't see it.",
+        "options": ["Under the bench.", "Yes, I am.", "It is my watch."],
+        "correctAnswer": "Under the bench.",
+        "hintAr": "أخبره صديقه أنها تحت المقعد (Under the bench)."
+      }
+    ]
   }
 }

@@ -3,11 +3,497 @@
   "number": 3,
   "titleEn": "My Things",
   "titleAr": "أشيائي",
-  "subtitleAr": "صفات الملكية (his / her / their) والأدوات اليومية",
-  "status": "coming_soon",
+  "subtitleAr": "صفات الملكية (my / your / his / her / its / our / their) والسؤال بـ Whose",
+  "status": "active",
+  "foundationsDescAr": "صفات الملكية (his / her / their / my / our) والإشارة للمفرد القريب بـ this.",
   "syllabusPreview": {
     "vocabs": ["a camera", "a bicycle", "a watch", "a computer", "a wallet", "a cell-phone"],
-    "grammar": "Possessive Adjectives",
+    "grammar": "Possessive Adjectives (my / his / her / their)",
     "reading": "The Miser"
+  },
+  "foundations": [
+    {
+      "id": "u3-f1",
+      "titleAr": "ربط ضمير الفاعل بصفة الملكية (المفرد)",
+      "ruleEn": "I → my  |  He → his  |  She → her",
+      "explanationAr": "صفة الملكية تأتي دائماً قبل الشيء المملوك لتوضح لمن يعود: my لي، his له، her لها.",
+      "examples": [
+        { "en": "It is my watch.", "ar": "إنها ساعتي.", "highlight": "my" },
+        { "en": "It is his camera.", "ar": "إنها كاميرته.", "highlight": "his" },
+        { "en": "It is her wallet.", "ar": "إنها محفظتها.", "highlight": "her" }
+      ],
+      "quickCheck": {
+        "promptAr": "اختاري صفة الملكية المناسبة للبنت (She):",
+        "sentenceBefore": "She has a wallet. It is",
+        "sentenceAfter": "wallet.",
+        "options": ["his", "her", "their"],
+        "correctAnswer": "her",
+        "hintAr": "الضمير She يأخذ صفة الملكية her.",
+        "speakFull": "She has a wallet. It is her wallet."
+      }
+    },
+    {
+      "id": "u3-f2",
+      "titleAr": "صفات الملكية للجمع وغير العاقل",
+      "ruleEn": "It → its  |  We → our  |  They → their",
+      "explanationAr": "نستخدم its للحيوان أو الشيء غير العاقل، و our لنا، و their لهم.",
+      "examples": [
+        { "en": "It is its house.", "ar": "إنه بيته (للكلب أو القطة).", "highlight": "its" },
+        { "en": "They are our bicycles.", "ar": "إنها دراجاتنا.", "highlight": "our" },
+        { "en": "They are their computers.", "ar": "إنها حواسيبهم.", "highlight": "their" }
+      ],
+      "quickCheck": {
+        "promptAr": "اختاري صفة الملكية المناسبة لمجموعة (They):",
+        "sentenceBefore": "They have a car.",
+        "sentenceAfter": "car is red.",
+        "options": ["Our", "Their", "Her"],
+        "correctAnswer": "Their",
+        "hintAr": "الضمير They يأخذ صفة الملكية Their.",
+        "speakFull": "Their car is red."
+      }
+    },
+    {
+      "id": "u3-f3",
+      "titleAr": "السؤال عن الملكية بكلمة Whose و this",
+      "ruleEn": "Whose camera is this?  →  It is his camera.",
+      "explanationAr": "نستخدم Whose للسؤال (لمن هذا الشيء؟) ونستخدم this للإشارة إلى شيء مفرد قريب.",
+      "examples": [
+        { "en": "Whose camera is this?", "ar": "لمن هذه الكاميرا؟", "highlight": "Whose" },
+        { "en": "It is her cell-phone.", "ar": "إنه هاتفها المحمول.", "highlight": "her" }
+      ],
+      "quickCheck": {
+        "promptAr": "اختاري أداة السؤال الصحيحة عن صاحب الساعة:",
+        "sentenceBefore": "",
+        "sentenceAfter": "watch is this?",
+        "options": ["Whose", "What", "Where"],
+        "correctAnswer": "Whose",
+        "hintAr": "للسؤال عن المالك نستخدم أداة الاستفهام Whose.",
+        "speakFull": "Whose watch is this?"
+      }
+    }
+  ],
+  "conversation": {
+    "titleEn": "Listen and Repeat",
+    "sceneImage": "./assets/unit3/conversation_restaurant.webp",
+    "lines": [
+      {
+        "id": "u3-c1",
+        "speaker": "Waiter",
+        "speakerAr": "النادل",
+        "role": "partner",
+        "textEn": "Hello sir, would you like to order now?",
+        "meaningAr": "مرحباً سيدي، هل تود أن تطلب الآن؟"
+      },
+      {
+        "id": "u3-c2",
+        "speaker": "Customer",
+        "speakerAr": "الزبون",
+        "role": "learner",
+        "textEn": "Yes, please.",
+        "meaningAr": "نعم، من فضلك."
+      },
+      {
+        "id": "u3-c3",
+        "speaker": "Waiter",
+        "speakerAr": "النادل",
+        "role": "partner",
+        "textEn": "What would you like to eat?",
+        "meaningAr": "ماذا تود أن تأكل؟"
+      },
+      {
+        "id": "u3-c4",
+        "speaker": "Customer",
+        "speakerAr": "الزبون",
+        "role": "learner",
+        "textEn": "I'll have a dish of spaghetti.",
+        "meaningAr": "سأتناول طبقاً من المعكرونة."
+      }
+    ]
+  },
+  "vocabs": {
+    "vocabLabelAr": "بطاقات الأشياء",
+    "languagePatterns": [
+      {
+        "questionEn": "Whose camera is this?",
+        "answerEn": "It is his camera.",
+        "noteAr": "نستخدم his للملكية المذكرة المفردة."
+      },
+      {
+        "questionEn": "Whose computer is this?",
+        "answerEn": "It is their computer.",
+        "noteAr": "نستخدم their للملكية الجماعية و her للمؤنث."
+      }
+    ],
+    "items": [
+      {
+        "id": "u3-v-camera",
+        "category": "vocab",
+        "wordEn": "a camera",
+        "article": "a",
+        "pluralEn": "cameras",
+        "meaningAr": "كاميرا تصوير",
+        "exampleEn": "It is his camera.",
+        "image": "./assets/unit3/camera.webp"
+      },
+      {
+        "id": "u3-v-bicycle",
+        "category": "vocab",
+        "wordEn": "a bicycle",
+        "article": "a",
+        "pluralEn": "bicycles",
+        "meaningAr": "دراجة هوائية",
+        "exampleEn": "They are our bicycles.",
+        "image": "./assets/unit3/bicycle.webp"
+      },
+      {
+        "id": "u3-v-watch",
+        "category": "vocab",
+        "wordEn": "a watch",
+        "article": "a",
+        "pluralEn": "watches",
+        "meaningAr": "ساعة يد",
+        "exampleEn": "It is my watch.",
+        "image": "./assets/unit3/watch.webp"
+      },
+      {
+        "id": "u3-v-computer",
+        "category": "vocab",
+        "wordEn": "a computer",
+        "article": "a",
+        "pluralEn": "computers",
+        "meaningAr": "حاسوب",
+        "exampleEn": "His computer is new.",
+        "image": "./assets/unit3/computer.webp"
+      },
+      {
+        "id": "u3-v-wallet",
+        "category": "vocab",
+        "wordEn": "a wallet",
+        "article": "a",
+        "pluralEn": "wallets",
+        "meaningAr": "محفظة نقود",
+        "exampleEn": "Her wallet is nice.",
+        "image": "./assets/unit3/wallet.webp"
+      },
+      {
+        "id": "u3-v-cellphone",
+        "category": "vocab",
+        "wordEn": "a cell-phone",
+        "article": "a",
+        "pluralEn": "cell-phones",
+        "meaningAr": "هاتف محمول",
+        "exampleEn": "It is her cell-phone.",
+        "image": "./assets/unit3/cell_phone.webp"
+      },
+      {
+        "id": "u3-a-buy",
+        "category": "action",
+        "wordEn": "buy",
+        "meaningAr": "يشتري",
+        "exampleEn": "We buy fresh milk.",
+        "image": "./assets/unit3/buy.webp"
+      },
+      {
+        "id": "u3-a-sell",
+        "category": "action",
+        "wordEn": "sell",
+        "meaningAr": "يبيع",
+        "exampleEn": "They sell fresh fruit.",
+        "image": "./assets/unit3/sell.webp"
+      },
+      {
+        "id": "u3-a-taste",
+        "category": "action",
+        "wordEn": "taste",
+        "meaningAr": "يتذوّق",
+        "exampleEn": "I taste the sweet fruit.",
+        "image": "./assets/unit3/taste.webp"
+      },
+      {
+        "id": "u3-a-smell",
+        "category": "action",
+        "wordEn": "smell",
+        "meaningAr": "يشمّ",
+        "exampleEn": "He can smell the flower.",
+        "image": "./assets/unit3/smell.webp"
+      },
+      {
+        "id": "u3-a-feed",
+        "category": "action",
+        "wordEn": "feed",
+        "meaningAr": "يُطعم",
+        "exampleEn": "She helps feed the puppy.",
+        "image": "./assets/unit3/feed.webp"
+      },
+      {
+        "id": "u3-a-cook",
+        "category": "action",
+        "wordEn": "cook",
+        "meaningAr": "يطبخ",
+        "exampleEn": "Mom can cook soup.",
+        "image": "./assets/unit3/cook_action.webp"
+      }
+    ]
+  },
+  "phonics": {
+    "titleAr": "دمج الأصوات الساكنة: gl / sl / pl",
+    "blends": [
+      { "blend": "gl", "soundHintAr": "ينطق /g/ ثم /l/ متصلين بسلاسة", "position": "start" },
+      { "blend": "sl", "soundHintAr": "ينطق /s/ ثم /l/ متصلين بسلاسة", "position": "start" },
+      { "blend": "pl", "soundHintAr": "ينطق /p/ ثم /l/ متصلين بسلاسة", "position": "start" }
+    ],
+    "words": [
+      { "id": "u3-p-glass", "blend": "gl", "onset": "gl", "rime": "ass", "wordEn": "glass", "meaningAr": "كوب زجاجي", "image": "./assets/unit3/glass.webp" },
+      { "id": "u3-p-globe", "blend": "gl", "onset": "gl", "rime": "obe", "wordEn": "globe", "meaningAr": "كرة أرضية", "image": "./assets/unit3/globe.webp" },
+      { "id": "u3-p-glove", "blend": "gl", "onset": "gl", "rime": "ove", "wordEn": "glove", "meaningAr": "قفاز", "image": "./assets/unit3/glove.webp" },
+      { "id": "u3-p-glue", "blend": "gl", "onset": "gl", "rime": "ue", "wordEn": "glue", "meaningAr": "غراء / صمغ", "image": "./assets/unit3/glue.webp" },
+      { "id": "u3-p-slide", "blend": "sl", "onset": "sl", "rime": "ide", "wordEn": "slide", "meaningAr": "زحليقة", "image": "./assets/unit3/slide.webp" },
+      { "id": "u3-p-sled", "blend": "sl", "onset": "sl", "rime": "ed", "wordEn": "sled", "meaningAr": "زلّاجة ثلج", "image": "./assets/unit3/sled.webp" },
+      { "id": "u3-p-slice", "blend": "sl", "onset": "sl", "rime": "ice", "wordEn": "slice", "meaningAr": "شريحة", "image": "./assets/unit3/slice.webp" },
+      { "id": "u3-p-slim", "blend": "sl", "onset": "sl", "rime": "im", "wordEn": "slim", "meaningAr": "نحيف", "image": "./assets/unit3/slim.webp" },
+      { "id": "u3-p-plane", "blend": "pl", "onset": "pl", "rime": "ane", "wordEn": "plane", "meaningAr": "طائرة", "image": "./assets/unit3/plane.webp" },
+      { "id": "u3-p-plant", "blend": "pl", "onset": "pl", "rime": "ant", "wordEn": "plant", "meaningAr": "نبتة", "image": "./assets/unit3/plant.webp" },
+      { "id": "u3-p-plate", "blend": "pl", "onset": "pl", "rime": "ate", "wordEn": "plate", "meaningAr": "طبق", "image": "./assets/unit3/plate.webp" },
+      { "id": "u3-p-plum", "blend": "pl", "onset": "pl", "rime": "um", "wordEn": "plum", "meaningAr": "برقوق", "image": "./assets/unit3/plum.webp" }
+    ]
+  },
+  "grammar": {
+    "titleEn": "Possessive Adjectives",
+    "titleAr": "صفات الملكية (my / your / his / her / its / our / their)",
+    "rules": [
+      {
+        "id": "u3-g1",
+        "pronoun": "I / You",
+        "beVerb": "my / your",
+        "contraction": "my watch / your watch",
+        "negative": "مفرد ومتكلم ومخاطب",
+        "exampleEn": "It's my watch.",
+        "negativeExampleEn": "Your watch is nice.",
+        "explanationAr": "نستخدم my للأشياء التي أملكها، و your للأشياء التي تملكها أنت."
+      },
+      {
+        "id": "u3-g2",
+        "pronoun": "He / She / It",
+        "beVerb": "his / her / its",
+        "contraction": "his / her / its",
+        "negative": "مفرد غائب",
+        "exampleEn": "It's his camera.",
+        "negativeExampleEn": "It's her bag.",
+        "explanationAr": "نستخدم his للمذكر، و her للمؤنث، و its لغير العاقل."
+      },
+      {
+        "id": "u3-g3",
+        "pronoun": "We / They",
+        "beVerb": "our / their",
+        "contraction": "our / their",
+        "negative": "جمع",
+        "exampleEn": "They're our bicycles.",
+        "negativeExampleEn": "They're their computers.",
+        "explanationAr": "نستخدم our لنا نحن، و their لهم هم."
+      }
+    ],
+    "tasks": [
+      {
+        "id": "u3-gt1",
+        "mode": "build",
+        "promptAr": "رتّبي الجملة للإجابة عن الكاميرا (للمذكر):",
+        "questionEn": "Whose camera is this?",
+        "image": "./assets/unit3/camera.webp",
+        "targetWords": ["It's", "his", "camera."],
+        "distractorWords": ["her"],
+        "hintAr": "للمذكر نستخدم صفة الملكية his قبل camera.",
+        "keyWordIndex": 1
+      },
+      {
+        "id": "u3-gt2",
+        "mode": "build",
+        "promptAr": "كوّني جملة عن الهاتف المحمول (للبنت):",
+        "image": "./assets/unit3/cell_phone.webp",
+        "targetWords": ["It's", "her", "cell-phone."],
+        "distractorWords": ["his"],
+        "hintAr": "للمؤنث نستخدم صفة الملكية her.",
+        "keyWordIndex": 1
+      },
+      {
+        "id": "u3-gt3",
+        "mode": "build",
+        "promptAr": "كوّني جملة عن الحواسيب (لمجموعة):",
+        "image": "./assets/unit3/computer.webp",
+        "targetWords": ["They're", "their", "computers."],
+        "distractorWords": ["its"],
+        "hintAr": "للجمع الغائب نستخدم their قبل computers.",
+        "keyWordIndex": 1
+      },
+      {
+        "id": "u3-gt4",
+        "mode": "build",
+        "promptAr": "كوّني جملة عن ساعتك الخاصة:",
+        "image": "./assets/unit3/watch.webp",
+        "targetWords": ["My", "watch", "is", "blue."],
+        "distractorWords": ["Our"],
+        "hintAr": "عند الحديث عن ملكيتي أبدأ بـ My.",
+        "keyWordIndex": 0
+      },
+      {
+        "id": "u3-gt5",
+        "mode": "question",
+        "promptAr": "رتّبي السؤال عن صاحب المحفظة:",
+        "image": "./assets/unit3/wallet.webp",
+        "targetWords": ["Whose", "wallet", "is", "this?"],
+        "distractorWords": ["What"],
+        "hintAr": "نبدأ سؤال الملكية بـ Whose ثم اسم الشيء.",
+        "keyWordIndex": 0
+      }
+    ]
+  },
+  "reading": {
+    "titleEn": "The Miser",
+    "titleAr": "البخيل",
+    "moralEn": "It is a curse to be a miser.",
+    "moralAr": "العِبرة: البخل يحرم صاحبه من الاستفادة بما يملك.",
+    "sentences": [
+      {
+        "id": "u3-r1",
+        "textEn": "There was once a miser. He melted all his money into a block of gold and buried it in a pit.",
+        "image": "./assets/unit3/story_miser.webp",
+        "speakerNoteAr": "البخيل يدفن قطعة الذهب في حفرة"
+      },
+      {
+        "id": "u3-r2",
+        "textEn": "Every day he would dig it up and smile to see it.",
+        "image": "./assets/unit3/story_miser.webp",
+        "speakerNoteAr": "عادته اليومية في النظر للذهب فقط"
+      },
+      {
+        "id": "u3-r3",
+        "textEn": "One night the gold-block was stolen. So, the miser was in tears.",
+        "image": "./assets/unit3/story_miser.webp",
+        "speakerNoteAr": "اختفاء الذهب وحزن البخيل"
+      },
+      {
+        "id": "u3-r4",
+        "textEn": "A friend of his saw him weeping and said, \"You should bury a stone in the pit and look at it every day.\"",
+        "image": "./assets/unit3/story_miser.webp",
+        "speakerNoteAr": "نصيحة الصديق الحكيمة"
+      },
+      {
+        "id": "u3-r5",
+        "textEn": "\"You never spent money when you had it. Was it better than a stone anyway?\"",
+        "image": "./assets/unit3/story_miser.webp",
+        "speakerNoteAr": "خاتمة القصة"
+      }
+    ],
+    "glossary": {
+      "there": "كان هناك",
+      "was": "كان",
+      "once": "ذات مرة",
+      "a": "أداة نكرة",
+      "miser": "شخص بخيل",
+      "he": "هو",
+      "melted": "أذابَ",
+      "all": "كل",
+      "his": "خاصته",
+      "money": "المال",
+      "into": "إلى",
+      "block": "كتلة / قطعة",
+      "of": "من",
+      "gold": "ذهب",
+      "and": "و",
+      "buried": "دفنَ",
+      "it": "هو (غير العاقل)",
+      "in": "في",
+      "pit": "حفرة",
+      "every": "كل",
+      "day": "يوم",
+      "would": "اعتاد أن",
+      "dig": "يحفر",
+      "up": "يُخرج",
+      "smile": "يبتسم",
+      "to": "لـ",
+      "see": "يرى",
+      "one": "إحدى",
+      "night": "ليلة",
+      "the": "الـ",
+      "gold-block": "كتلة الذهب",
+      "stolen": "سُرقت",
+      "so": "لذلك",
+      "tears": "دموع",
+      "friend": "صديق",
+      "saw": "رآه",
+      "him": "إياه",
+      "weeping": "يبكي",
+      "said": "قال",
+      "you": "أنت",
+      "should": "ينبغي أن",
+      "bury": "تدفن",
+      "stone": "حجراً",
+      "look": "تنظر",
+      "at": "إلى",
+      "never": "لم ... أبداً",
+      "spent": "تنفق",
+      "when": "عندما",
+      "had": "كنت تملكه",
+      "better": "أفضل",
+      "than": "من",
+      "anyway": "على أي حال",
+      "is": "يكون",
+      "curse": "نقمة / أمر سيئ",
+      "be": "أن تكون"
+    }
+  },
+  "review": {
+    "questions": [
+      {
+        "id": "u3-rev1",
+        "type": "grammar",
+        "promptAr": "اختاري صفة الملكية الصحيحة:",
+        "promptEn": "He has a computer. ___ computer is new.",
+        "audioText": "He has a computer.",
+        "image": "./assets/unit3/computer.webp",
+        "options": ["His", "Her", "Our"],
+        "correctAnswer": "His",
+        "hintAr": "الضمير في الجملة الأولى He، وصفة الملكية له هي His."
+      },
+      {
+        "id": "u3-rev2",
+        "type": "action",
+        "promptAr": "ما الفعل المناسب لهذه الصورة؟",
+        "image": "./assets/unit3/smell.webp",
+        "options": ["smell", "buy", "sell"],
+        "correctAnswer": "smell",
+        "hintAr": "الطفل يشمّ الزهرة — الفعل هو smell."
+      },
+      {
+        "id": "u3-rev3",
+        "type": "grammar",
+        "promptAr": "اختاري صفة الملكية الصحيحة للمؤنث:",
+        "promptEn": "She has a wallet. ___ wallet is nice.",
+        "audioText": "She has a wallet.",
+        "image": "./assets/unit3/wallet.webp",
+        "options": ["Her", "His", "Their"],
+        "correctAnswer": "Her",
+        "hintAr": "الضمير She يأخذ Her."
+      },
+      {
+        "id": "u3-rev4",
+        "type": "grammar",
+        "promptAr": "اختاري صفة الملكية للقطة (غير عاقل):",
+        "promptEn": "It is a cat. ___ eyes are blue.",
+        "audioText": "It is a cat.",
+        "options": ["Its", "Their", "His"],
+        "correctAnswer": "Its",
+        "hintAr": "الضمير It يأخذ صفة الملكية Its."
+      },
+      {
+        "id": "u3-rev5",
+        "type": "conversation",
+        "promptAr": "اختاري الرد المناسب من محادثة المطعم:",
+        "promptEn": "What would you like to eat?",
+        "audioText": "What would you like to eat?",
+        "options": ["I'll have a dish of spaghetti.", "It is my camera.", "No, she isn't."],
+        "correctAnswer": "I'll have a dish of spaghetti.",
+        "hintAr": "السؤال عن الطعام الذي ترغبين في تناوله."
+      }
+    ]
   }
 }

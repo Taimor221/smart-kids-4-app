@@ -5,8 +5,11 @@ import type { SpeechRate } from '../../services/storage';
 import { speakText, stopSpeaking } from '../../services/tts';
 import { StationShell } from '../ui/StationShell';
 import { StationCompleteCard } from '../ui/StationCompleteCard';
+import { StoryImage } from '../ui/StoryImage';
 
 interface Props {
+  unitTitleEn: string;
+  unitTitleAr: string;
   questions: ReviewQuestion[];
   speechRate: SpeechRate;
   onToggleRate: () => void;
@@ -16,6 +19,8 @@ interface Props {
 }
 
 export function ReviewStation({
+  unitTitleEn,
+  unitTitleAr,
   questions,
   speechRate,
   onToggleRate,
@@ -29,6 +34,7 @@ export function ReviewStation({
   const [eliminatedOpt, setEliminatedOpt] = useState<string | null>(null);
   const [solved, setSolved] = useState(false);
   const [feedbackAr, setFeedbackAr] = useState<string | null>(null);
+  const [popCount, setPopCount] = useState(0);
   const [finished, setFinished] = useState(false);
 
   useEffect(() => () => stopSpeaking(), []);
@@ -47,6 +53,7 @@ export function ReviewStation({
     if (solved || !current) return;
     if (opt === current.correctAnswer) {
       setSolved(true);
+      setPopCount((c) => c + 1);
       setFeedbackAr('إجابة صحيحة. التركيب والمعنى متطابقان.');
       speakText(opt, { rate: speechRate });
       return;
@@ -82,7 +89,7 @@ export function ReviewStation({
         <div className="space-y-4 max-w-lg mx-auto w-full">
           <StationCompleteCard
             stationTitleAr="المراجعة والواجب"
-            summaryAr="أتممتِ جميع أسئلة مراجعة الوحدة الأولى (Occupations 1)."
+            summaryAr={`أتممتِ جميع أسئلة مراجعة وحدة "${unitTitleAr}" (${unitTitleEn}).`}
             onContinue={onExit}
           />
           <button
@@ -110,7 +117,7 @@ export function ReviewStation({
       <div className="bg-white border border-[#E5E2DC] rounded-3xl p-6 sm:p-8 shadow-xs space-y-6">
         <div className="flex items-center justify-between">
           <span className="text-xs font-bold px-3 py-1 rounded-full bg-[#CCFBF1] text-[#115E59]">
-            مراجعة الوحدة الأولى
+            مراجعة: {unitTitleAr}
           </span>
           <span className="text-xs font-semibold text-[#6B7280]">
             {index + 1} / {questions.length}
@@ -122,7 +129,10 @@ export function ReviewStation({
         {current.promptEn && (
           <button
             type="button"
-            onClick={() => speakText(current.audioText ?? current.promptEn!, { rate: speechRate })}
+            onClick={() => {
+              setPopCount((c) => c + 1);
+              speakText(current.audioText ?? current.promptEn!, { rate: speechRate });
+            }}
             className="mx-auto flex items-center gap-2.5 px-5 py-3 rounded-2xl bg-[#FAF9F6] border border-[#E7E5DF] hover:border-[#0F766E] transition"
             dir="ltr"
           >
@@ -132,10 +142,11 @@ export function ReviewStation({
         )}
 
         {current.image && (
-          <img
+          <StoryImage
             src={current.image}
             alt="review item"
-            className="w-44 h-32 mx-auto object-contain rounded-2xl"
+            popTrigger={popCount}
+            className="w-40 h-40 mx-auto object-contain rounded-2xl"
           />
         )}
 

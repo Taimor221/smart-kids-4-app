@@ -3,11 +3,482 @@
   "number": 6,
   "titleEn": "At the park",
   "titleAr": "في الحديقة",
-  "subtitleAr": "استخدام (There is / There are) ووصف الحديقة",
-  "status": "coming_soon",
+  "subtitleAr": "استخدام (There is / There are) ووصف الحديقة ومراجعة Do you like?",
+  "status": "active",
+  "foundationsDescAr": "الفرق بين There is للمفرد وغير المعدود، و There are للجمع، ومراجعة Do you like?.",
   "syllabusPreview": {
     "vocabs": ["a bench", "a pond", "a tree", "a slide", "a swing", "a seesaw"],
     "grammar": "There is / There are",
     "reading": "The Cock and the Jewel"
+  },
+  "foundations": [
+    {
+      "id": "u6-f1",
+      "titleAr": "استخدام There is للمفرد وغير المعدود",
+      "ruleEn": "There is a pond.  |  There is milk.",
+      "explanationAr": "نستخدم There is (يوجد) عندما نتحدث عن شيء واحد مفرد (مثل a pond) أو اسم غير معدود (مثل milk أو tea).",
+      "examples": [
+        { "en": "There is a pond in the park.", "ar": "توجد بركة في الحديقة.", "highlight": "There is" },
+        { "en": "There is tea on the table.", "ar": "يوجد شاي على الطاولة.", "highlight": "There is" }
+      ],
+      "quickCheck": {
+        "promptAr": "اختاري التعبير الصحيح لمفرد (أرجوحة واحدة):",
+        "sentenceBefore": "",
+        "sentenceAfter": "a swing in the park.",
+        "options": ["There is", "There are", "Are there"],
+        "correctAnswer": "There is",
+        "hintAr": "كلمة a swing مفرد واحد، لذلك نستخدم There is.",
+        "speakFull": "There is a swing in the park."
+      }
+    },
+    {
+      "id": "u6-f2",
+      "titleAr": "استخدام There are للجمع",
+      "ruleEn": "There are two seesaws.  |  There are trees.",
+      "explanationAr": "نستخدم There are (توجد) عندما نتحدث عن شيئين أو أكثر (أسماء جمع تنتهي بـ s).",
+      "examples": [
+        { "en": "There are two seesaws in the park.", "ar": "توجد أرجوحتا توازن في الحديقة.", "highlight": "There are" },
+        { "en": "There are benches in the garden.", "ar": "توجد مقاعد في الحديقة.", "highlight": "There are" }
+      ],
+      "quickCheck": {
+        "promptAr": "اختاري التعبير الصحيح للجمع (slides):",
+        "sentenceBefore": "",
+        "sentenceAfter": "slides in the park.",
+        "options": ["There is", "There are", "Is there"],
+        "correctAnswer": "There are",
+        "hintAr": "كلمة slides جمع، لذلك نستخدم There are.",
+        "speakFull": "There are slides in the park."
+      }
+    },
+    {
+      "id": "u6-f3",
+      "titleAr": "السؤال بـ Is there / Are there ومراجعة Do you like?",
+      "ruleEn": "Is there a pond?  |  Do you like orange juice?",
+      "explanationAr": "نقلب الكلمتين لتكوين السؤال: Is there للمفرد و Are there للجمع. وللسؤال عما تحبينه نستخدم Do you like? ونجيب بـ Yes, I do أو No, I don't.",
+      "examples": [
+        { "en": "Is there a slide? Yes, there is.", "ar": "هل توجد زحليقة؟ نعم.", "highlight": "Is there" },
+        { "en": "Do you like orange juice? Yes, I do.", "ar": "هل تحب عصير البرتقال؟ نعم.", "highlight": "Do you like" }
+      ],
+      "quickCheck": {
+        "promptAr": "اختاري الإجابة القصيرة الصحيحة لسؤال (Do you like orange juice?):",
+        "sentenceBefore": "",
+        "sentenceAfter": "",
+        "options": ["Yes, I do.", "Yes, there is.", "Yes, he does."],
+        "correctAnswer": "Yes, I do.",
+        "hintAr": "السؤال يبدأ بـ Do you فتكون الإجابة المثبتة Yes, I do.",
+        "speakFull": "Yes, I do."
+      }
+    }
+  ],
+  "conversation": {
+    "titleEn": "Listen and Repeat",
+    "sceneImage": "./assets/unit6/conversation_food.webp",
+    "lines": [
+      {
+        "id": "u6-c1",
+        "speaker": "Boy 1",
+        "speakerAr": "الصديق الأول",
+        "role": "partner",
+        "textEn": "What kind of food do you like?",
+        "meaningAr": "أي نوع من الطعام تحب؟"
+      },
+      {
+        "id": "u6-c2",
+        "speaker": "Boy 2",
+        "speakerAr": "الصديق الثاني",
+        "role": "learner",
+        "textEn": "I'd like pizza. Do you like it?",
+        "meaningAr": "أود البيتزا. هل تحبها؟"
+      },
+      {
+        "id": "u6-c3",
+        "speaker": "Boy 1",
+        "speakerAr": "الصديق الأول",
+        "role": "partner",
+        "textEn": "No, I don't, but I like spaghetti.",
+        "meaningAr": "لا، لا أحبها، ولكني أحب المعكرونة."
+      },
+      {
+        "id": "u6-c4",
+        "speaker": "Boy 1",
+        "speakerAr": "الصديق الأول",
+        "role": "partner",
+        "textEn": "Do you like orange juice?",
+        "meaningAr": "هل تحب عصير البرتقال؟"
+      },
+      {
+        "id": "u6-c5",
+        "speaker": "Boy 2",
+        "speakerAr": "الصديق الثاني",
+        "role": "learner",
+        "textEn": "Yes, I do.",
+        "meaningAr": "نعم، أحبه."
+      }
+    ]
+  },
+  "vocabs": {
+    "vocabLabelAr": "بطاقات الحديقة",
+    "languagePatterns": [
+      {
+        "questionEn": "Is there a pond?",
+        "answerEn": "Yes, there is. / No, there isn't.",
+        "noteAr": "للسؤال عن وجود شيء مفرد نبدأ بـ Is there."
+      },
+      {
+        "questionEn": "Are there trees?",
+        "answerEn": "Yes, there are. / No, there aren't.",
+        "noteAr": "للسؤال عن وجود أشياء جمع نبدأ بـ Are there."
+      }
+    ],
+    "items": [
+      {
+        "id": "u6-v-bench",
+        "category": "vocab",
+        "wordEn": "a bench",
+        "article": "a",
+        "pluralEn": "benches",
+        "meaningAr": "مقعد حديقة",
+        "exampleEn": "There is a bench in the park.",
+        "image": "./assets/unit6/bench.webp"
+      },
+      {
+        "id": "u6-v-pond",
+        "category": "vocab",
+        "wordEn": "a pond",
+        "article": "a",
+        "pluralEn": "ponds",
+        "meaningAr": "بركة ماء",
+        "exampleEn": "Is there a pond in the park?",
+        "image": "./assets/unit6/pond.webp"
+      },
+      {
+        "id": "u6-v-tree",
+        "category": "vocab",
+        "wordEn": "a tree",
+        "article": "a",
+        "pluralEn": "trees",
+        "meaningAr": "شجرة",
+        "exampleEn": "Are there trees? Yes, there are.",
+        "image": "./assets/unit6/tree.webp"
+      },
+      {
+        "id": "u6-v-slide",
+        "category": "vocab",
+        "wordEn": "a slide",
+        "article": "a",
+        "pluralEn": "slides",
+        "meaningAr": "زحليقة",
+        "exampleEn": "Is there a slide in the park?",
+        "image": "./assets/unit6/slide.webp"
+      },
+      {
+        "id": "u6-v-swing",
+        "category": "vocab",
+        "wordEn": "a swing",
+        "article": "a",
+        "pluralEn": "swings",
+        "meaningAr": "أرجوحة",
+        "exampleEn": "Are there swings in the park?",
+        "image": "./assets/unit6/swing.webp"
+      },
+      {
+        "id": "u6-v-seesaw",
+        "category": "vocab",
+        "wordEn": "a seesaw",
+        "article": "a",
+        "pluralEn": "seesaws",
+        "meaningAr": "أرجوحة توازن",
+        "exampleEn": "There are two seesaws in the park.",
+        "image": "./assets/unit6/seesaw.webp"
+      },
+      {
+        "id": "u6-a-relax",
+        "category": "action",
+        "wordEn": "relax",
+        "meaningAr": "يسترخي",
+        "exampleEn": "He likes to relax in the park.",
+        "image": "./assets/unit6/relax.webp"
+      },
+      {
+        "id": "u6-a-exercise",
+        "category": "action",
+        "wordEn": "exercise",
+        "meaningAr": "يتمرّن رياضياً",
+        "exampleEn": "We exercise every morning.",
+        "image": "./assets/unit6/exercise.webp"
+      },
+      {
+        "id": "u6-a-kick",
+        "category": "action",
+        "wordEn": "kick",
+        "meaningAr": "يركل الكرة",
+        "exampleEn": "He can kick the ball.",
+        "image": "./assets/unit6/kick.webp"
+      },
+      {
+        "id": "u6-a-bounce",
+        "category": "action",
+        "wordEn": "bounce",
+        "meaningAr": "ينط / يرتد",
+        "exampleEn": "Children love to bounce.",
+        "image": "./assets/unit6/bounce.webp"
+      },
+      {
+        "id": "u6-a-pull",
+        "category": "action",
+        "wordEn": "pull",
+        "meaningAr": "يسحب",
+        "exampleEn": "He can pull the wagon.",
+        "image": "./assets/unit6/pull.webp"
+      },
+      {
+        "id": "u6-a-push",
+        "category": "action",
+        "wordEn": "push",
+        "meaningAr": "يدفع",
+        "exampleEn": "They help push the car.",
+        "image": "./assets/unit6/push.webp"
+      }
+    ]
+  },
+  "phonics": {
+    "titleAr": "دمج الأصوات: -ng / sm / sw",
+    "blends": [
+      { "blend": "ng", "soundHintAr": "المقطع -ng في نهاية الكلمة ينطق بصوت أنفي ناعم (مثل king)", "position": "end" },
+      { "blend": "sm", "soundHintAr": "ينطق /s/ ثم /m/ متصلين بسلاسة", "position": "start" },
+      { "blend": "sw", "soundHintAr": "ينطق /s/ ثم /w/ متصلين بسلاسة", "position": "start" }
+    ],
+    "words": [
+      { "id": "u6-p-king", "blend": "ng", "onset": "ki", "rime": "ng", "position": "end", "wordEn": "king", "meaningAr": "مَلِك", "image": "./assets/unit6/king.webp" },
+      { "id": "u6-p-ring", "blend": "ng", "onset": "ri", "rime": "ng", "position": "end", "wordEn": "ring", "meaningAr": "خاتم", "image": "./assets/unit6/ring.webp" },
+      { "id": "u6-p-long", "blend": "ng", "onset": "lo", "rime": "ng", "position": "end", "wordEn": "long", "meaningAr": "طويل", "image": "./assets/unit6/long.webp" },
+      { "id": "u6-p-song", "blend": "ng", "onset": "so", "rime": "ng", "position": "end", "wordEn": "song", "meaningAr": "أغنية", "image": "./assets/unit6/song.webp" },
+      { "id": "u6-p-smile", "blend": "sm", "onset": "sm", "rime": "ile", "position": "start", "wordEn": "smile", "meaningAr": "ابتسامة", "image": "./assets/unit6/smile.webp" },
+      { "id": "u6-p-smell", "blend": "sm", "onset": "sm", "rime": "ell", "position": "start", "wordEn": "smell", "meaningAr": "يشمّ", "image": "./assets/unit6/smell.webp" },
+      { "id": "u6-p-smoke", "blend": "sm", "onset": "sm", "rime": "oke", "position": "start", "wordEn": "smoke", "meaningAr": "دخان", "image": "./assets/unit6/smoke.webp" },
+      { "id": "u6-p-swim", "blend": "sw", "onset": "sw", "rime": "im", "position": "start", "wordEn": "swim", "meaningAr": "يسبح", "image": "./assets/unit6/swim.webp" },
+      { "id": "u6-p-swan", "blend": "sw", "onset": "sw", "rime": "an", "position": "start", "wordEn": "swan", "meaningAr": "بجعة", "image": "./assets/unit6/swan.webp" },
+      { "id": "u6-p-sweet", "blend": "sw", "onset": "sw", "rime": "eet", "position": "start", "wordEn": "sweet", "meaningAr": "حلوى", "image": "./assets/unit6/sweet.webp" }
+    ]
+  },
+  "grammar": {
+    "titleEn": "There is / There are",
+    "titleAr": "استخدام (There is / There are) في الإثبات والسؤال",
+    "rules": [
+      {
+        "id": "u6-g1",
+        "pronoun": "Singular / Non-count",
+        "beVerb": "There is",
+        "contraction": "Is there ...?",
+        "negative": "No, there isn't.",
+        "exampleEn": "There is a pond in the park.",
+        "negativeExampleEn": "Is there milk? No, there isn't.",
+        "explanationAr": "نستخدم There is للمفرد وغير المعدود، وفي السؤال نبدأ بـ Is there."
+      },
+      {
+        "id": "u6-g2",
+        "pronoun": "Plural (2+)",
+        "beVerb": "There are",
+        "contraction": "Are there ...?",
+        "negative": "No, there aren't.",
+        "exampleEn": "There are two seesaws in the park.",
+        "negativeExampleEn": "Are there ponds? No, there aren't.",
+        "explanationAr": "نستخدم There are للجمع، وفي السؤال نبدأ بـ Are there."
+      }
+    ],
+    "tasks": [
+      {
+        "id": "u6-gt1",
+        "mode": "build",
+        "promptAr": "رتّبي الجملة عن وجود بركة في الحديقة:",
+        "image": "./assets/unit6/pond.webp",
+        "targetWords": ["There", "is", "a", "pond."],
+        "distractorWords": ["are"],
+        "hintAr": "بركة واحدة (a pond) مفرد، فنستخدم There is.",
+        "keyWordIndex": 1
+      },
+      {
+        "id": "u6-gt2",
+        "mode": "build",
+        "promptAr": "رتّبي الجملة عن وجود مقاعد جمع:",
+        "image": "./assets/unit6/bench.webp",
+        "targetWords": ["There", "are", "benches."],
+        "distractorWords": ["is"],
+        "hintAr": "كلمة benches جمع، فتأخذ There are.",
+        "keyWordIndex": 1
+      },
+      {
+        "id": "u6-gt3",
+        "mode": "question",
+        "promptAr": "كوّني سؤالاً عن وجود زحليقة في الحديقة:",
+        "image": "./assets/unit6/slide.webp",
+        "targetWords": ["Is", "there", "a", "slide?"],
+        "distractorWords": ["Are"],
+        "hintAr": "للمفرد a slide نبدأ السؤال بـ Is there.",
+        "keyWordIndex": 0
+      },
+      {
+        "id": "u6-gt4",
+        "mode": "question",
+        "promptAr": "كوّني سؤالاً عن وجود أراجيح جمع:",
+        "image": "./assets/unit6/swing.webp",
+        "targetWords": ["Are", "there", "swings?"],
+        "distractorWords": ["Is"],
+        "hintAr": "للجمع swings نبدأ السؤال بـ Are there.",
+        "keyWordIndex": 0
+      },
+      {
+        "id": "u6-gt5",
+        "mode": "negative",
+        "promptAr": "كوّني إجابة قصيرة منفية للجمع:",
+        "questionEn": "Are there ponds in the park?",
+        "image": "./assets/unit6/pond.webp",
+        "targetWords": ["No,", "there", "aren't."],
+        "distractorWords": ["isn't."],
+        "hintAr": "للجمع نستخدم الاختصار aren't.",
+        "keyWordIndex": 2
+      }
+    ]
+  },
+  "reading": {
+    "titleEn": "The Cock and the Jewel",
+    "titleAr": "الديك والجوهرة",
+    "moralEn": "Gems can't pacify hunger.",
+    "moralAr": "العِبرة: الجواهر لا تُشبع الجوع؛ لكل شيء قيمته في وقته المناسب.",
+    "sentences": [
+      {
+        "id": "u6-r1",
+        "textEn": "A cock was scratching the ground with his claws looking for a tasty morsel to eat.",
+        "image": "./assets/unit6/story_cock_jewel.webp",
+        "speakerNoteAr": "الديك يبحث في الأرض عن طعام"
+      },
+      {
+        "id": "u6-r2",
+        "textEn": "While doing so, he chanced to turn over a stone and find a shining gem under it.",
+        "image": "./assets/unit6/story_cock_jewel.webp",
+        "speakerNoteAr": "اكتشاف الجوهرة اللامعة تحت الحجر"
+      },
+      {
+        "id": "u6-r3",
+        "textEn": "\"Cock-a-doodle-do!\" cried the cock and said, \"It looks very fine and it may be valuable to some people.\"",
+        "image": "./assets/unit6/story_cock_jewel.webp",
+        "speakerNoteAr": "تعليق الديك على جمال الجوهرة"
+      },
+      {
+        "id": "u6-r4",
+        "textEn": "\"But I would rather have a nice grain of corn.\"",
+        "image": "./assets/unit6/story_cock_jewel.webp",
+        "speakerNoteAr": "تفضيل الديك لحبة الذرة عند الجوع"
+      }
+    ],
+    "glossary": {
+      "a": "أداة نكرة",
+      "cock": "ديك",
+      "was": "كان",
+      "scratching": "ينبش / يخدش",
+      "the": "الـ",
+      "ground": "الأرض",
+      "with": "بـ",
+      "his": "خاصته",
+      "claws": "مخالبه",
+      "looking": "يبحث",
+      "for": "عن",
+      "tasty": "لذيذة",
+      "morsel": "لقمة صغيرة",
+      "to": "لـ",
+      "eat": "يأكل",
+      "while": "بينما",
+      "doing": "يفعل",
+      "so": "ذلك",
+      "he": "هو",
+      "chanced": "صادفَ",
+      "turn": "يقلب",
+      "over": "فوق / يقلب",
+      "stone": "حجراً",
+      "and": "و",
+      "find": "يجد",
+      "shining": "لامعة",
+      "gem": "جوهرة",
+      "under": "تحت",
+      "it": "هو (الحجر / الجوهرة)",
+      "cock-a-doodle-do": "صياح الديك",
+      "cried": "صاحَ",
+      "said": "قال",
+      "looks": "تبدو",
+      "very": "جداً",
+      "fine": "جميلة / رائعة",
+      "may": "ربما",
+      "be": "تكون",
+      "valuable": "قيّمة / ثمينة",
+      "some": "بعض",
+      "people": "الناس",
+      "but": "لكن",
+      "i": "أنا",
+      "would": "أودّ",
+      "rather": "أفضّل",
+      "have": "أن أحصل على",
+      "nice": "طيبة / لطيفة",
+      "grain": "حبّة",
+      "of": "من",
+      "corn": "الذرة",
+      "gems": "الجواهر",
+      "can't": "لا تستطيع",
+      "pacify": "تُسكّن / تُشبع",
+      "hunger": "الجوع"
+    }
+  },
+  "review": {
+    "questions": [
+      {
+        "id": "u6-rev1",
+        "type": "vocab",
+        "promptAr": "ما اللعبة التي تظهر في الصورة؟",
+        "image": "./assets/unit6/seesaw.webp",
+        "options": ["a seesaw", "a pond", "a bench"],
+        "correctAnswer": "a seesaw",
+        "hintAr": "أرجوحة التوازن في الحديقة هي a seesaw."
+      },
+      {
+        "id": "u6-rev2",
+        "type": "action",
+        "promptAr": "اختاري الفعل الذي تعبّر عنه الصورة:",
+        "image": "./assets/unit6/kick.webp",
+        "options": ["kick", "relax", "pull"],
+        "correctAnswer": "kick",
+        "hintAr": "ركل الكرة بالقدم هو kick."
+      },
+      {
+        "id": "u6-rev3",
+        "type": "grammar",
+        "promptAr": "أكملي الجملة باستخدام There is أو There are:",
+        "promptEn": "___ a tree in the street.",
+        "audioText": "a tree in the street.",
+        "image": "./assets/unit6/tree.webp",
+        "options": ["There is", "There are", "Are there"],
+        "correctAnswer": "There is",
+        "hintAr": "شجرة واحدة (a tree) مفرد، فنختار There is."
+      },
+      {
+        "id": "u6-rev4",
+        "type": "grammar",
+        "promptAr": "أكملي السؤال للجمع:",
+        "promptEn": "___ there swings in the park?",
+        "audioText": "there swings in the park?",
+        "image": "./assets/unit6/swing.webp",
+        "options": ["Are", "Is", "Do"],
+        "correctAnswer": "Are",
+        "hintAr": "كلمة swings جمع، لذلك نبدأ السؤال بـ Are."
+      },
+      {
+        "id": "u6-rev5",
+        "type": "conversation",
+        "promptAr": "اختاري الإجابة المناسبة من محادثة الوحدة:",
+        "promptEn": "Do you like orange juice?",
+        "audioText": "Do you like orange juice?",
+        "options": ["Yes, I do.", "No, there isn't.", "It's his watch."],
+        "correctAnswer": "Yes, I do.",
+        "hintAr": "السؤال يبدأ بـ Do you like، والإجابة القصيرة المثبتة هي Yes, I do."
+      }
+    ]
   }
 }

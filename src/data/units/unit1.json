@@ -5,6 +5,7 @@
   "titleAr": "المهن ١",
   "subtitleAr": "التعريف بالمهن والأفعال وأفعال الكينونة (am / is / are)",
   "status": "active",
+  "foundationsDescAr": "ضمائر الفاعل (I, he, she, they)، والفرق بين a / an، والجمع بـ s.",
   "syllabusPreview": {
     "vocabs": ["a student", "a teacher", "an engineer", "a doctor", "a nurse", "a pilot"],
     "grammar": "Present Simple: Be-verbs (am / is / are)",
@@ -113,7 +114,7 @@
   ],
   "conversation": {
     "titleEn": "Listen and Repeat",
-    "sceneImage": "./assets/unit1/conversation_home.svg",
+    "sceneImage": "./assets/unit1/conversation_home.webp",
     "lines": [
       {
         "id": "c1",
@@ -150,6 +151,7 @@
     ]
   },
   "vocabs": {
+    "vocabLabelAr": "بطاقات المهن",
     "languagePatterns": [
       {
         "questionEn": "What does she do?",
@@ -165,63 +167,63 @@
     "items": [
       {
         "id": "v-student",
-        "category": "occupation",
+        "category": "vocab",
         "wordEn": "a student",
         "article": "a",
         "pluralEn": "students",
         "meaningAr": "طالب / طالبة",
         "exampleEn": "He is a student.",
-        "image": "./assets/unit1/student.svg"
+        "image": "./assets/unit1/student.webp"
       },
       {
         "id": "v-teacher",
-        "category": "occupation",
+        "category": "vocab",
         "wordEn": "a teacher",
         "article": "a",
         "pluralEn": "teachers",
         "meaningAr": "معلم / معلمة",
         "exampleEn": "She is a teacher.",
-        "image": "./assets/unit1/teacher.svg"
+        "image": "./assets/unit1/teacher.webp"
       },
       {
         "id": "v-engineer",
-        "category": "occupation",
+        "category": "vocab",
         "wordEn": "an engineer",
         "article": "an",
         "pluralEn": "engineers",
         "meaningAr": "مهندس / مهندسة",
         "exampleEn": "He is an engineer.",
-        "image": "./assets/unit1/engineer.svg"
+        "image": "./assets/unit1/engineer.webp"
       },
       {
         "id": "v-doctor",
-        "category": "occupation",
+        "category": "vocab",
         "wordEn": "a doctor",
         "article": "a",
         "pluralEn": "doctors",
         "meaningAr": "طبيب / طبيبة",
         "exampleEn": "They are doctors.",
-        "image": "./assets/unit1/doctor.svg"
+        "image": "./assets/unit1/doctor.webp"
       },
       {
         "id": "v-nurse",
-        "category": "occupation",
+        "category": "vocab",
         "wordEn": "a nurse",
         "article": "a",
         "pluralEn": "nurses",
         "meaningAr": "ممرضة",
         "exampleEn": "She is a nurse.",
-        "image": "./assets/unit1/nurse.svg"
+        "image": "./assets/unit1/nurse.webp"
       },
       {
         "id": "v-pilot",
-        "category": "occupation",
+        "category": "vocab",
         "wordEn": "a pilot",
         "article": "a",
         "pluralEn": "pilots",
         "meaningAr": "طيّار",
         "exampleEn": "He is a pilot.",
-        "image": "./assets/unit1/pilot.svg"
+        "image": "./assets/unit1/pilot.webp"
       },
       {
         "id": "a-work",
@@ -229,7 +231,7 @@
         "wordEn": "work",
         "meaningAr": "يعمل",
         "exampleEn": "I work at the desk.",
-        "image": "./assets/unit1/work.svg"
+        "image": "./assets/unit1/work.webp"
       },
       {
         "id": "a-build",
@@ -237,7 +239,7 @@
         "wordEn": "build",
         "meaningAr": "يبني",
         "exampleEn": "They build a wall.",
-        "image": "./assets/unit1/build.svg"
+        "image": "./assets/unit1/build.webp"
       },
       {
         "id": "a-fix",
@@ -245,7 +247,7 @@
         "wordEn": "fix",
         "meaningAr": "يُصلح",
         "exampleEn": "He can fix the car.",
-        "image": "./assets/unit1/fix.svg"
+        "image": "./assets/unit1/fix.webp"
       },
       {
         "id": "a-plant",
@@ -253,7 +255,7 @@
         "wordEn": "plant",
         "meaningAr": "يزرع",
         "exampleEn": "They plant a tree.",
-        "image": "./assets/unit1/plant.svg"
+        "image": "./assets/unit1/plant.webp"
       },
       {
         "id": "a-bake",
@@ -261,7 +263,7 @@
         "wordEn": "bake",
         "meaningAr": "يخبز",
         "exampleEn": "He can bake bread.",
-        "image": "./assets/unit1/bake.svg"
+        "image": "./assets/unit1/bake.webp"
       },
       {
         "id": "a-care",
@@ -269,30 +271,30 @@
         "wordEn": "care",
         "meaningAr": "يعتني",
         "exampleEn": "Nurses care for people.",
-        "image": "./assets/unit1/care.svg"
+        "image": "./assets/unit1/care.webp"
       }
     ]
   },
   "phonics": {
     "titleAr": "دمج الأصوات الساكنة: fl / cl / bl",
     "blends": [
-      { "blend": "fl", "soundHintAr": "ينطق /f/ ثم /l/ بسرعة دون فاصل" },
-      { "blend": "cl", "soundHintAr": "ينطق /k/ ثم /l/ بسرعة دون فاصل" },
-      { "blend": "bl", "soundHintAr": "ينطق /b/ ثم /l/ بسرعة دون فاصل" }
+      { "blend": "fl", "soundHintAr": "ينطق /f/ ثم /l/ بسرعة دون فاصل", "position": "start" },
+      { "blend": "cl", "soundHintAr": "ينطق /k/ ثم /l/ بسرعة دون فاصل", "position": "start" },
+      { "blend": "bl", "soundHintAr": "ينطق /b/ ثم /l/ بسرعة دون فاصل", "position": "start" }
     ],
     "words": [
-      { "id": "p-flag", "blend": "fl", "onset": "fl", "rime": "ag", "wordEn": "flag", "meaningAr": "عَلَم", "image": "./assets/unit1/flag.svg" },
-      { "id": "p-flame", "blend": "fl", "onset": "fl", "rime": "ame", "wordEn": "flame", "meaningAr": "شعلة / لهب", "image": "./assets/unit1/flame.svg" },
-      { "id": "p-flap", "blend": "fl", "onset": "fl", "rime": "ap", "wordEn": "flap", "meaningAr": "يرفرف", "image": "./assets/unit1/flap.svg" },
-      { "id": "p-flute", "blend": "fl", "onset": "fl", "rime": "ute", "wordEn": "flute", "meaningAr": "ناي", "image": "./assets/unit1/flute.svg" },
-      { "id": "p-clock", "blend": "cl", "onset": "cl", "rime": "ock", "wordEn": "clock", "meaningAr": "ساعة منبه", "image": "./assets/unit1/clock.svg" },
-      { "id": "p-clam", "blend": "cl", "onset": "cl", "rime": "am", "wordEn": "clam", "meaningAr": "محار / صدفة", "image": "./assets/unit1/clam.svg" },
-      { "id": "p-clap", "blend": "cl", "onset": "cl", "rime": "ap", "wordEn": "clap", "meaningAr": "يصفّق", "image": "./assets/unit1/clap.svg" },
-      { "id": "p-cliff", "blend": "cl", "onset": "cl", "rime": "iff", "wordEn": "cliff", "meaningAr": "جرف صخري", "image": "./assets/unit1/cliff.svg" },
-      { "id": "p-black", "blend": "bl", "onset": "bl", "rime": "ack", "wordEn": "black", "meaningAr": "أسود", "image": "./assets/unit1/black.svg" },
-      { "id": "p-blade", "blend": "bl", "onset": "bl", "rime": "ade", "wordEn": "blade", "meaningAr": "شفرة", "image": "./assets/unit1/blade.svg" },
-      { "id": "p-block", "blend": "bl", "onset": "bl", "rime": "ock", "wordEn": "block", "meaningAr": "مكعب بناء", "image": "./assets/unit1/block.svg" },
-      { "id": "p-blue", "blend": "bl", "onset": "bl", "rime": "ue", "wordEn": "blue", "meaningAr": "أزرق", "image": "./assets/unit1/blue.svg" }
+      { "id": "p-flag", "blend": "fl", "onset": "fl", "rime": "ag", "wordEn": "flag", "meaningAr": "عَلَم", "image": "./assets/unit1/flag.webp" },
+      { "id": "p-flame", "blend": "fl", "onset": "fl", "rime": "ame", "wordEn": "flame", "meaningAr": "شعلة / لهب", "image": "./assets/unit1/flame.webp" },
+      { "id": "p-flap", "blend": "fl", "onset": "fl", "rime": "ap", "wordEn": "flap", "meaningAr": "يرفرف", "image": "./assets/unit1/flap.webp" },
+      { "id": "p-flute", "blend": "fl", "onset": "fl", "rime": "ute", "wordEn": "flute", "meaningAr": "ناي", "image": "./assets/unit1/flute.webp" },
+      { "id": "p-clock", "blend": "cl", "onset": "cl", "rime": "ock", "wordEn": "clock", "meaningAr": "ساعة منبه", "image": "./assets/unit1/clock.webp" },
+      { "id": "p-clam", "blend": "cl", "onset": "cl", "rime": "am", "wordEn": "clam", "meaningAr": "محار / صدفة", "image": "./assets/unit1/clam.webp" },
+      { "id": "p-clap", "blend": "cl", "onset": "cl", "rime": "ap", "wordEn": "clap", "meaningAr": "يصفّق", "image": "./assets/unit1/clap.webp" },
+      { "id": "p-cliff", "blend": "cl", "onset": "cl", "rime": "iff", "wordEn": "cliff", "meaningAr": "جرف صخري", "image": "./assets/unit1/cliff.webp" },
+      { "id": "p-black", "blend": "bl", "onset": "bl", "rime": "ack", "wordEn": "black", "meaningAr": "أسود", "image": "./assets/unit1/black.webp" },
+      { "id": "p-blade", "blend": "bl", "onset": "bl", "rime": "ade", "wordEn": "blade", "meaningAr": "شفرة", "image": "./assets/unit1/blade.webp" },
+      { "id": "p-block", "blend": "bl", "onset": "bl", "rime": "ock", "wordEn": "block", "meaningAr": "مكعب بناء", "image": "./assets/unit1/block.webp" },
+      { "id": "p-blue", "blend": "bl", "onset": "bl", "rime": "ue", "wordEn": "blue", "meaningAr": "أزرق", "image": "./assets/unit1/blue.webp" }
     ]
   },
   "grammar": {
@@ -336,7 +338,7 @@
         "mode": "build",
         "promptAr": "رتّبي الكلمات للإجابة عن السؤال:",
         "questionEn": "What does she do?",
-        "image": "./assets/unit1/nurse.svg",
+        "image": "./assets/unit1/nurse.webp",
         "targetWords": ["She", "is", "a", "nurse."],
         "distractorWords": ["are"],
         "hintAr": "الضمير She مفرد، لذلك يأخذ الفعل is ثم a nurse.",
@@ -347,7 +349,7 @@
         "mode": "build",
         "promptAr": "رتّبي الكلمات للإجابة عن السؤال:",
         "questionEn": "What do they do?",
-        "image": "./assets/unit1/doctor.svg",
+        "image": "./assets/unit1/doctor.webp",
         "targetWords": ["They", "are", "doctors."],
         "distractorWords": ["is"],
         "hintAr": "الضمير They للجمع، لذلك يأخذ الفعل are ثم doctors.",
@@ -357,7 +359,7 @@
         "id": "gt-3",
         "mode": "build",
         "promptAr": "كوّني جملة صحيحة عن المهندس:",
-        "image": "./assets/unit1/engineer.svg",
+        "image": "./assets/unit1/engineer.webp",
         "targetWords": ["He", "is", "an", "engineer."],
         "distractorWords": ["a"],
         "hintAr": "تذكّري: He تأخذ is، وكلمة engineer تبدأ بـ e فتأخذ an.",
@@ -368,7 +370,7 @@
         "mode": "negative",
         "promptAr": "حوّلي الجملة التالية إلى النفي (ليس معلماً):",
         "questionEn": "He is a teacher.",
-        "image": "./assets/unit1/engineer.svg",
+        "image": "./assets/unit1/engineer.webp",
         "targetWords": ["He", "is", "not", "a", "teacher."],
         "distractorWords": ["are"],
         "hintAr": "للنفي نضع كلمة not مباشرة بعد الفعل is.",
@@ -379,7 +381,7 @@
         "mode": "negative",
         "promptAr": "كوّني جملة منفية للجمع (لسن ممرضات):",
         "questionEn": "We are doctors.",
-        "image": "./assets/unit1/doctor.svg",
+        "image": "./assets/unit1/doctor.webp",
         "targetWords": ["We", "are", "not", "nurses."],
         "distractorWords": ["is"],
         "hintAr": "الضمير We يأخذ are، ثم نضع not بعدها.",
@@ -389,7 +391,7 @@
         "id": "gt-6",
         "mode": "build",
         "promptAr": "كوّني جملة التحدث عن نفسك:",
-        "image": "./assets/unit1/student.svg",
+        "image": "./assets/unit1/student.webp",
         "targetWords": ["I", "am", "a", "student."],
         "distractorWords": ["is"],
         "hintAr": "الضمير I يأخذ دائماً الفعل am.",
@@ -406,37 +408,37 @@
       {
         "id": "r1",
         "textEn": "One day a peacock met a crane and said, \"So sorry for you.\"",
-        "image": "./assets/unit1/story_peacock_crane.svg",
+        "image": "./assets/unit1/story_peacock_crane.webp",
         "speakerNoteAr": "بداية القصة — لقاء الطاووس والكركي"
       },
       {
         "id": "r2",
         "textEn": "\"You have so dull feathers.\"",
-        "image": "./assets/unit1/story_peacock_crane.svg",
+        "image": "./assets/unit1/story_peacock_crane.webp",
         "speakerNoteAr": "الطاووس يتحدث عن ريش الكركي"
       },
       {
         "id": "r3",
         "textEn": "\"Look at the fine colors of my feathers.\"",
-        "image": "./assets/unit1/story_peacock_crane.svg",
+        "image": "./assets/unit1/story_peacock_crane.webp",
         "speakerNoteAr": "الطاووس يتفاخر بألوان ريشه"
       },
       {
         "id": "r4",
         "textEn": "\"Well!\" replied the crane, \"Your look is brighter than mine.\"",
-        "image": "./assets/unit1/story_crane_sky.svg",
+        "image": "./assets/unit1/story_crane_sky.webp",
         "speakerNoteAr": "رد طائر الكركي بهدوء"
       },
       {
         "id": "r5",
         "textEn": "\"But whereas I can fly high up into the sky.\"",
-        "image": "./assets/unit1/story_crane_sky.svg",
+        "image": "./assets/unit1/story_crane_sky.webp",
         "speakerNoteAr": "قدرة الكركي على الطيران عالياً"
       },
       {
         "id": "r6",
         "textEn": "\"All you can do is to strut about on the ground.\"",
-        "image": "./assets/unit1/story_crane_sky.svg",
+        "image": "./assets/unit1/story_crane_sky.webp",
         "speakerNoteAr": "نهاية رد الكركي"
       }
     ],
@@ -501,7 +503,7 @@
         "promptAr": "انظري للصورة واختاري الجملة الصحيحة:",
         "promptEn": "What does he do?",
         "audioText": "What does he do?",
-        "image": "./assets/unit1/pilot.svg",
+        "image": "./assets/unit1/pilot.webp",
         "options": ["He is a pilot.", "He is a doctor.", "She is a nurse."],
         "correctAnswer": "He is a pilot.",
         "hintAr": "الصورة تُظهر طياراً بجانب الطائرة (pilot)."
@@ -510,7 +512,7 @@
         "id": "rev-2",
         "type": "action",
         "promptAr": "ما الفعل المناسب لهذه الصورة؟",
-        "image": "./assets/unit1/bake.svg",
+        "image": "./assets/unit1/bake.webp",
         "options": ["bake", "build", "plant"],
         "correctAnswer": "bake",
         "hintAr": "الخباز يضع الخبز في الفرن — الفعل هو bake."
@@ -521,7 +523,7 @@
         "promptAr": "اختاري الإجابة الصحيحة للجمع:",
         "promptEn": "What do they do?",
         "audioText": "What do they do?",
-        "image": "./assets/unit1/engineer.svg",
+        "image": "./assets/unit1/engineer.webp",
         "options": ["They is engineers.", "They are engineers.", "They am engineers."],
         "correctAnswer": "They are engineers.",
         "hintAr": "ضمير الجمع They يأتي دائماً مع الفعل are."

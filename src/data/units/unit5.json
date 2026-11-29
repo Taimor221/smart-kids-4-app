@@ -3,11 +3,482 @@
   "number": 5,
   "titleEn": "Drinks",
   "titleAr": "المشروبات",
-  "subtitleAr": "الأسماء المعدودة وغير المعدودة والسؤال بـ Does / Do",
-  "status": "coming_soon",
+  "subtitleAr": "الأسماء المعدودة وغير المعدودة (a / an / some) والسؤال بـ Does / Do",
+  "status": "active",
+  "foundationsDescAr": "الفرق بين المعدود (a / an) وغير المعدود (some)، وتكوين السؤال بـ Does و Do.",
   "syllabusPreview": {
     "vocabs": ["milk", "juice", "tea", "coffee", "water", "soda"],
-    "grammar": "Count and Non-count Nouns",
-    "reading": "Fisherman and a Sprat"
+    "grammar": "Count and Non-count Nouns (a / an / some)",
+    "reading": "A Fisherman and a Sprat"
+  },
+  "foundations": [
+    {
+      "id": "u5-f1",
+      "titleAr": "الأسماء المعدودة (Count Nouns)",
+      "ruleEn": "a pear  |  an apple  |  two books",
+      "explanationAr": "الأسماء المعدودة يمكن عدّها (1، 2، 3). في المفرد نضع قبلها a أو an، وفي الجمع نضيف s أو نستخدم some.",
+      "examples": [
+        { "en": "a pear", "ar": "كمثرى واحدة (معدود مفرد)", "highlight": "a" },
+        { "en": "an apple", "ar": "تفاحة واحدة (معدود مفرد يبدأ بحرف متحرك)", "highlight": "an" },
+        { "en": "some eggs", "ar": "بعض البيض (معدود جمع)", "highlight": "some" }
+      ],
+      "quickCheck": {
+        "promptAr": "اختاري الأداة الصحيحة قبل كلمة egg (معدود مفرد يبدأ بـ e):",
+        "sentenceBefore": "I want",
+        "sentenceAfter": "egg.",
+        "options": ["a", "an", "some"],
+        "correctAnswer": "an",
+        "hintAr": "كلمة egg مفرد معدود وتبدأ بحرف متحرك (e)، فتأخذ an.",
+        "speakFull": "I want an egg."
+      }
+    },
+    {
+      "id": "u5-f2",
+      "titleAr": "الأسماء غير المعدودة (Non-count Nouns)",
+      "ruleEn": "some milk  |  some juice  |  some water",
+      "explanationAr": "السوائل مثل الحليب والماء والعصير، وكذلك الجبن والخبز واللحم لا تُعد بالواحد، لذلك لا نضع قبلها a أو an بل نستخدم some.",
+      "examples": [
+        { "en": "some milk", "ar": "بعض الحليب (غير معدود)", "highlight": "some" },
+        { "en": "some juice", "ar": "بعض العصير (غير معدود)", "highlight": "some" },
+        { "en": "some cheese", "ar": "بعض الجبن (غير معدود)", "highlight": "some" }
+      ],
+      "quickCheck": {
+        "promptAr": "اختاري الكلمة الصحيحة قبل كلمة juice (سائل غير معدود):",
+        "sentenceBefore": "I see",
+        "sentenceAfter": "juice.",
+        "options": ["a", "an", "some"],
+        "correctAnswer": "some",
+        "hintAr": "العصير (juice) غير معدود ولا يأخذ a أو an، نستخدم معه some.",
+        "speakFull": "I see some juice."
+      }
+    },
+    {
+      "id": "u5-f3",
+      "titleAr": "السؤال بـ Does للمفرد و Do للجمع",
+      "ruleEn": "Does she want milk?  |  Do they want milk?",
+      "explanationAr": "نستخدم Does مع المفرد (he / she)، ونستخدم Do مع الجمع والمخاطب (they / you).",
+      "examples": [
+        { "en": "Does she want milk? Yes, she does.", "ar": "هل تريد هي حليباً؟ نعم.", "highlight": "Does" },
+        { "en": "Do they want tea? No, they don't.", "ar": "هل يريدون شاياً؟ لا.", "highlight": "Do" }
+      ],
+      "quickCheck": {
+        "promptAr": "اختاري بداية السؤال الصحيحة مع الضمير المفرد she:",
+        "sentenceBefore": "",
+        "sentenceAfter": "she want water?",
+        "options": ["Do", "Does", "Is"],
+        "correctAnswer": "Does",
+        "hintAr": "مع المفرد الغائب she نبدأ السؤال بكلمة Does.",
+        "speakFull": "Does she want water?"
+      }
+    }
+  ],
+  "conversation": {
+    "titleEn": "Listen and Repeat",
+    "sceneImage": "./assets/unit5/conversation_hungry.webp",
+    "lines": [
+      {
+        "id": "u5-c1",
+        "speaker": "Boy 1",
+        "speakerAr": "الصديق الأول",
+        "role": "partner",
+        "textEn": "What do you want to do?",
+        "meaningAr": "ماذا تريد أن تفعل؟"
+      },
+      {
+        "id": "u5-c2",
+        "speaker": "Boy 2",
+        "speakerAr": "الصديق الثاني",
+        "role": "learner",
+        "textEn": "I'm hungry. I'd like to eat something.",
+        "meaningAr": "أنا جائع. أود أن آكل شيئاً."
+      },
+      {
+        "id": "u5-c3",
+        "speaker": "Boy 1",
+        "speakerAr": "الصديق الأول",
+        "role": "partner",
+        "textEn": "Where do you want to go?",
+        "meaningAr": "إلى أين تريد أن تذهب؟"
+      },
+      {
+        "id": "u5-c4",
+        "speaker": "Boy 2",
+        "speakerAr": "الصديق الثاني",
+        "role": "learner",
+        "textEn": "I'd like to go to the restaurant.",
+        "meaningAr": "أود الذهاب إلى المطعم."
+      }
+    ]
+  },
+  "vocabs": {
+    "vocabLabelAr": "بطاقات المشروبات",
+    "languagePatterns": [
+      {
+        "questionEn": "Does she want milk?",
+        "answerEn": "Yes, she does. / No, she doesn't.",
+        "noteAr": "للمفرد الغائب نستخدم Does في السؤال و does / doesn't في الجواب."
+      },
+      {
+        "questionEn": "Do they want milk?",
+        "answerEn": "Yes, they do. / No, they don't.",
+        "noteAr": "للجمع نستخدم Do في السؤال و do / don't في الجواب."
+      }
+    ],
+    "items": [
+      {
+        "id": "u5-v-milk",
+        "category": "vocab",
+        "wordEn": "milk",
+        "meaningAr": "حليب",
+        "exampleEn": "Does she want milk?",
+        "image": "./assets/unit5/milk.webp"
+      },
+      {
+        "id": "u5-v-juice",
+        "category": "vocab",
+        "wordEn": "juice",
+        "meaningAr": "عصير",
+        "exampleEn": "I see some juice.",
+        "image": "./assets/unit5/juice.webp"
+      },
+      {
+        "id": "u5-v-tea",
+        "category": "vocab",
+        "wordEn": "tea",
+        "meaningAr": "شاي",
+        "exampleEn": "They want some tea.",
+        "image": "./assets/unit5/tea.webp"
+      },
+      {
+        "id": "u5-v-coffee",
+        "category": "vocab",
+        "wordEn": "coffee",
+        "meaningAr": "قهوة",
+        "exampleEn": "He wants some coffee.",
+        "image": "./assets/unit5/coffee.webp"
+      },
+      {
+        "id": "u5-v-water",
+        "category": "vocab",
+        "wordEn": "water",
+        "meaningAr": "ماء",
+        "exampleEn": "She wants some water.",
+        "image": "./assets/unit5/water.webp"
+      },
+      {
+        "id": "u5-v-soda",
+        "category": "vocab",
+        "wordEn": "soda",
+        "meaningAr": "مشروب غازي (صودا)",
+        "exampleEn": "Do they want soda?",
+        "image": "./assets/unit5/soda.webp"
+      },
+      {
+        "id": "u5-a-burn",
+        "category": "action",
+        "wordEn": "burn",
+        "meaningAr": "يحترق / يلسع",
+        "exampleEn": "Be careful not to burn your hand.",
+        "image": "./assets/unit5/burn.webp"
+      },
+      {
+        "id": "u5-a-hurt",
+        "category": "action",
+        "wordEn": "hurt",
+        "meaningAr": "يؤلم / يُصاب",
+        "exampleEn": "Heavy boxes can hurt your back.",
+        "image": "./assets/unit5/hurt.webp"
+      },
+      {
+        "id": "u5-a-cut",
+        "category": "action",
+        "wordEn": "cut",
+        "meaningAr": "يقطع",
+        "exampleEn": "She can cut the carrots carefully.",
+        "image": "./assets/unit5/cut.webp"
+      },
+      {
+        "id": "u5-a-break",
+        "category": "action",
+        "wordEn": "break",
+        "meaningAr": "يكسر",
+        "exampleEn": "Take care so you don't break a bone.",
+        "image": "./assets/unit5/break.webp"
+      },
+      {
+        "id": "u5-a-fall",
+        "category": "action",
+        "wordEn": "fall",
+        "meaningAr": "يسقط",
+        "exampleEn": "Walk slowly so you don't fall.",
+        "image": "./assets/unit5/fall.webp"
+      },
+      {
+        "id": "u5-a-slip",
+        "category": "action",
+        "wordEn": "slip",
+        "meaningAr": "ينزلق",
+        "exampleEn": "Watch out or you may slip.",
+        "image": "./assets/unit5/slip.webp"
+      }
+    ]
+  },
+  "phonics": {
+    "titleAr": "دمج الأصوات: -ay / sn / st",
+    "blends": [
+      { "blend": "ay", "soundHintAr": "المقطع -ay في نهاية الكلمة ينطق /ei/ (مثل play)", "position": "end" },
+      { "blend": "sn", "soundHintAr": "ينطق /s/ ثم /n/ متصلين بسلاسة", "position": "start" },
+      { "blend": "st", "soundHintAr": "ينطق /s/ ثم /t/ متصلين بسلاسة", "position": "start" }
+    ],
+    "words": [
+      { "id": "u5-p-hay", "blend": "ay", "onset": "h", "rime": "ay", "position": "end", "wordEn": "hay", "meaningAr": "قش / تبن", "image": "./assets/unit5/hay.webp" },
+      { "id": "u5-p-play", "blend": "ay", "onset": "pl", "rime": "ay", "position": "end", "wordEn": "play", "meaningAr": "يلعب", "image": "./assets/unit5/play.webp" },
+      { "id": "u5-p-pray", "blend": "ay", "onset": "pr", "rime": "ay", "position": "end", "wordEn": "pray", "meaningAr": "يصلّي", "image": "./assets/unit5/pray.webp" },
+      { "id": "u5-p-tray", "blend": "ay", "onset": "tr", "rime": "ay", "position": "end", "wordEn": "tray", "meaningAr": "صينية تقديم", "image": "./assets/unit5/tray.webp" },
+      { "id": "u5-p-snake", "blend": "sn", "onset": "sn", "rime": "ake", "position": "start", "wordEn": "snake", "meaningAr": "أفعى", "image": "./assets/unit5/snake.webp" },
+      { "id": "u5-p-snack", "blend": "sn", "onset": "sn", "rime": "ack", "position": "start", "wordEn": "snack", "meaningAr": "وجبة خفيفة", "image": "./assets/unit5/snack.webp" },
+      { "id": "u5-p-snore", "blend": "sn", "onset": "sn", "rime": "ore", "position": "start", "wordEn": "snore", "meaningAr": "يشخر أثناء النوم", "image": "./assets/unit5/snore.webp" },
+      { "id": "u5-p-stone", "blend": "st", "onset": "st", "rime": "one", "position": "start", "wordEn": "stone", "meaningAr": "حجر", "image": "./assets/unit5/stone.webp" },
+      { "id": "u5-p-stove", "blend": "st", "onset": "st", "rime": "ove", "position": "start", "wordEn": "stove", "meaningAr": "موقد / فرن", "image": "./assets/unit5/stove.webp" },
+      { "id": "u5-p-stop", "blend": "st", "onset": "st", "rime": "op", "position": "start", "wordEn": "stop", "meaningAr": "توقف", "image": "./assets/unit5/stop.webp" }
+    ]
+  },
+  "grammar": {
+    "titleEn": "Count and Non-count Nouns",
+    "titleAr": "المعدود وغير المعدود (a / an / some) وأسئلة Do / Does",
+    "rules": [
+      {
+        "id": "u5-g1",
+        "pronoun": "Count (Singular)",
+        "beVerb": "a / an",
+        "contraction": "a book / an apple",
+        "negative": "مفرد قابل للعد",
+        "exampleEn": "I see a ball.",
+        "negativeExampleEn": "I want an apple.",
+        "explanationAr": "للمفرد المعدود نستخدم a قبل الحرف الساكن و an قبل الحرف المتحرك."
+      },
+      {
+        "id": "u5-g2",
+        "pronoun": "Non-count / Plural",
+        "beVerb": "some",
+        "contraction": "some milk / some eggs",
+        "negative": "غير معدود أو جمع",
+        "exampleEn": "I see some juice.",
+        "negativeExampleEn": "I need some meat.",
+        "explanationAr": "نستخدم some مع غير المعدود (milk, juice, tea, water) ومع الجمع المعدود."
+      },
+      {
+        "id": "u5-g3",
+        "pronoun": "Does / Do Questions",
+        "beVerb": "Does she / Do they",
+        "contraction": "doesn't / don't",
+        "negative": "نفي الإجابة",
+        "exampleEn": "Does she want milk? Yes, she does.",
+        "negativeExampleEn": "Do they want tea? No, they don't.",
+        "explanationAr": "نستخدم Does مع المفرد (he/she) و Do مع الجمع (they/you)."
+      }
+    ],
+    "tasks": [
+      {
+        "id": "u5-gt1",
+        "mode": "build",
+        "promptAr": "رتّبي الجملة باستخدام الكلمة المناسبة لغير المعدود:",
+        "image": "./assets/unit5/juice.webp",
+        "targetWords": ["I", "see", "some", "juice."],
+        "distractorWords": ["a"],
+        "hintAr": "العصير غير معدود، لذلك نستخدم some قبل juice.",
+        "keyWordIndex": 2
+      },
+      {
+        "id": "u5-gt2",
+        "mode": "build",
+        "promptAr": "رتّبي الجملة باستخدام some مع الحليب:",
+        "image": "./assets/unit5/milk.webp",
+        "targetWords": ["She", "wants", "some", "milk."],
+        "distractorWords": ["an"],
+        "hintAr": "الحليب غير معدود، نستخدم some.",
+        "keyWordIndex": 2
+      },
+      {
+        "id": "u5-gt3",
+        "mode": "question",
+        "promptAr": "كوّني سؤالاً للمفرد المؤنث عن الحليب:",
+        "image": "./assets/unit5/milk.webp",
+        "targetWords": ["Does", "she", "want", "milk?"],
+        "distractorWords": ["Do"],
+        "hintAr": "مع المفرد she نبدأ السؤال بـ Does.",
+        "keyWordIndex": 0
+      },
+      {
+        "id": "u5-gt4",
+        "mode": "question",
+        "promptAr": "كوّني سؤالاً للجمع عن الشاي:",
+        "image": "./assets/unit5/tea.webp",
+        "targetWords": ["Do", "they", "want", "tea?"],
+        "distractorWords": ["Does"],
+        "hintAr": "مع الجمع they نبدأ السؤال بـ Do.",
+        "keyWordIndex": 0
+      },
+      {
+        "id": "u5-gt5",
+        "mode": "negative",
+        "promptAr": "كوّني إجابة قصيرة منفية عن السؤال:",
+        "questionEn": "Does she want coffee?",
+        "image": "./assets/unit5/coffee.webp",
+        "targetWords": ["No,", "she", "doesn't."],
+        "distractorWords": ["don't."],
+        "hintAr": "مع المفرد she نستخدم الاختصار doesn't.",
+        "keyWordIndex": 2
+      }
+    ]
+  },
+  "reading": {
+    "titleEn": "A Fisherman and a Sprat",
+    "titleAr": "الصياد والسمكة الصغيرة",
+    "moralEn": "A bird in hand is worth two in bush.",
+    "moralAr": "العِبرة: عصفور في اليد خير من عشرة على الشجرة.",
+    "sentences": [
+      {
+        "id": "u5-r1",
+        "textEn": "A fisherman had been fishing for a long time but without luck.",
+        "image": "./assets/unit5/story_fisherman_sprat.webp",
+        "speakerNoteAr": "صياد ينتظر الصيد وقتاً طويلاً"
+      },
+      {
+        "id": "u5-r2",
+        "textEn": "At last he tugged at his net and saw a small fish caught in it.",
+        "image": "./assets/unit5/story_fisherman_sprat.webp",
+        "speakerNoteAr": "اصطياد سمكة صغيرة في الشبكة"
+      },
+      {
+        "id": "u5-r3",
+        "textEn": "\"Please let me go,\" begged the fish, \"I will grow bigger in a few days and then you can catch me again.\"",
+        "image": "./assets/unit5/story_fisherman_sprat.webp",
+        "speakerNoteAr": "السمكة تتوسل للصياد أن يتركها"
+      },
+      {
+        "id": "u5-r4",
+        "textEn": "The fisherman said, \"Now that I have caught you I won't let you go.\"",
+        "image": "./assets/unit5/story_fisherman_sprat.webp",
+        "speakerNoteAr": "رد الصياد الحازم"
+      },
+      {
+        "id": "u5-r5",
+        "textEn": "\"If I leave you, I may never see you again.\"",
+        "image": "./assets/unit5/story_fisherman_sprat.webp",
+        "speakerNoteAr": "خاتمة القصة"
+      }
+    ],
+    "glossary": {
+      "a": "أداة نكرة",
+      "fisherman": "صيّاد سمك",
+      "had": "كان قد",
+      "been": "مستمر",
+      "fishing": "يصطاد السمك",
+      "for": "لمدة",
+      "long": "طويل",
+      "time": "وقت",
+      "but": "لكن",
+      "without": "دون",
+      "luck": "حظ / توفيق",
+      "at": "في",
+      "last": "النهاية",
+      "he": "هو",
+      "tugged": "سحبَ",
+      "his": "خاصته",
+      "net": "شبكة الصيد",
+      "and": "و",
+      "saw": "رأى",
+      "small": "صغيرة",
+      "fish": "سمكة",
+      "caught": "عالق / مُصطاد",
+      "in": "في",
+      "it": "ها (الشبكة)",
+      "please": "من فضلك",
+      "let": "دعني",
+      "me": "أنا",
+      "go": "أذهب",
+      "begged": "توسّلت",
+      "the": "الـ",
+      "i": "أنا",
+      "will": "سوف",
+      "grow": "أكبر",
+      "bigger": "أكبر حجماً",
+      "few": "قليلة",
+      "days": "أيام",
+      "then": "ثم",
+      "you": "أنت",
+      "can": "تستطيع",
+      "catch": "تصطادني",
+      "again": "مجدداً",
+      "said": "قال",
+      "now": "الآن",
+      "that": "بما أن",
+      "have": "قد",
+      "won't": "لن",
+      "if": "إذا",
+      "leave": "أتركك",
+      "may": "ربما",
+      "never": "أبداً لا",
+      "see": "أراك",
+      "bird": "عصفور",
+      "hand": "اليد",
+      "is": "يكون",
+      "worth": "يساوي / خير من",
+      "two": "اثنين",
+      "bush": "الشجرة / الشجيرة"
+    }
+  },
+  "review": {
+    "questions": [
+      {
+        "id": "u5-rev1",
+        "type": "vocab",
+        "promptAr": "ما المشروب الظاهر في الصورة؟",
+        "image": "./assets/unit5/juice.webp",
+        "options": ["juice", "coffee", "milk"],
+        "correctAnswer": "juice",
+        "hintAr": "كوب عصير البرتقال الطازج هو juice."
+      },
+      {
+        "id": "u5-rev2",
+        "type": "action",
+        "promptAr": "اختاري الفعل الذي تعبّر عنه الصورة:",
+        "image": "./assets/unit5/slip.webp",
+        "options": ["slip", "cut", "burn"],
+        "correctAnswer": "slip",
+        "hintAr": "الانزلاق بسبب قشرة الموز هو slip."
+      },
+      {
+        "id": "u5-rev3",
+        "type": "grammar",
+        "promptAr": "اختاري الأداة الصحيحة لاسم غير معدود (meat):",
+        "promptEn": "I need ___ meat.",
+        "audioText": "I need meat.",
+        "options": ["some", "a", "an"],
+        "correctAnswer": "some",
+        "hintAr": "اللحم (meat) غير معدود فيأخذ some."
+      },
+      {
+        "id": "u5-rev4",
+        "type": "grammar",
+        "promptAr": "اختاري الأداة الصحيحة قبل كلمة apple (مفرد معدود):",
+        "promptEn": "I want ___ apple.",
+        "audioText": "I want an apple.",
+        "options": ["an", "a", "some"],
+        "correctAnswer": "an",
+        "hintAr": "تفاحة واحدة تبدأ بحرف متحرك (a)، لذلك نستخدم an."
+      },
+      {
+        "id": "u5-rev5",
+        "type": "conversation",
+        "promptAr": "اختاري الرد المناسب من محادثة الوحدة:",
+        "promptEn": "Where do you want to go?",
+        "audioText": "Where do you want to go?",
+        "options": ["I'd like to go to the restaurant.", "Under the bench.", "Yes, he is a farmer."],
+        "correctAnswer": "I'd like to go to the restaurant.",
+        "hintAr": "السؤال عن المكان (Where)، والرد يذكر المطعم (restaurant)."
+      }
+    ]
   }
 }

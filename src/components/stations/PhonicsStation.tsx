@@ -5,9 +5,10 @@ import type { SpeechRate } from '../../services/storage';
 import { speakPhonicsBlend, speakText, stopSpeaking } from '../../services/tts';
 import { StationShell } from '../ui/StationShell';
 import { StationCompleteCard } from '../ui/StationCompleteCard';
+import { StoryImage } from '../ui/StoryImage';
 
 interface Props {
-  blends: { blend: string; soundHintAr: string }[];
+  blends: { blend: string; soundHintAr: string; position?: 'start' | 'end' }[];
   words: PhonicsWord[];
   speechRate: SpeechRate;
   onToggleRate: () => void;
@@ -23,14 +24,25 @@ export function PhonicsStation({
   onComplete,
   onExit,
 }: Props) {
-  // 3 blend groups (each explores its 4 words) + 3 blending quiz checks = 6 clean dots
-  const totalSteps = blends.length + 3;
+  const quizTargets = useMemo(() => {
+    return blends
+      .map((b) => words.find((w) => w.blend === b.blend))
+      .filter((w): w is PhonicsWord => Boolean(w));
+  }, [blends, words]);
+
+  const blendChoices = useMemo(() => blends.map((b) => b.blend), [blends]);
+  const blendsLabel = useMemo(
+    () => blends.map((b) => (b.position === 'end' ? `-${b.blend}` : b.blend)).join(' / '),
+    [blends]
+  );
+
+  const totalSteps = blends.length + quizTargets.length;
   const [step, setStep] = useState(0);
   const [wordIdxInGroup, setWordIdxInGroup] = useState(0);
   const [highlightPart, setHighlightPart] = useState<'onset' | 'rime' | 'word' | 'idle'>('idle');
+  const [popCount, setPopCount] = useState(0);
   const [finished, setFinished] = useState(false);
 
-  // Blending Quiz state
   const [attempts, setAttempts] = useState(0);
   const [shakeVal, setShakeVal] = useState<string | null>(null);
   const [eliminatedVal, setEliminatedVal] = useState<string | null>(null);
@@ -41,13 +53,6 @@ export function PhonicsStation({
 
   const isQuiz = step >= blends.length;
   const quizIdx = step - blends.length;
-
-  const quizTargets = useMemo(() => {
-    const ids = ['p-flag', 'p-clock', 'p-blue'];
-    return ids
-      .map((id) => words.find((w) => w.id === id))
-      .filter((w): w is PhonicsWord => Boolean(w));
-  }, [words]);
 
   const resetQuiz = () => {
     setAttempts(0);
@@ -69,7 +74,7 @@ export function PhonicsStation({
       >
         <StationCompleteCard
           stationTitleAr="الصوتيات (Phonics)"
-          summaryAr="تدرّبتِ على دمج المقاطع الصوتية (fl / cl / bl) ونطق كلمات الوحدة الأولى مقطعياً."
+          summaryAr={`تدرّبتِ على دمج المقاطع الصوتية (${blendsLabel}) ونطق كلمات الوحدة مقطعياً.`}
           onContinue={onExit}
         />
       </StationShell>
@@ -80,6 +85,7 @@ export function PhonicsStation({
     const activeBlend = blends[step];
     const groupWords = words.filter((w) => w.blend === activeBlend.blend);
     const currentWord = groupWords[wordIdxInGroup];
+    const isEndBlend = activeBlend.position === 'end' || currentWord?.position === 'end';
 
     return (
       <StationShell
@@ -94,7 +100,7 @@ export function PhonicsStation({
           <div className="flex items-center justify-between">
             <span className="inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1 rounded-full bg-[#CCFBF1] text-[#115E59]">
               <Layers className="w-3.5 h-3.5" />
-              <span>مجموعة الصوت: {activeBlend.blend}</span>
+              <span>مجموعة الصوت: {isEndBlend ? `-${activeBlend.blend}` : activeBlend.blend}</span>
             </span>
             <span className="text-xs font-semibold text-[#6B7280]">
               {wordIdxInGroup + 1} / {groupWords.length}
@@ -103,18 +109,29 @@ export function PhonicsStation({
 
           <p className="text-sm text-[#4B5563] font-semibold">{activeBlend.soundHintAr}</p>
 
-          <img
+          <StoryImage
             src={currentWord.image}
             alt={currentWord.wordEn}
-            className="w-48 h-36 mx-auto object-contain rounded-2xl"
+            popTrigger={popCount}
+            onClick={() => {
+              setPopCount((c) => c + 1);
+              speakPhonicsBlend(
+                currentWord.onset,
+                currentWord.rime,
+                currentWord.wordEn,
+                speechRate,
+                (part) => setHighlightPart(part)
+              );
+            }}
+            className="w-44 h-44 mx-auto object-contain rounded-2xl"
           />
 
-          {/* Interactive Blending Tiles */}
           <div className="flex items-center justify-center gap-3" dir="ltr">
             <button
               type="button"
               onClick={() => {
                 setHighlightPart('onset');
+                setPopCount((c) => c + 1);
                 speakText(currentWord.onset, {
                   rate: 0.75,
                   onEnd: () => setHighlightPart('idle'),
@@ -123,7 +140,9 @@ export function PhonicsStation({
               className={`font-en px-6 py-4 rounded-2xl text-3xl font-bold border-2 transition active:scale-[0.97] ${
                 highlightPart === 'onset' || highlightPart === 'word'
                   ? 'bg-[#0F766E] text-white border-[#0F766E]'
-                  : 'bg-[#F0FDFA] text-[#0F766E] border-[#99F6E4]'
+                  : !isEndBlend
+                    ? 'bg-[#F0FDFA] text-[#0F766E] border-[#99F6E4]'
+                    : 'bg-[#FAF9F6] text-[#1F2937] border-[#E5E2DC]'
               }`}
             >
               {currentWord.onset}
@@ -135,6 +154,7 @@ export function PhonicsStation({
               type="button"
               onClick={() => {
                 setHighlightPart('rime');
+                setPopCount((c) => c + 1);
                 speakText(currentWord.rime, {
                   rate: 0.75,
                   onEnd: () => setHighlightPart('idle'),
@@ -143,7 +163,9 @@ export function PhonicsStation({
               className={`font-en px-6 py-4 rounded-2xl text-3xl font-bold border-2 transition active:scale-[0.97] ${
                 highlightPart === 'rime' || highlightPart === 'word'
                   ? 'bg-[#0F766E] text-white border-[#0F766E]'
-                  : 'bg-[#FAF9F6] text-[#1F2937] border-[#E5E2DC]'
+                  : isEndBlend
+                    ? 'bg-[#F0FDFA] text-[#0F766E] border-[#99F6E4]'
+                    : 'bg-[#FAF9F6] text-[#1F2937] border-[#E5E2DC]'
               }`}
             >
               {currentWord.rime}
@@ -156,15 +178,16 @@ export function PhonicsStation({
 
           <button
             type="button"
-            onClick={() =>
+            onClick={() => {
+              setPopCount((c) => c + 1);
               speakPhonicsBlend(
                 currentWord.onset,
                 currentWord.rime,
                 currentWord.wordEn,
                 speechRate,
                 (part) => setHighlightPart(part)
-              )
-            }
+              );
+            }}
             className="w-full py-3.5 rounded-2xl bg-[#CCFBF1] hover:bg-[#99F6E4] text-[#115E59] font-bold text-base inline-flex items-center justify-center gap-2 transition"
           >
             <Volume2 className="w-5 h-5" />
@@ -199,14 +222,14 @@ export function PhonicsStation({
     );
   }
 
-  // Blending check quiz (choose starting blend: fl / cl / bl)
   const targetWord = quizTargets[quizIdx];
-  const blendChoices = ['fl', 'cl', 'bl'];
+  const isEndTarget = targetWord.position === 'end';
 
   const handleChooseBlend = (choice: string) => {
     if (solved) return;
     if (choice === targetWord.blend) {
       setSolved(true);
+      setPopCount((c) => c + 1);
       setFeedbackAr(`صحيح. ${targetWord.onset} + ${targetWord.rime} = ${targetWord.wordEn}.`);
       speakText(targetWord.wordEn, { rate: speechRate });
       return;
@@ -218,13 +241,15 @@ export function PhonicsStation({
     window.setTimeout(() => setShakeVal(null), 400);
 
     if (nextAttempts >= 2) {
-      if (!eliminatedVal) {
+      if (blendChoices.length >= 3 && !eliminatedVal) {
         const toHide = blendChoices.find((b) => b !== targetWord.blend && b !== choice) ?? choice;
         setEliminatedVal(toHide);
       }
-      setFeedbackAr(`تلميح: استمعي للحرف الأول في كلمة (${targetWord.meaningAr}). تم حذف أحد الخيارات.`);
+      setFeedbackAr(
+        `تلميح: استمعي للصوت المفقود في كلمة (${targetWord.meaningAr}). تم حذف أحد الخيارات.`
+      );
     } else {
-      setFeedbackAr('استمعي للصوت مرة أخرى وركّزي على المقطع الأول.');
+      setFeedbackAr('استمعي للصوت مرة أخرى وركّزي على المقطع المفقود.');
     }
   };
 
@@ -242,28 +267,57 @@ export function PhonicsStation({
           تمرين دمج الأصوات ({quizIdx + 1} / {quizTargets.length})
         </span>
 
-        <p className="text-base font-bold text-[#374151]">اختاري المقطع الصوتي الذي تبدأ به الكلمة:</p>
+        <p className="text-base font-bold text-[#374151]">
+          {isEndTarget
+            ? 'اختاري المقطع الصوتي الذي تنتهي به الكلمة:'
+            : 'اختاري المقطع الصوتي الذي تبدأ به الكلمة:'}
+        </p>
 
-        <img
+        <StoryImage
           src={targetWord.image}
           alt={targetWord.meaningAr}
-          className="w-44 h-32 mx-auto object-contain rounded-2xl"
+          popTrigger={popCount}
+          onClick={() => {
+            setPopCount((c) => c + 1);
+            speakText(targetWord.wordEn, { rate: speechRate });
+          }}
+          className="w-40 h-40 mx-auto object-contain rounded-2xl"
         />
 
         <div className="flex items-center justify-center gap-3" dir="ltr">
-          <span
-            className={`font-en px-5 py-2 rounded-xl text-3xl font-bold border-2 border-dashed ${
-              solved
-                ? 'bg-[#DCFCE7] border-[#15803D] text-[#15803D]'
-                : 'bg-[#FAF9F6] border-[#0F766E] text-[#0F766E]'
-            }`}
-          >
-            {solved ? targetWord.onset : '__'}
-          </span>
-          <span className="font-en text-3xl font-bold text-[#1F2937]">{targetWord.rime}</span>
+          {isEndTarget ? (
+            <>
+              <span className="font-en text-3xl font-bold text-[#1F2937]">{targetWord.onset}</span>
+              <span
+                className={`font-en px-5 py-2 rounded-xl text-3xl font-bold border-2 border-dashed ${
+                  solved
+                    ? 'bg-[#DCFCE7] border-[#15803D] text-[#15803D]'
+                    : 'bg-[#FAF9F6] border-[#0F766E] text-[#0F766E]'
+                }`}
+              >
+                {solved ? targetWord.rime : '__'}
+              </span>
+            </>
+          ) : (
+            <>
+              <span
+                className={`font-en px-5 py-2 rounded-xl text-3xl font-bold border-2 border-dashed ${
+                  solved
+                    ? 'bg-[#DCFCE7] border-[#15803D] text-[#15803D]'
+                    : 'bg-[#FAF9F6] border-[#0F766E] text-[#0F766E]'
+                }`}
+              >
+                {solved ? targetWord.onset : '__'}
+              </span>
+              <span className="font-en text-3xl font-bold text-[#1F2937]">{targetWord.rime}</span>
+            </>
+          )}
           <button
             type="button"
-            onClick={() => speakText(targetWord.wordEn, { rate: speechRate })}
+            onClick={() => {
+              setPopCount((c) => c + 1);
+              speakText(targetWord.wordEn, { rate: speechRate });
+            }}
             className="w-11 h-11 rounded-xl bg-[#CCFBF1] text-[#0F766E] flex items-center justify-center"
             aria-label="استماع للكلمة"
           >
@@ -277,6 +331,8 @@ export function PhonicsStation({
             .map((b) => {
               const isShaking = shakeVal === b;
               const isRight = solved && b === targetWord.blend;
+              const blendMeta = blends.find((m) => m.blend === b);
+              const label = blendMeta?.position === 'end' ? `-${b}` : b;
               return (
                 <button
                   key={b}
@@ -291,7 +347,7 @@ export function PhonicsStation({
                       : 'bg-white border-[#E5E2DC] hover:border-[#0F766E] text-[#1F2937]'
                   }`}
                 >
-                  {b}
+                  {label}
                 </button>
               );
             })}

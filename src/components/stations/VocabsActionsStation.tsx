@@ -5,9 +5,11 @@ import type { SpeechRate } from '../../services/storage';
 import { speakText, stopSpeaking } from '../../services/tts';
 import { StationShell } from '../ui/StationShell';
 import { StationCompleteCard } from '../ui/StationCompleteCard';
+import { StoryImage } from '../ui/StoryImage';
 
 interface Props {
   items: VocabItem[];
+  vocabLabelAr?: string;
   languagePatterns: { questionEn: string; answerEn: string; noteAr: string }[];
   speechRate: SpeechRate;
   onToggleRate: () => void;
@@ -16,36 +18,57 @@ interface Props {
 }
 
 type StageKind =
-  | 'cards_occ'
+  | 'cards_vocab'
   | 'patterns'
-  | 'quiz_audio_occ'
+  | 'quiz_audio_vocab'
   | 'cards_act'
   | 'match_drag_act';
 
 const STAGE_ORDER: StageKind[] = [
-  'cards_occ',
+  'cards_vocab',
   'patterns',
-  'quiz_audio_occ',
+  'quiz_audio_vocab',
   'cards_act',
   'match_drag_act',
 ];
 
+function buildQuizTriplets(source: VocabItem[]): { target: VocabItem; options: VocabItem[] }[] {
+  if (source.length === 0) return [];
+  const pickIndices = [1, 3, 5].filter((idx) => idx < source.length);
+  const targets = pickIndices.length ? pickIndices.map((i) => source[i]) : source.slice(0, 3);
+
+  return targets.map((target, tIdx) => {
+    const others = source.filter((o) => o.id !== target.id);
+    const distractors = [
+      others[tIdx % others.length],
+      others[(tIdx + 2) % others.length],
+    ].filter((x, i, arr): x is VocabItem => Boolean(x) && arr.findIndex((y) => y?.id === x.id) === i);
+
+    const options = [target, ...distractors].sort((a, b) => a.wordEn.localeCompare(b.wordEn));
+    return { target, options };
+  });
+}
+
 export function VocabsActionsStation({
   items,
+  vocabLabelAr = 'بطاقات المفردات',
   languagePatterns,
   speechRate,
   onToggleRate,
   onComplete,
   onExit,
 }: Props) {
-  const occupations = useMemo(() => items.filter((i) => i.category === 'occupation'), [items]);
+  const vocabs = useMemo(
+    () => items.filter((i) => i.category === 'vocab' || i.category === 'occupation'),
+    [items]
+  );
   const actions = useMemo(() => items.filter((i) => i.category === 'action'), [items]);
 
   const [stageIdx, setStageIdx] = useState(0);
   const [subIdx, setSubIdx] = useState(0);
+  const [popCount, setPopCount] = useState(0);
   const [finished, setFinished] = useState(false);
 
-  // Quiz / Match state
   const [attempts, setAttempts] = useState(0);
   const [shakeId, setShakeId] = useState<string | null>(null);
   const [eliminatedId, setEliminatedId] = useState<string | null>(null);
@@ -66,31 +89,8 @@ export function VocabsActionsStation({
     setIsDragOver(false);
   };
 
-  // Fixed deterministic 3-question audio quiz for occupations (max 3 choices each)
-  const audioQuizItems = useMemo(() => {
-    const targets = ['v-nurse', 'v-engineer', 'v-pilot'];
-    return targets
-      .map((id) => occupations.find((o) => o.id === id))
-      .filter((x): x is VocabItem => Boolean(x))
-      .map((target) => {
-        const distractors = occupations.filter((o) => o.id !== target.id).slice(0, 2);
-        const options = [target, ...distractors].sort((a, b) => a.wordEn.localeCompare(b.wordEn));
-        return { target, options };
-      });
-  }, [occupations]);
-
-  // Fixed deterministic 3-question drag/tap match for actions (max 3 choices each)
-  const actionMatchItems = useMemo(() => {
-    const targets = ['a-build', 'a-plant', 'a-fix'];
-    return targets
-      .map((id) => actions.find((a) => a.id === id))
-      .filter((x): x is VocabItem => Boolean(x))
-      .map((target) => {
-        const distractors = actions.filter((a) => a.id !== target.id).slice(0, 2);
-        const options = [target, ...distractors].sort((a, b) => a.wordEn.localeCompare(b.wordEn));
-        return { target, options };
-      });
-  }, [actions]);
+  const audioQuizItems = useMemo(() => buildQuizTriplets(vocabs), [vocabs]);
+  const actionMatchItems = useMemo(() => buildQuizTriplets(actions), [actions]);
 
   const advanceStage = () => {
     stopSpeaking();
@@ -108,6 +108,7 @@ export function VocabsActionsStation({
     if (solved) return;
     if (chosenId === target.id) {
       setSolved(true);
+      setPopCount((c) => c + 1);
       setFeedbackAr(`مطابقة صحيحة: ${target.wordEn} تعني "${target.meaningAr}".`);
       speakText(target.wordEn, { rate: speechRate });
       return;
@@ -141,16 +142,15 @@ export function VocabsActionsStation({
       >
         <StationCompleteCard
           stationTitleAr="المفردات والأفعال"
-          summaryAr="تعرفتِ على 6 مهن و6 أفعال من الوحدة الأولى وأتممتِ تمارين المطابقة الصوتية."
+          summaryAr="تعرفتِ على جميع مفردات وأفعال الوحدة وأتممتِ تمارين المطابقة الصوتية والسحب والإفلات."
           onContinue={onExit}
         />
       </StationShell>
     );
   }
 
-  // Render card viewer (occupations or actions)
-  if (stage === 'cards_occ' || stage === 'cards_act') {
-    const list = stage === 'cards_occ' ? occupations : actions;
+  if (stage === 'cards_vocab' || stage === 'cards_act') {
+    const list = stage === 'cards_vocab' ? vocabs : actions;
     const item = list[subIdx];
     return (
       <StationShell
@@ -164,7 +164,7 @@ export function VocabsActionsStation({
         <div className="bg-white border border-[#E5E2DC] rounded-3xl p-6 sm:p-8 shadow-xs space-y-6 text-center">
           <div className="flex items-center justify-between">
             <span className="text-xs font-bold px-3 py-1 rounded-full bg-[#CCFBF1] text-[#115E59]">
-              {stage === 'cards_occ' ? 'بطاقات المهن' : 'بطاقات الأفعال'}
+              {stage === 'cards_vocab' ? vocabLabelAr : 'بطاقات الأفعال'}
             </span>
             <span className="text-xs font-semibold text-[#6B7280]">
               {subIdx + 1} / {list.length}
@@ -173,13 +173,17 @@ export function VocabsActionsStation({
 
           <button
             type="button"
-            onClick={() => speakText(item.wordEn, { rate: speechRate })}
+            onClick={() => {
+              setPopCount((c) => c + 1);
+              speakText(item.wordEn, { rate: speechRate });
+            }}
             className="w-full p-5 rounded-2xl bg-[#FAF9F6] border border-[#E7E5DF] hover:border-[#0F766E] transition space-y-4 active:scale-[0.99]"
           >
-            <img
+            <StoryImage
               src={item.image}
               alt={item.wordEn}
-              className="w-52 h-40 mx-auto object-contain rounded-xl"
+              popTrigger={popCount}
+              className="w-48 h-48 mx-auto object-contain rounded-2xl"
             />
             <div className="space-y-1">
               <p className="font-en text-3xl font-bold text-[#1F2937]">{item.wordEn}</p>
@@ -193,7 +197,10 @@ export function VocabsActionsStation({
 
           <button
             type="button"
-            onClick={() => speakText(item.exampleEn, { rate: speechRate })}
+            onClick={() => {
+              setPopCount((c) => c + 1);
+              speakText(item.exampleEn, { rate: speechRate });
+            }}
             className="w-full py-3 px-4 rounded-2xl bg-[#F3F1EC] hover:bg-[#E7E5DF] flex items-center justify-between gap-3 transition"
           >
             <span className="text-xs font-bold text-[#4B5563]">مثال:</span>
@@ -223,7 +230,6 @@ export function VocabsActionsStation({
     );
   }
 
-  // Language Patterns card
   if (stage === 'patterns') {
     const pattern = languagePatterns[subIdx];
     return (
@@ -261,7 +267,9 @@ export function VocabsActionsStation({
               className="w-full p-5 rounded-2xl bg-[#F0FDFA] border border-[#99F6E4] hover:border-[#0F766E] flex items-center justify-between gap-3 transition"
             >
               <Volume2 className="w-5 h-5 text-[#0F766E] shrink-0" />
-              <span className="font-en text-2xl font-bold text-[#0F766E]">{pattern.answerEn}</span>
+              <span className="font-en text-xl sm:text-2xl font-bold text-[#0F766E]">
+                {pattern.answerEn}
+              </span>
             </button>
           </div>
 
@@ -289,8 +297,7 @@ export function VocabsActionsStation({
     );
   }
 
-  // Audio-to-Picture Quiz (max 3 choices)
-  if (stage === 'quiz_audio_occ') {
+  if (stage === 'quiz_audio_vocab') {
     const q = audioQuizItems[subIdx];
     return (
       <StationShell
@@ -343,7 +350,12 @@ export function VocabsActionsStation({
                         : 'border-[#E5E2DC] bg-[#FAF9F6] hover:border-[#0F766E]'
                     }`}
                   >
-                    <img src={opt.image} alt="option" className="w-32 h-24 object-contain rounded-lg" />
+                    <StoryImage
+                      src={opt.image}
+                      alt="option"
+                      popTrigger={isRight ? popCount : 0}
+                      className="w-28 h-28 object-contain rounded-xl"
+                    />
                     {solved && isRight && (
                       <span className="font-en text-sm font-bold text-[#15803D]">{opt.wordEn}</span>
                     )}
@@ -390,7 +402,6 @@ export function VocabsActionsStation({
     );
   }
 
-  // Drag-and-Drop + Tap-to-Place Action Match (max 3 options)
   const matchQ = actionMatchItems[subIdx];
   return (
     <StationShell
@@ -416,7 +427,6 @@ export function VocabsActionsStation({
           اسحبي الفعل الصحيح إلى مربع الصورة (أو انقري عليه مباشرة):
         </p>
 
-        {/* Drop Zone */}
         <div
           onDragOver={(e) => {
             e.preventDefault();
@@ -439,10 +449,11 @@ export function VocabsActionsStation({
                 : 'border-[#CBD5E1] bg-[#FAF9F6]'
           }`}
         >
-          <img
+          <StoryImage
             src={matchQ.target.image}
             alt="action"
-            className="w-48 h-36 object-contain rounded-xl"
+            popTrigger={popCount}
+            className="w-44 h-44 object-contain rounded-2xl"
           />
           <div
             className={`font-en px-6 py-2 rounded-xl text-xl font-bold ${
@@ -455,7 +466,6 @@ export function VocabsActionsStation({
           </div>
         </div>
 
-        {/* Draggable / Tappable Choices */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3" dir="ltr">
           {matchQ.options
             .filter((o) => o.id !== eliminatedId)
