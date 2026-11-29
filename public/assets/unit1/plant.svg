@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180" fill="none">
+  <rect width="240" height="180" rx="20" fill="#F2F7F3"/>
+  
+      <!-- Soil mound -->
+      <path d="M40 150 Q120 116 200 150 Z" fill="#78350F"/>
+      <!-- Stem & Leaves -->
+      <path d="M120 134 V74" stroke="#15803D" stroke-width="7" stroke-linecap="round"/>
+      <path d="M120 100 C92 96 80 72 94 60 C112 58 122 80 120 100 Z" fill="#16A34A"/>
+      <path d="M120 88 C148 84 160 60 146 48 C128 46 118 68 120 88 Z" fill="#22C55E"/>
+      <!-- Watering Can -->
+      <rect x="154" y="64" width="42" height="30" rx="8" fill="#0284C7"/>
+      <path d="M154 78 L134 68" stroke="#0284C7" stroke-width="7" stroke-linecap="round"/>
+      <circle cx="128" cy="84" r="3" fill="#38BDF8"/>
+      <circle cx="132" cy="96" r="3" fill="#38BDF8"/>
+      <circle cx="126" cy="108" r="3" fill="#38BDF8"/>
+    
+</svg>

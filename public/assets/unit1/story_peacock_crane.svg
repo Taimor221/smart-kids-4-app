@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180" fill="none">
+  <rect width="240" height="180" rx="20" fill="#E0F2FE"/>
+  
+      <!-- Sky & Grass -->
+      <rect width="240" height="122" rx="20" fill="#E0F2FE"/>
+      <rect y="114" width="240" height="66" rx="12" fill="#DCFCE7"/>
+      <circle cx="192" cy="40" r="18" fill="#FDE68A"/>
+      <!-- Peacock tail fan -->
+      <circle cx="76" cy="108" r="44" fill="#0F766E"/>
+      <circle cx="52" cy="92" r="7" fill="#FACC15"/>
+      <circle cx="76" cy="76" r="7" fill="#FACC15"/>
+      <circle cx="100" cy="92" r="7" fill="#FACC15"/>
+      <circle cx="62" cy="80" r="4" fill="#38BDF8"/>
+      <circle cx="90" cy="80" r="4" fill="#38BDF8"/>
+      <!-- Peacock body -->
+      <ellipse cx="76" cy="126" rx="16" ry="20" fill="#1D4ED8"/>
+      <circle cx="76" cy="102" r="10" fill="#1D4ED8"/>
+      <polygon points="84,102 94,105 84,108" fill="#F59E0B"/>
+      <!-- Crane standing calmly -->
+      <line x1="168" y1="122" x2="168" y2="150" stroke="#475569" stroke-width="3"/>
+      <line x1="178" y1="122" x2="178" y2="150" stroke="#475569" stroke-width="3"/>
+      <ellipse cx="174" cy="112" rx="22" ry="13" fill="#F8FAFC" stroke="#94A3B8" stroke-width="2"/>
+      <path d="M160 106 L154 74" stroke="#F8FAFC" stroke-width="7" stroke-linecap="round"/>
+      <circle cx="154" cy="70" r="8" fill="#F8FAFC" stroke="#94A3B8" stroke-width="2"/>
+      <polygon points="148,68 134,72 148,74" fill="#D97706"/>
+    
+</svg>

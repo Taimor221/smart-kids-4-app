@@ -1,0 +1,13 @@
+{
+  "id": "unit-3",
+  "number": 3,
+  "titleEn": "My Things",
+  "titleAr": "أشيائي",
+  "subtitleAr": "صفات الملكية (his / her / their) والأدوات اليومية",
+  "status": "coming_soon",
+  "syllabusPreview": {
+    "vocabs": ["a camera", "a bicycle", "a watch", "a computer", "a wallet", "a cell-phone"],
+    "grammar": "Possessive Adjectives",
+    "reading": "The Miser"
+  }
+}

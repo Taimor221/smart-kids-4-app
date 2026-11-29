@@ -1,0 +1,551 @@
+{
+  "id": "unit-1",
+  "number": 1,
+  "titleEn": "Occupations 1",
+  "titleAr": "المهن ١",
+  "subtitleAr": "التعريف بالمهن والأفعال وأفعال الكينونة (am / is / are)",
+  "status": "active",
+  "syllabusPreview": {
+    "vocabs": ["a student", "a teacher", "an engineer", "a doctor", "a nurse", "a pilot"],
+    "grammar": "Present Simple: Be-verbs (am / is / are)",
+    "reading": "The Peacock and the Crane"
+  },
+  "foundations": [
+    {
+      "id": "f-pronouns-singular",
+      "titleAr": "ضمائر الفاعل للمفرد",
+      "ruleEn": "I / He / She",
+      "explanationAr": "نستخدم I عندما أتحدث عن نفسي، و He للولد أو الرجل، و She للبنت أو المرأة.",
+      "examples": [
+        { "en": "I am a student.", "ar": "أنا طالب / طالبة.", "highlight": "I" },
+        { "en": "He is a doctor.", "ar": "هو طبيب.", "highlight": "He" },
+        { "en": "She is a nurse.", "ar": "هي ممرضة.", "highlight": "She" }
+      ],
+      "quickCheck": {
+        "promptAr": "اختاري الضمير المناسب للممرضة (أنثى مفرد):",
+        "sentenceBefore": "",
+        "sentenceAfter": "is a nurse.",
+        "options": ["He", "She", "They"],
+        "correctAnswer": "She",
+        "hintAr": "كلمة nurse تشير هنا إلى امرأة مفردة، نستخدم معها She.",
+        "speakFull": "She is a nurse."
+      }
+    },
+    {
+      "id": "f-pronouns-plural",
+      "titleAr": "ضمير الجمع (They / We)",
+      "ruleEn": "They are ... / We are ...",
+      "explanationAr": "عندما نتحدث عن شخصين أو أكثر نستخدم They (هم) أو We (نحن) ويأتي بعدها are.",
+      "examples": [
+        { "en": "They are doctors.", "ar": "هم أطباء.", "highlight": "They" },
+        { "en": "We are students.", "ar": "نحن طلاب.", "highlight": "We" }
+      ],
+      "quickCheck": {
+        "promptAr": "اختاري الضمير المناسب لأكثر من طبيب:",
+        "sentenceBefore": "",
+        "sentenceAfter": "are doctors.",
+        "options": ["She", "He", "They"],
+        "correctAnswer": "They",
+        "hintAr": "لاحظي كلمة are و doctors (جمع) — نستخدم ضمير الجمع They.",
+        "speakFull": "They are doctors."
+      }
+    },
+    {
+      "id": "f-articles-a-an",
+      "titleAr": "الفرق بين a و an",
+      "ruleEn": "a doctor  vs.  an engineer",
+      "explanationAr": "نضع an قبل الكلمة المفردة التي تبدأ بحرف متحرك (a, e, i, o, u)، ونضع a قبل باقي الحروف.",
+      "examples": [
+        { "en": "a doctor", "ar": "طبيب (تبدأ بحرف d)", "highlight": "a" },
+        { "en": "a teacher", "ar": "معلمة (تبدأ بحرف t)", "highlight": "a" },
+        { "en": "an engineer", "ar": "مهندس (تبدأ بحرف e)", "highlight": "an" }
+      ],
+      "quickCheck": {
+        "promptAr": "اختاري الأداة الصحيحة قبل كلمة engineer:",
+        "sentenceBefore": "He is",
+        "sentenceAfter": "engineer.",
+        "options": ["a", "an"],
+        "correctAnswer": "an",
+        "hintAr": "انظري للحرف الأول في engineer وهو (e) — حرف متحرك يأخذ an.",
+        "speakFull": "He is an engineer."
+      }
+    },
+    {
+      "id": "f-plural-s",
+      "titleAr": "الجمع بإضافة حرف s",
+      "ruleEn": "a doctor  →  doctors",
+      "explanationAr": "لتحويل المهنة من مفرد إلى جمع، نحذف (a / an) ونضيف حرف s في نهاية الكلمة.",
+      "examples": [
+        { "en": "a doctor → doctors", "ar": "طبيب ← أطباء", "highlight": "doctors" },
+        { "en": "a nurse → nurses", "ar": "ممرضة ← ممرضات", "highlight": "nurses" },
+        { "en": "an engineer → engineers", "ar": "مهندس ← مهندسون", "highlight": "engineers" }
+      ],
+      "quickCheck": {
+        "promptAr": "أكملي الجملة بصيغة الجمع الصحيحة:",
+        "sentenceBefore": "They are",
+        "sentenceAfter": ".",
+        "options": ["a pilot", "pilots", "pilot"],
+        "correctAnswer": "pilots",
+        "hintAr": "الجملة تبدأ بـ They are (جمع)، لذلك نحذف a ونضيف s في النهاية.",
+        "speakFull": "They are pilots."
+      }
+    },
+    {
+      "id": "f-be-verbs-bridge",
+      "titleAr": "ربط الضمير بفعل الكينونة",
+      "ruleEn": "I am  |  He / She is  |  They are",
+      "explanationAr": "كل ضمير له فعل كينونة ثابت يرافقه دائماً: I مع am، و He/She مع is، و We/They مع are.",
+      "examples": [
+        { "en": "I am a student.", "ar": "أنا طالب.", "highlight": "am" },
+        { "en": "She is a teacher.", "ar": "هي معلمة.", "highlight": "is" },
+        { "en": "They are nurses.", "ar": "هن ممرضات.", "highlight": "are" }
+      ],
+      "quickCheck": {
+        "promptAr": "اختاري الفعل المناسب للضمير I:",
+        "sentenceBefore": "I",
+        "sentenceAfter": "a student.",
+        "options": ["am", "is", "are"],
+        "correctAnswer": "am",
+        "hintAr": "الضمير I يأخذ دائماً am.",
+        "speakFull": "I am a student."
+      }
+    }
+  ],
+  "conversation": {
+    "titleEn": "Listen and Repeat",
+    "sceneImage": "./assets/unit1/conversation_home.svg",
+    "lines": [
+      {
+        "id": "c1",
+        "speaker": "Daughter",
+        "speakerAr": "الابنة",
+        "role": "learner",
+        "textEn": "Mom, would you like something to eat?",
+        "meaningAr": "أمي، هل ترغبين في شيء لتأكليه؟"
+      },
+      {
+        "id": "c2",
+        "speaker": "Mom",
+        "speakerAr": "الأم",
+        "role": "partner",
+        "textEn": "No, I'm full.",
+        "meaningAr": "لا، أنا شبعانة."
+      },
+      {
+        "id": "c3",
+        "speaker": "Daughter",
+        "speakerAr": "الابنة",
+        "role": "learner",
+        "textEn": "Do you want something to drink?",
+        "meaningAr": "هل تريدين شيئاً لتشربيه؟"
+      },
+      {
+        "id": "c4",
+        "speaker": "Mom",
+        "speakerAr": "الأم",
+        "role": "partner",
+        "textEn": "Yes, I'd like some soda.",
+        "meaningAr": "نعم، أود بعض الصودا."
+      }
+    ]
+  },
+  "vocabs": {
+    "languagePatterns": [
+      {
+        "questionEn": "What does she do?",
+        "answerEn": "She is a nurse.",
+        "noteAr": "للسؤال عن مهنة شخص مفرد (he / she) نستخدم does."
+      },
+      {
+        "questionEn": "What do they do?",
+        "answerEn": "They are doctors.",
+        "noteAr": "للسؤال عن مهنة مجموعة (they) نستخدم do."
+      }
+    ],
+    "items": [
+      {
+        "id": "v-student",
+        "category": "occupation",
+        "wordEn": "a student",
+        "article": "a",
+        "pluralEn": "students",
+        "meaningAr": "طالب / طالبة",
+        "exampleEn": "He is a student.",
+        "image": "./assets/unit1/student.svg"
+      },
+      {
+        "id": "v-teacher",
+        "category": "occupation",
+        "wordEn": "a teacher",
+        "article": "a",
+        "pluralEn": "teachers",
+        "meaningAr": "معلم / معلمة",
+        "exampleEn": "She is a teacher.",
+        "image": "./assets/unit1/teacher.svg"
+      },
+      {
+        "id": "v-engineer",
+        "category": "occupation",
+        "wordEn": "an engineer",
+        "article": "an",
+        "pluralEn": "engineers",
+        "meaningAr": "مهندس / مهندسة",
+        "exampleEn": "He is an engineer.",
+        "image": "./assets/unit1/engineer.svg"
+      },
+      {
+        "id": "v-doctor",
+        "category": "occupation",
+        "wordEn": "a doctor",
+        "article": "a",
+        "pluralEn": "doctors",
+        "meaningAr": "طبيب / طبيبة",
+        "exampleEn": "They are doctors.",
+        "image": "./assets/unit1/doctor.svg"
+      },
+      {
+        "id": "v-nurse",
+        "category": "occupation",
+        "wordEn": "a nurse",
+        "article": "a",
+        "pluralEn": "nurses",
+        "meaningAr": "ممرضة",
+        "exampleEn": "She is a nurse.",
+        "image": "./assets/unit1/nurse.svg"
+      },
+      {
+        "id": "v-pilot",
+        "category": "occupation",
+        "wordEn": "a pilot",
+        "article": "a",
+        "pluralEn": "pilots",
+        "meaningAr": "طيّار",
+        "exampleEn": "He is a pilot.",
+        "image": "./assets/unit1/pilot.svg"
+      },
+      {
+        "id": "a-work",
+        "category": "action",
+        "wordEn": "work",
+        "meaningAr": "يعمل",
+        "exampleEn": "I work at the desk.",
+        "image": "./assets/unit1/work.svg"
+      },
+      {
+        "id": "a-build",
+        "category": "action",
+        "wordEn": "build",
+        "meaningAr": "يبني",
+        "exampleEn": "They build a wall.",
+        "image": "./assets/unit1/build.svg"
+      },
+      {
+        "id": "a-fix",
+        "category": "action",
+        "wordEn": "fix",
+        "meaningAr": "يُصلح",
+        "exampleEn": "He can fix the car.",
+        "image": "./assets/unit1/fix.svg"
+      },
+      {
+        "id": "a-plant",
+        "category": "action",
+        "wordEn": "plant",
+        "meaningAr": "يزرع",
+        "exampleEn": "They plant a tree.",
+        "image": "./assets/unit1/plant.svg"
+      },
+      {
+        "id": "a-bake",
+        "category": "action",
+        "wordEn": "bake",
+        "meaningAr": "يخبز",
+        "exampleEn": "He can bake bread.",
+        "image": "./assets/unit1/bake.svg"
+      },
+      {
+        "id": "a-care",
+        "category": "action",
+        "wordEn": "care",
+        "meaningAr": "يعتني",
+        "exampleEn": "Nurses care for people.",
+        "image": "./assets/unit1/care.svg"
+      }
+    ]
+  },
+  "phonics": {
+    "titleAr": "دمج الأصوات الساكنة: fl / cl / bl",
+    "blends": [
+      { "blend": "fl", "soundHintAr": "ينطق /f/ ثم /l/ بسرعة دون فاصل" },
+      { "blend": "cl", "soundHintAr": "ينطق /k/ ثم /l/ بسرعة دون فاصل" },
+      { "blend": "bl", "soundHintAr": "ينطق /b/ ثم /l/ بسرعة دون فاصل" }
+    ],
+    "words": [
+      { "id": "p-flag", "blend": "fl", "onset": "fl", "rime": "ag", "wordEn": "flag", "meaningAr": "عَلَم", "image": "./assets/unit1/flag.svg" },
+      { "id": "p-flame", "blend": "fl", "onset": "fl", "rime": "ame", "wordEn": "flame", "meaningAr": "شعلة / لهب", "image": "./assets/unit1/flame.svg" },
+      { "id": "p-flap", "blend": "fl", "onset": "fl", "rime": "ap", "wordEn": "flap", "meaningAr": "يرفرف", "image": "./assets/unit1/flap.svg" },
+      { "id": "p-flute", "blend": "fl", "onset": "fl", "rime": "ute", "wordEn": "flute", "meaningAr": "ناي", "image": "./assets/unit1/flute.svg" },
+      { "id": "p-clock", "blend": "cl", "onset": "cl", "rime": "ock", "wordEn": "clock", "meaningAr": "ساعة منبه", "image": "./assets/unit1/clock.svg" },
+      { "id": "p-clam", "blend": "cl", "onset": "cl", "rime": "am", "wordEn": "clam", "meaningAr": "محار / صدفة", "image": "./assets/unit1/clam.svg" },
+      { "id": "p-clap", "blend": "cl", "onset": "cl", "rime": "ap", "wordEn": "clap", "meaningAr": "يصفّق", "image": "./assets/unit1/clap.svg" },
+      { "id": "p-cliff", "blend": "cl", "onset": "cl", "rime": "iff", "wordEn": "cliff", "meaningAr": "جرف صخري", "image": "./assets/unit1/cliff.svg" },
+      { "id": "p-black", "blend": "bl", "onset": "bl", "rime": "ack", "wordEn": "black", "meaningAr": "أسود", "image": "./assets/unit1/black.svg" },
+      { "id": "p-blade", "blend": "bl", "onset": "bl", "rime": "ade", "wordEn": "blade", "meaningAr": "شفرة", "image": "./assets/unit1/blade.svg" },
+      { "id": "p-block", "blend": "bl", "onset": "bl", "rime": "ock", "wordEn": "block", "meaningAr": "مكعب بناء", "image": "./assets/unit1/block.svg" },
+      { "id": "p-blue", "blend": "bl", "onset": "bl", "rime": "ue", "wordEn": "blue", "meaningAr": "أزرق", "image": "./assets/unit1/blue.svg" }
+    ]
+  },
+  "grammar": {
+    "titleEn": "Present Simple: Be-verbs",
+    "titleAr": "أفعال الكينونة (am / is / are) والنفي",
+    "rules": [
+      {
+        "id": "g-i",
+        "pronoun": "I",
+        "beVerb": "am",
+        "contraction": "I'm",
+        "negative": "I am not",
+        "exampleEn": "I am a student.",
+        "negativeExampleEn": "I am not a teacher.",
+        "explanationAr": "الضمير I يأخذ am، وفي النفي نضيف not بعد am."
+      },
+      {
+        "id": "g-he-she",
+        "pronoun": "He / She / It",
+        "beVerb": "is",
+        "contraction": "He's / She's",
+        "negative": "is not (isn't)",
+        "exampleEn": "She is a nurse.",
+        "negativeExampleEn": "He is not a pilot.",
+        "explanationAr": "ضمائر المفرد He / She / It تأخذ is، وفي النفي is not."
+      },
+      {
+        "id": "g-we-they",
+        "pronoun": "We / You / They",
+        "beVerb": "are",
+        "contraction": "We're / They're",
+        "negative": "are not (aren't)",
+        "exampleEn": "They are doctors.",
+        "negativeExampleEn": "We are not nurses.",
+        "explanationAr": "ضمائر الجمع We / You / They تأخذ are، وفي النفي are not."
+      }
+    ],
+    "tasks": [
+      {
+        "id": "gt-1",
+        "mode": "build",
+        "promptAr": "رتّبي الكلمات للإجابة عن السؤال:",
+        "questionEn": "What does she do?",
+        "image": "./assets/unit1/nurse.svg",
+        "targetWords": ["She", "is", "a", "nurse."],
+        "distractorWords": ["are"],
+        "hintAr": "الضمير She مفرد، لذلك يأخذ الفعل is ثم a nurse.",
+        "keyWordIndex": 1
+      },
+      {
+        "id": "gt-2",
+        "mode": "build",
+        "promptAr": "رتّبي الكلمات للإجابة عن السؤال:",
+        "questionEn": "What do they do?",
+        "image": "./assets/unit1/doctor.svg",
+        "targetWords": ["They", "are", "doctors."],
+        "distractorWords": ["is"],
+        "hintAr": "الضمير They للجمع، لذلك يأخذ الفعل are ثم doctors.",
+        "keyWordIndex": 1
+      },
+      {
+        "id": "gt-3",
+        "mode": "build",
+        "promptAr": "كوّني جملة صحيحة عن المهندس:",
+        "image": "./assets/unit1/engineer.svg",
+        "targetWords": ["He", "is", "an", "engineer."],
+        "distractorWords": ["a"],
+        "hintAr": "تذكّري: He تأخذ is، وكلمة engineer تبدأ بـ e فتأخذ an.",
+        "keyWordIndex": 2
+      },
+      {
+        "id": "gt-4",
+        "mode": "negative",
+        "promptAr": "حوّلي الجملة التالية إلى النفي (ليس معلماً):",
+        "questionEn": "He is a teacher.",
+        "image": "./assets/unit1/engineer.svg",
+        "targetWords": ["He", "is", "not", "a", "teacher."],
+        "distractorWords": ["are"],
+        "hintAr": "للنفي نضع كلمة not مباشرة بعد الفعل is.",
+        "keyWordIndex": 2
+      },
+      {
+        "id": "gt-5",
+        "mode": "negative",
+        "promptAr": "كوّني جملة منفية للجمع (لسن ممرضات):",
+        "questionEn": "We are doctors.",
+        "image": "./assets/unit1/doctor.svg",
+        "targetWords": ["We", "are", "not", "nurses."],
+        "distractorWords": ["is"],
+        "hintAr": "الضمير We يأخذ are، ثم نضع not بعدها.",
+        "keyWordIndex": 2
+      },
+      {
+        "id": "gt-6",
+        "mode": "build",
+        "promptAr": "كوّني جملة التحدث عن نفسك:",
+        "image": "./assets/unit1/student.svg",
+        "targetWords": ["I", "am", "a", "student."],
+        "distractorWords": ["is"],
+        "hintAr": "الضمير I يأخذ دائماً الفعل am.",
+        "keyWordIndex": 1
+      }
+    ]
+  },
+  "reading": {
+    "titleEn": "The Peacock and the Crane",
+    "titleAr": "الطاووس وطائر الكركي",
+    "moralEn": "Never find fault with others.",
+    "moralAr": "العِبرة: لا تبحث أبداً عن عيوب الآخرين.",
+    "sentences": [
+      {
+        "id": "r1",
+        "textEn": "One day a peacock met a crane and said, \"So sorry for you.\"",
+        "image": "./assets/unit1/story_peacock_crane.svg",
+        "speakerNoteAr": "بداية القصة — لقاء الطاووس والكركي"
+      },
+      {
+        "id": "r2",
+        "textEn": "\"You have so dull feathers.\"",
+        "image": "./assets/unit1/story_peacock_crane.svg",
+        "speakerNoteAr": "الطاووس يتحدث عن ريش الكركي"
+      },
+      {
+        "id": "r3",
+        "textEn": "\"Look at the fine colors of my feathers.\"",
+        "image": "./assets/unit1/story_peacock_crane.svg",
+        "speakerNoteAr": "الطاووس يتفاخر بألوان ريشه"
+      },
+      {
+        "id": "r4",
+        "textEn": "\"Well!\" replied the crane, \"Your look is brighter than mine.\"",
+        "image": "./assets/unit1/story_crane_sky.svg",
+        "speakerNoteAr": "رد طائر الكركي بهدوء"
+      },
+      {
+        "id": "r5",
+        "textEn": "\"But whereas I can fly high up into the sky.\"",
+        "image": "./assets/unit1/story_crane_sky.svg",
+        "speakerNoteAr": "قدرة الكركي على الطيران عالياً"
+      },
+      {
+        "id": "r6",
+        "textEn": "\"All you can do is to strut about on the ground.\"",
+        "image": "./assets/unit1/story_crane_sky.svg",
+        "speakerNoteAr": "نهاية رد الكركي"
+      }
+    ],
+    "glossary": {
+      "one": "واحد / ذات",
+      "day": "يوم",
+      "a": "أداة نكرة",
+      "peacock": "طاووس",
+      "met": "قابلَ",
+      "crane": "طائر الكركي",
+      "and": "و",
+      "said": "قال",
+      "so": "جداً",
+      "sorry": "آسف",
+      "for": "لـ / من أجل",
+      "you": "أنت",
+      "have": "تملك",
+      "dull": "باهت / غير لامع",
+      "feathers": "ريش",
+      "look": "انظر / مظهر",
+      "at": "إلى",
+      "the": "الـ",
+      "fine": "جميل / رائع",
+      "colors": "ألوان",
+      "of": "لـ / من",
+      "my": "خاصتي",
+      "well": "حسناً",
+      "replied": "أجاب / ردّ",
+      "your": "خاصتك",
+      "is": "يكون",
+      "brighter": "أكثر إشراقاً",
+      "than": "من",
+      "mine": "خاصتي",
+      "but": "لكن",
+      "whereas": "بينما",
+      "i": "أنا",
+      "can": "أستطيع",
+      "fly": "أطير",
+      "high": "عالياً",
+      "up": "إلى الأعلى",
+      "into": "إلى داخل",
+      "sky": "السماء",
+      "all": "كل ما",
+      "do": "تفعله",
+      "to": "أن",
+      "strut": "يتبختر بالمشي",
+      "about": "حول المكان",
+      "on": "على",
+      "ground": "الأرض",
+      "never": "أبداً لا",
+      "find": "تجد / تبحث عن",
+      "fault": "عيب / خطأ",
+      "with": "في / مع",
+      "others": "الآخرين"
+    }
+  },
+  "review": {
+    "questions": [
+      {
+        "id": "rev-1",
+        "type": "vocab",
+        "promptAr": "انظري للصورة واختاري الجملة الصحيحة:",
+        "promptEn": "What does he do?",
+        "audioText": "What does he do?",
+        "image": "./assets/unit1/pilot.svg",
+        "options": ["He is a pilot.", "He is a doctor.", "She is a nurse."],
+        "correctAnswer": "He is a pilot.",
+        "hintAr": "الصورة تُظهر طياراً بجانب الطائرة (pilot)."
+      },
+      {
+        "id": "rev-2",
+        "type": "action",
+        "promptAr": "ما الفعل المناسب لهذه الصورة؟",
+        "image": "./assets/unit1/bake.svg",
+        "options": ["bake", "build", "plant"],
+        "correctAnswer": "bake",
+        "hintAr": "الخباز يضع الخبز في الفرن — الفعل هو bake."
+      },
+      {
+        "id": "rev-3",
+        "type": "grammar",
+        "promptAr": "اختاري الإجابة الصحيحة للجمع:",
+        "promptEn": "What do they do?",
+        "audioText": "What do they do?",
+        "image": "./assets/unit1/engineer.svg",
+        "options": ["They is engineers.", "They are engineers.", "They am engineers."],
+        "correctAnswer": "They are engineers.",
+        "hintAr": "ضمير الجمع They يأتي دائماً مع الفعل are."
+      },
+      {
+        "id": "rev-4",
+        "type": "negative",
+        "promptAr": "اختاري الصيغة المنفية الصحيحة للجملة:",
+        "promptEn": "She is a teacher.",
+        "audioText": "She is a teacher.",
+        "options": ["She is not a teacher.", "She are not a teacher.", "She not is a teacher."],
+        "correctAnswer": "She is not a teacher.",
+        "hintAr": "نضع not مباشرة بعد الفعل is."
+      },
+      {
+        "id": "rev-5",
+        "type": "conversation",
+        "promptAr": "اختاري الرد المناسب من محادثة الوحدة:",
+        "promptEn": "Do you want something to drink?",
+        "audioText": "Do you want something to drink?",
+        "options": ["Yes, I'd like some soda.", "No, I'm a doctor.", "She is a nurse."],
+        "correctAnswer": "Yes, I'd like some soda.",
+        "hintAr": "السؤال عن مشروب (drink)، والرد المناسب يذكر soda."
+      }
+    ]
+  }
+}

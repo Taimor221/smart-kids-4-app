@@ -1,0 +1,13 @@
+{
+  "id": "unit-6",
+  "number": 6,
+  "titleEn": "At the park",
+  "titleAr": "في الحديقة",
+  "subtitleAr": "استخدام (There is / There are) ووصف الحديقة",
+  "status": "coming_soon",
+  "syllabusPreview": {
+    "vocabs": ["a bench", "a pond", "a tree", "a slide", "a swing", "a seesaw"],
+    "grammar": "There is / There are",
+    "reading": "The Cock and the Jewel"
+  }
+}

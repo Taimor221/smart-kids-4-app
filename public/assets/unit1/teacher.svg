@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180" fill="none">
+  <rect width="240" height="180" rx="20" fill="#F4F6F5"/>
+  
+      <!-- Chalkboard -->
+      <rect x="26" y="24" width="126" height="86" rx="8" fill="#14532D" stroke="#B45309" stroke-width="5"/>
+      <text x="44" y="64" fill="#ECFDF5" font-family="sans-serif" font-size="20" font-weight="700">A B C</text>
+      <line x1="44" y1="80" x2="114" y2="80" stroke="#86EFAC" stroke-width="3" stroke-linecap="round"/>
+      <line x1="44" y1="92" x2="92" y2="92" stroke="#86EFAC" stroke-width="3" stroke-linecap="round"/>
+      <!-- Teacher -->
+      <ellipse cx="176" cy="156" rx="34" ry="7" fill="#E5E0D5"/>
+      <rect x="154" y="92" width="44" height="58" rx="14" fill="#475569"/>
+      <path d="M150 58 C150 34 202 34 202 58 L206 94 L146 94 Z" fill="#0F766E"/>
+      <circle cx="176" cy="64" r="19" fill="#F6C9A0"/>
+      <circle cx="170" cy="63" r="2.4" fill="#1F2937"/>
+      <circle cx="182" cy="63" r="2.4" fill="#1F2937"/>
+      <path d="M171 71 Q176 76 181 71" stroke="#1F2937" stroke-width="2.2" stroke-linecap="round"/>
+      <!-- Pointer stick -->
+      <line x1="152" y1="104" x2="118" y2="70" stroke="#92400E" stroke-width="3.5" stroke-linecap="round"/>
+    
+</svg>

@@ -1,0 +1,71 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-canvas: #FAF9F6;
+    --bg-surface: #FFFFFF;
+    --bg-subtle: #F3F1EC;
+    --text-primary: #1F2937;
+    --text-secondary: #4B5563;
+    --accent-primary: #0F766E;
+    --accent-soft: #CCFBF1;
+    --accent-border: #99F6E4;
+    --success-fg: #15803D;
+    --success-bg: #DCFCE7;
+    --hint-fg: #92400E;
+    --hint-bg: #FEF3C7;
+  }
+
+  html,
+  body {
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+    overscroll-behavior-y: contain;
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+/* English typography optimized for clarity and ADHD readability */
+.font-en {
+  font-family: 'Lexend', 'Nunito', system-ui, sans-serif;
+  direction: ltr;
+  unicode-bidi: isolate;
+  letter-spacing: 0.025em;
+  line-height: 1.65;
+}
+
+.font-ar {
+  font-family: 'Cairo', system-ui, sans-serif;
+  direction: rtl;
+  line-height: 1.75;
+}
+
+/* Gentle non-punitive shake animation for incorrect answers */
+@keyframes gentle-shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-6px); }
+  45% { transform: translateX(6px); }
+  70% { transform: translateX(-4px); }
+  90% { transform: translateX(3px); }
+}
+
+.animate-gentle-shake {
+  animation: gentle-shake 0.36s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+/* Calm focus ring */
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2.5px solid #0F766E;
+  outline-offset: 2px;
+}
+
+/* Safe area padding for Android mobile webview */
+.safe-bottom {
+  padding-bottom: max(1rem, env(safe-area-inset-bottom));
+}
+.safe-top {
+  padding-top: max(0.75rem, env(safe-area-inset-top));
+}

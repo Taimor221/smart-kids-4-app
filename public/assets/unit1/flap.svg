@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180" fill="none">
+  <rect width="240" height="180" rx="20" fill="#F0F7FA"/>
+  
+      <!-- Blue bird flapping wings -->
+      <path d="M120 96 C92 64 56 54 44 72 C62 84 84 104 110 108 Z" fill="#0284C7"/>
+      <path d="M120 96 C148 64 184 54 196 72 C178 84 156 104 130 108 Z" fill="#0284C7"/>
+      <ellipse cx="120" cy="108" rx="22" ry="26" fill="#0369A1"/>
+      <circle cx="120" cy="76" r="18" fill="#0284C7"/>
+      <circle cx="114" cy="74" r="2.6" fill="#FFFFFF"/>
+      <circle cx="126" cy="74" r="2.6" fill="#FFFFFF"/>
+      <polygon points="116,80 124,80 120,88" fill="#F59E0B"/>
+      <!-- Motion arcs -->
+      <path d="M46 52 Q64 40 82 48" stroke="#64748B" stroke-width="3" stroke-linecap="round" fill="none"/>
+      <path d="M194 52 Q176 40 158 48" stroke="#64748B" stroke-width="3" stroke-linecap="round" fill="none"/>
+    
+</svg>

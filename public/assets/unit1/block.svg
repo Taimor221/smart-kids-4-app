@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180" fill="none">
+  <rect width="240" height="180" rx="20" fill="#F5F3EE"/>
+  
+      <!-- Toy Building Block -->
+      <polygon points="62,74 120,48 178,74 120,100" fill="#14B8A6"/>
+      <polygon points="62,74 120,100 120,144 62,118" fill="#0F766E"/>
+      <polygon points="178,74 120,100 120,144 178,118" fill="#115E59"/>
+      <!-- Studs -->
+      <ellipse cx="100" cy="68" rx="11" ry="6" fill="#0D9488"/>
+      <ellipse cx="140" cy="68" rx="11" ry="6" fill="#0D9488"/>
+      <ellipse cx="120" cy="58" rx="11" ry="6" fill="#0D9488"/>
+      <ellipse cx="120" cy="78" rx="11" ry="6" fill="#0D9488"/>
+    
+</svg>

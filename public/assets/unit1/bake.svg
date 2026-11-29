@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180" fill="none">
+  <rect width="240" height="180" rx="20" fill="#FAF6F0"/>
+  
+      <!-- Brick Oven -->
+      <path d="M46 150 V84 C46 44 156 44 156 84 V150 Z" fill="#B45309"/>
+      <path d="M68 150 V102 C68 76 134 76 134 102 V150 Z" fill="#1F2937"/>
+      <!-- Warm Flame -->
+      <path d="M90 144 C88 122 102 114 102 104 C112 116 116 128 112 144 Z" fill="#F97316"/>
+      <path d="M96 144 C95 130 102 125 103 118 C108 126 108 134 106 144 Z" fill="#FACC15"/>
+      <!-- Bread on Peel -->
+      <line x1="126" y1="124" x2="212" y2="124" stroke="#92400E" stroke-width="6" stroke-linecap="round"/>
+      <ellipse cx="124" cy="120" rx="26" ry="11" fill="#FDE68A" stroke="#D97706" stroke-width="2.5"/>
+      <!-- Chef Hat icon -->
+      <path d="M174 74 C166 74 166 56 178 56 C182 46 202 46 206 56 C218 56 218 74 210 74 Z" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+      <rect x="174" y="72" width="36" height="10" rx="3" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+    
+</svg>

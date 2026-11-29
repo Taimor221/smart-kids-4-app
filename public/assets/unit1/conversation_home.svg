@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180" fill="none">
+  <rect width="240" height="180" rx="20" fill="#FAF6EF"/>
+  
+      <!-- Sofa -->
+      <rect x="26" y="90" width="188" height="62" rx="16" fill="#99F6E4" stroke="#0F766E" stroke-width="2.5"/>
+      <rect x="20" y="108" width="22" height="44" rx="8" fill="#0F766E"/>
+      <rect x="198" y="108" width="22" height="44" rx="8" fill="#0F766E"/>
+      <!-- Daughter (left) -->
+      <circle cx="80" cy="72" r="18" fill="#F6C9A0"/>
+      <path d="M62 70 C62 48 98 48 98 70 Z" fill="#78350F"/>
+      <rect x="64" y="92" width="32" height="42" rx="10" fill="#F59E0B"/>
+      <circle cx="74" cy="73" r="2" fill="#1F2937"/>
+      <circle cx="86" cy="73" r="2" fill="#1F2937"/>
+      <path d="M75 80 Q80 84 85 80" stroke="#1F2937" stroke-width="2" stroke-linecap="round"/>
+      <!-- Mom (right) -->
+      <path d="M136 62 C136 36 184 36 184 62 L188 94 H132 Z" fill="#1E293B"/>
+      <circle cx="160" cy="68" r="18" fill="#F6C9A0"/>
+      <rect x="140" y="90" width="40" height="44" rx="12" fill="#0F766E"/>
+      <circle cx="154" cy="68" r="2" fill="#1F2937"/>
+      <circle cx="166" cy="68" r="2" fill="#1F2937"/>
+      <path d="M155 76 Q160 80 165 76" stroke="#1F2937" stroke-width="2" stroke-linecap="round"/>
+      <!-- Tray with glass of soda -->
+      <rect x="102" y="122" width="36" height="6" rx="3" fill="#64748B"/>
+      <rect x="113" y="102" width="14" height="20" rx="3" fill="#E0F2FE" stroke="#0284C7" stroke-width="2"/>
+    
+</svg>

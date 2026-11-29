@@ -1,0 +1,13 @@
+{
+  "id": "unit-5",
+  "number": 5,
+  "titleEn": "Drinks",
+  "titleAr": "المشروبات",
+  "subtitleAr": "الأسماء المعدودة وغير المعدودة والسؤال بـ Does / Do",
+  "status": "coming_soon",
+  "syllabusPreview": {
+    "vocabs": ["milk", "juice", "tea", "coffee", "water", "soda"],
+    "grammar": "Count and Non-count Nouns",
+    "reading": "Fisherman and a Sprat"
+  }
+}

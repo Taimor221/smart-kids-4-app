@@ -1,0 +1,13 @@
+{
+  "id": "unit-2",
+  "number": 2,
+  "titleEn": "Occupations 2",
+  "titleAr": "المهن ٢",
+  "subtitleAr": "أسئلة نعم ولا باستخدام (Is / Are) ومهن جديدة",
+  "status": "coming_soon",
+  "syllabusPreview": {
+    "vocabs": ["a dentist", "a cook", "a mechanic", "a singer", "a farmer", "a policeman"],
+    "grammar": "Be: Yes / No Questions & Short Answers",
+    "reading": "The Wolf and the Goat"
+  }
+}

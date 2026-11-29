@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180" fill="none">
+  <rect width="240" height="180" rx="20" fill="#EEF6FA"/>
+  
+      <!-- Sky & Airplane -->
+      <path d="M138 66 L208 50 L214 60 L152 80 Z" fill="#FFFFFF" stroke="#94A3B8" stroke-width="2"/>
+      <path d="M168 62 L182 40 L190 42 L180 60 Z" fill="#0284C7"/>
+      <circle cx="164" cy="64" r="3" fill="#0284C7"/>
+      <circle cx="176" cy="61" r="3" fill="#0284C7"/>
+      <circle cx="188" cy="58" r="3" fill="#0284C7"/>
+      <!-- Pilot Body -->
+      <ellipse cx="96" cy="158" rx="46" ry="8" fill="#E5E0D5"/>
+      <rect x="66" y="92" width="60" height="60" rx="15" fill="#1E3A5F"/>
+      <polygon points="88,92 104,92 96,118" fill="#FFFFFF"/>
+      <polygon points="96,96 92,116 96,122 100,116" fill="#0F172A"/>
+      <!-- Gold wings pin -->
+      <rect x="104" y="110" width="14" height="5" rx="2.5" fill="#F59E0B"/>
+      <!-- Head -->
+      <circle cx="96" cy="62" r="22" fill="#F6C9A0"/>
+      <!-- Pilot Cap -->
+      <path d="M72 48 L78 30 H114 L120 48 Z" fill="#1E3A5F"/>
+      <rect x="70" y="47" width="52" height="6" rx="3" fill="#0F172A"/>
+      <circle cx="96" cy="39" r="4.5" fill="#F59E0B"/>
+      <!-- Face -->
+      <circle cx="89" cy="63" r="2.5" fill="#1F2937"/>
+      <circle cx="103" cy="63" r="2.5" fill="#1F2937"/>
+      <path d="M90 71 Q96 76 102 71" stroke="#1F2937" stroke-width="2.2" stroke-linecap="round"/>
+    
+</svg>

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180" fill="none">
+  <rect width="240" height="180" rx="20" fill="#E0F2FE"/>
+  
+      <!-- High Sky -->
+      <rect width="240" height="142" rx="20" fill="#E0F2FE"/>
+      <rect y="136" width="240" height="44" rx="10" fill="#DCFCE7"/>
+      <!-- Soft Clouds -->
+      <ellipse cx="56" cy="48" rx="26" ry="12" fill="#FFFFFF"/>
+      <ellipse cx="188" cy="64" rx="28" ry="12" fill="#FFFFFF"/>
+      <!-- Crane flying high -->
+      <path d="M118 58 L74 36 L106 68 Z" fill="#FFFFFF" stroke="#64748B" stroke-width="2"/>
+      <path d="M126 58 L174 34 L140 68 Z" fill="#FFFFFF" stroke="#64748B" stroke-width="2"/>
+      <ellipse cx="124" cy="66" rx="24" ry="9" fill="#F8FAFC" stroke="#64748B" stroke-width="2"/>
+      <polygon points="146,64 162,66 146,69" fill="#D97706"/>
+      <!-- Small Peacock on the ground -->
+      <circle cx="70" cy="144" r="14" fill="#0F766E"/>
+      <circle cx="70" cy="148" r="7" fill="#1D4ED8"/>
+    
+</svg>

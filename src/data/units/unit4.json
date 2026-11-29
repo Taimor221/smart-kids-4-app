@@ -1,0 +1,13 @@
+{
+  "id": "unit-4",
+  "number": 4,
+  "titleEn": "Sports",
+  "titleAr": "الرياضات",
+  "subtitleAr": "التعبير عن القدرة والرياضات المفضلة",
+  "status": "coming_soon",
+  "syllabusPreview": {
+    "vocabs": ["baseball", "basketball", "ice skating", "skiing", "soccer", "swimming"],
+    "grammar": "Ability (can / can't)",
+    "reading": "The Crow and the Pitcher"
+  }
+}
