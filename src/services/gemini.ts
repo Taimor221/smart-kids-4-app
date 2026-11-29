@@ -3,10 +3,11 @@ import { getStoredApiKey } from './storage';
 const MODEL_CHAIN = [
   'gemini-2.5-flash',
   'gemini-2.5-pro',
-  'gemini-2.0-flash',
+  'gemini-2.5-flash-lite',
 ] as const;
 
-const BASE_ENDPOINT = 'https://generativelanguage.googleapis.com/v1beta/models';
+const GEMINI_DEV_ENDPOINT = 'https://generativelanguage.googleapis.com/v1beta/models';
+const VERTEX_EXPRESS_ENDPOINT = 'https://aiplatform.googleapis.com/v1/publishers/google/models';
 
 export const TUTOR_SYSTEM_PROMPT = `أنتِ زميلة دراسة ومعلمة لغة إنجليزية عملية وهادئة لمنهج Smart Kids 4 (الصف الرابع الابتدائي).
 التعليمات الصارمة:
@@ -30,6 +31,47 @@ interface GeminiPart {
   };
 }
 
+function buildRequestConfig(model: string, apiKey: string): {
+  url: string;
+  headers: Record<string, string>;
+} {
+  if (apiKey.startsWith('AQ.')) {
+    return {
+      url: `${VERTEX_EXPRESS_ENDPOINT}/${model}:generateContent?key=${encodeURIComponent(apiKey)}`,
+      headers: {
+        'Content-Type': 'application/json',
+      },
+    };
+  }
+
+  // Standard Gemini Developer API key (AIza... or default)
+  return {
+    url: `${GEMINI_DEV_ENDPOINT}/${model}:generateContent`,
+    headers: {
+      'Content-Type': 'application/json',
+      'x-goog-api-key': apiKey,
+    },
+  };
+}
+
+async function extractServerError(response: Response): Promise<string> {
+  const status = response.status;
+  const rawText = await response.text().catch(() => '');
+  let message = response.statusText || 'Unknown error';
+
+  if (rawText) {
+    try {
+      const parsed = JSON.parse(rawText);
+      const errMsg = parsed?.error?.message ?? parsed?.[0]?.error?.message;
+      message = typeof errMsg === 'string' && errMsg.trim() ? errMsg.trim() : rawText.slice(0, 240);
+    } catch {
+      message = rawText.slice(0, 240);
+    }
+  }
+
+  return `${status}: ${message}`;
+}
+
 async function callGeminiWithFallback(
   parts: GeminiPart[],
   apiKeyOverride?: string
@@ -42,14 +84,11 @@ async function callGeminiWithFallback(
   let lastError = 'تعذر الاتصال بخدمة المساعد الذكي.';
 
   for (const model of MODEL_CHAIN) {
-    const url = `${BASE_ENDPOINT}/${model}:generateContent`;
+    const { url, headers } = buildRequestConfig(model, apiKey);
     try {
       const response = await fetch(url, {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'x-goog-api-key': apiKey,
-        },
+        headers,
         body: JSON.stringify({
           systemInstruction: {
             parts: [{ text: TUTOR_SYSTEM_PROMPT }],
@@ -67,18 +106,20 @@ async function callGeminiWithFallback(
         }),
       });
 
-      if (response.status === 503 || response.status === 404 || response.status === 429) {
-        lastError = `النموذج ${model} غير متاح حالياً (${response.status})، جارٍ المحاولة بالنموذج البديل.`;
-        continue;
-      }
-
-      if (response.status === 400 || response.status === 401 || response.status === 403) {
-        throw new Error('INVALID_API_KEY');
-      }
-
       if (!response.ok) {
-        const errBody = await response.text().catch(() => '');
-        lastError = `خطأ في الخادم (${response.status}): ${errBody.slice(0, 120)}`;
+        const serverErr = await extractServerError(response);
+        lastError = `[${model}] ${serverErr}`;
+
+        // Retry next model on availability / quota / not-found errors
+        if (response.status === 503 || response.status === 404 || response.status === 429) {
+          continue;
+        }
+
+        // Stop immediately on auth / client errors while preserving exact status + error.message
+        if (response.status === 400 || response.status === 401 || response.status === 403) {
+          throw new Error(lastError);
+        }
+
         continue;
       }
 
@@ -92,9 +133,9 @@ async function callGeminiWithFallback(
       if (text) {
         return { text, modelUsed: model };
       }
-      lastError = 'لم يرجع النموذج إجابة نصية واضحة.';
+      lastError = `[${model}] لم يرجع النموذج إجابة نصية واضحة.`;
     } catch (err) {
-      if (err instanceof Error && err.message === 'INVALID_API_KEY') {
+      if (err instanceof Error && err.message.startsWith(`[${model}] `)) {
         throw err;
       }
       lastError = err instanceof Error ? err.message : 'تعذر الاتصال بالشبكة.';
