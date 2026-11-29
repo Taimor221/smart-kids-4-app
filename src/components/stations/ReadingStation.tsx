@@ -50,17 +50,22 @@ export function ReadingStation({
   const isMoralStep = step === sentences.length;
   const currentSentence = !isMoralStep ? sentences[step] : null;
 
-  const handlePlaySentence = (text: string) => {
+  const handlePlaySentence = async (text: string) => {
     setIsSpeaking(true);
     setPopCount((c) => c + 1);
-    speakText(text, {
-      rate: speechRate,
-      onWordIndex: (idx) => setActiveWordIndex(idx),
-      onEnd: () => {
-        setIsSpeaking(false);
-        setActiveWordIndex(-1);
-      },
-    });
+    try {
+      await speakText(text, {
+        rate: speechRate,
+        onWordIndex: (idx) => setActiveWordIndex(idx),
+        onEnd: () => {
+          setIsSpeaking(false);
+          setActiveWordIndex(-1);
+        },
+      });
+    } finally {
+      setIsSpeaking(false);
+      setActiveWordIndex(-1);
+    }
   };
 
   const handleWordTap = (clean: string, raw: string) => {
@@ -121,9 +126,8 @@ export function ReadingStation({
 
           <button
             type="button"
-            onClick={() => handlePlaySentence(moralEn)}
-            disabled={isSpeaking}
-            className="w-full py-3.5 rounded-2xl bg-[#CCFBF1] hover:bg-[#99F6E4] text-[#115E59] font-bold text-base inline-flex items-center justify-center gap-2 transition"
+            onClick={() => void handlePlaySentence(moralEn)}
+            className="w-full py-3.5 rounded-2xl bg-[#CCFBF1] hover:bg-[#99F6E4] text-[#115E59] font-bold text-base inline-flex items-center justify-center gap-2 transition cursor-pointer"
           >
             <Volume2 className="w-5 h-5" />
             <span>استمعي للعِبرة</span>
@@ -210,9 +214,12 @@ export function ReadingStation({
         <div className="flex items-center gap-3">
           <button
             type="button"
-            onClick={() => handlePlaySentence(currentSentence.textEn)}
-            disabled={isSpeaking}
-            className="flex-1 py-3.5 px-4 rounded-2xl bg-[#CCFBF1] hover:bg-[#99F6E4] text-[#115E59] font-bold text-base inline-flex items-center justify-center gap-2 transition disabled:opacity-70"
+            onClick={() => void handlePlaySentence(currentSentence.textEn)}
+            className={`flex-1 py-3.5 px-4 rounded-2xl font-bold text-base inline-flex items-center justify-center gap-2 transition cursor-pointer ${
+              isSpeaking
+                ? 'bg-[#99F6E4] text-[#0F766E]'
+                : 'bg-[#CCFBF1] hover:bg-[#99F6E4] text-[#115E59]'
+            }`}
           >
             <Volume2 className="w-5 h-5" />
             <span>قراءة الجملة</span>
@@ -222,6 +229,7 @@ export function ReadingStation({
             type="button"
             onClick={() => {
               stopSpeaking();
+              setIsSpeaking(false);
               setActiveWordIndex(-1);
               setSelectedWord(null);
               setStep((s) => s + 1);

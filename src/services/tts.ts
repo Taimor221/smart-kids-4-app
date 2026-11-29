@@ -31,7 +31,13 @@ export function stopSpeaking(): void {
   clearTimers();
 
   if (Capacitor.isNativePlatform()) {
-    void TextToSpeech.stop().catch(() => {});
+    void (async () => {
+      try {
+        await TextToSpeech.stop();
+      } catch {
+        // Ignore if no speech is active on Android
+      }
+    })();
     return;
   }
 
@@ -102,7 +108,13 @@ async function speakNative(
   options: SpeakOptions
 ): Promise<void> {
   try {
-    await TextToSpeech.stop().catch(() => {});
+    // Safely stop any ongoing native utterance without blocking speak() if idle
+    try {
+      await TextToSpeech.stop();
+    } catch {
+      // Ignore Android stop errors when no utterance is currently playing
+    }
+
     if (seq !== speechSeq) return;
 
     if (options.onWordIndex && tokens.length > 0) {
@@ -119,18 +131,21 @@ async function speakNative(
       category: 'ambient',
     });
   } catch {
-    // Ignore native TTS interruption or playback errors gracefully
+    // Ignore native TTS playback/interruption errors gracefully
   } finally {
     if (seq === speechSeq) {
       clearTimers();
       options.onWordIndex?.(-1);
-      options.onEnd?.();
     }
+    // Always invoke onEnd so callers can reliably clear loading/speaking flags
+    options.onEnd?.();
   }
 }
 
-export function speakText(text: string, options: SpeakOptions = {}): void {
-  stopSpeaking();
+export function speakText(text: string, options: SpeakOptions = {}): Promise<void> {
+  // Advance sequence & clear pending timers cleanly without firing a racing unawaited native stop
+  speechSeq += 1;
+  clearTimers();
   const seq = speechSeq;
 
   const rate: SpeechRate = options.rate ?? 1.0;
@@ -138,69 +153,81 @@ export function speakText(text: string, options: SpeakOptions = {}): void {
   const tokens = tokenizeWords(text);
 
   if (Capacitor.isNativePlatform()) {
-    void speakNative(text, lang, rate, tokens, seq, options);
-    return;
+    return speakNative(text, lang, rate, tokens, seq, options);
   }
 
-  if (typeof window === 'undefined' || !('speechSynthesis' in window)) {
-    options.onEnd?.();
-    return;
-  }
+  return new Promise<void>((resolve) => {
+    let settled = false;
+    const finish = () => {
+      if (settled) return;
+      settled = true;
+      if (seq === speechSeq) {
+        clearTimers();
+        options.onWordIndex?.(-1);
+      }
+      options.onEnd?.();
+      resolve();
+    };
 
-  const utterance = new SpeechSynthesisUtterance(text);
-  utterance.lang = lang;
-  utterance.rate = rate;
-  utterance.pitch = 1.0;
+    if (typeof window === 'undefined' || !('speechSynthesis' in window)) {
+      finish();
+      return;
+    }
 
-  const voice = pickEnglishVoice();
-  if (voice) {
-    utterance.voice = voice;
-  }
+    try {
+      window.speechSynthesis.cancel();
+    } catch {
+      // Ignore cancel errors
+    }
 
-  let nativeBoundaryFired = false;
+    const utterance = new SpeechSynthesisUtterance(text);
+    utterance.lang = lang;
+    utterance.rate = rate;
+    utterance.pitch = 1.0;
 
-  utterance.onstart = () => {
-    if (seq !== speechSeq) return;
-    if (options.onWordIndex && tokens.length > 0) {
-      options.onWordIndex(0);
-      scheduleFallbackKaraoke(
-        tokens,
-        rate,
-        seq,
-        options.onWordIndex,
-        () => nativeBoundaryFired
+    const voice = pickEnglishVoice();
+    if (voice) {
+      utterance.voice = voice;
+    }
+
+    let nativeBoundaryFired = false;
+
+    utterance.onstart = () => {
+      if (seq !== speechSeq) return;
+      if (options.onWordIndex && tokens.length > 0) {
+        options.onWordIndex(0);
+        scheduleFallbackKaraoke(
+          tokens,
+          rate,
+          seq,
+          options.onWordIndex,
+          () => nativeBoundaryFired
+        );
+      }
+    };
+
+    utterance.onboundary = (event) => {
+      if (seq !== speechSeq || !options.onWordIndex || event.name !== 'word') return;
+      nativeBoundaryFired = true;
+      clearTimers();
+      const charIndex = event.charIndex;
+      const foundIdx = tokens.findIndex(
+        (tok) => charIndex >= tok.start && charIndex < tok.end + 1
       );
+      if (foundIdx !== -1) {
+        options.onWordIndex(foundIdx);
+      }
+    };
+
+    utterance.onend = () => finish();
+    utterance.onerror = () => finish();
+
+    try {
+      window.speechSynthesis.speak(utterance);
+    } catch {
+      finish();
     }
-  };
-
-  utterance.onboundary = (event) => {
-    if (seq !== speechSeq || !options.onWordIndex || event.name !== 'word') return;
-    nativeBoundaryFired = true;
-    clearTimers();
-    const charIndex = event.charIndex;
-    const foundIdx = tokens.findIndex(
-      (tok) => charIndex >= tok.start && charIndex < tok.end + 1
-    );
-    if (foundIdx !== -1) {
-      options.onWordIndex(foundIdx);
-    }
-  };
-
-  utterance.onend = () => {
-    if (seq !== speechSeq) return;
-    clearTimers();
-    options.onWordIndex?.(-1);
-    options.onEnd?.();
-  };
-
-  utterance.onerror = () => {
-    if (seq !== speechSeq) return;
-    clearTimers();
-    options.onWordIndex?.(-1);
-    options.onEnd?.();
-  };
-
-  window.speechSynthesis.speak(utterance);
+  });
 }
 
 async function speakPhonicsBlendNative(
@@ -212,7 +239,11 @@ async function speakPhonicsBlendNative(
   onStep?: (step: 'onset' | 'rime' | 'word' | 'idle') => void
 ): Promise<void> {
   try {
-    await TextToSpeech.stop().catch(() => {});
+    try {
+      await TextToSpeech.stop();
+    } catch {
+      // Ignore if idle
+    }
     if (seq !== speechSeq) return;
 
     onStep?.('onset');
@@ -271,7 +302,8 @@ export function speakPhonicsBlend(
   rate: SpeechRate,
   onStep?: (step: 'onset' | 'rime' | 'word' | 'idle') => void
 ): void {
-  stopSpeaking();
+  speechSeq += 1;
+  clearTimers();
   const seq = speechSeq;
 
   if (Capacitor.isNativePlatform()) {
@@ -280,6 +312,12 @@ export function speakPhonicsBlend(
   }
 
   if (typeof window === 'undefined' || !('speechSynthesis' in window)) return;
+
+  try {
+    window.speechSynthesis.cancel();
+  } catch {
+    // Ignore
+  }
 
   const voice = pickEnglishVoice();
 

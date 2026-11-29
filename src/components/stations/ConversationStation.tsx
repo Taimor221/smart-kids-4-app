@@ -1,4 +1,4 @@
-import { useState, useEffect, useMemo } from 'react';
+import { useState, useEffect, useMemo, useRef } from 'react';
 import { Volume2, Users, ArrowLeft, Repeat, Eye, EyeOff } from 'lucide-react';
 import type { ConversationLine } from '../../types/curriculum';
 import type { SpeechRate } from '../../services/storage';
@@ -48,30 +48,46 @@ export function ConversationStation({
   const [isSpeaking, setIsSpeaking] = useState(false);
   const [popCount, setPopCount] = useState(0);
   const [finished, setFinished] = useState(false);
+  const playSeqRef = useRef(0);
 
   const isRoleplay = step === lines.length;
   const activeLine = isRoleplay ? lines[roleplayIndex] : lines[step];
 
   useEffect(() => () => stopSpeaking(), []);
 
-  const playLine = (text: string) => {
+  const playLine = async (text: string) => {
+    if (!text) return;
+    const mySeq = ++playSeqRef.current;
     setIsSpeaking(true);
     setPopCount((c) => c + 1);
-    speakText(text, {
-      rate: speechRate,
-      onWordIndex: (idx) => setActiveWordIndex(idx),
-      onEnd: () => {
+    try {
+      await speakText(text, {
+        rate: speechRate,
+        onWordIndex: (idx) => {
+          if (playSeqRef.current === mySeq) {
+            setActiveWordIndex(idx);
+          }
+        },
+        onEnd: () => {
+          if (playSeqRef.current === mySeq) {
+            setIsSpeaking(false);
+            setActiveWordIndex(-1);
+          }
+        },
+      });
+    } finally {
+      if (playSeqRef.current === mySeq) {
         setIsSpeaking(false);
         setActiveWordIndex(-1);
-      },
-    });
+      }
+    }
   };
 
   useEffect(() => {
     if (!isRoleplay || finished || !activeLine) return;
     if (activeLine.speaker !== userSpeaker) {
       const t = window.setTimeout(() => {
-        playLine(activeLine.textEn);
+        void playLine(activeLine.textEn);
       }, 300);
       return () => window.clearTimeout(t);
     }
@@ -79,14 +95,18 @@ export function ConversationStation({
   }, [isRoleplay, roleplayIndex, userSpeaker, finished]);
 
   const handleNextListen = () => {
+    playSeqRef.current += 1;
     stopSpeaking();
+    setIsSpeaking(false);
     setActiveWordIndex(-1);
     setShowArabic(false);
     setStep((s) => s + 1);
   };
 
   const handleNextRoleplay = () => {
+    playSeqRef.current += 1;
     stopSpeaking();
+    setIsSpeaking(false);
     setActiveWordIndex(-1);
     if (roleplayIndex + 1 >= lines.length) {
       setFinished(true);
@@ -98,7 +118,10 @@ export function ConversationStation({
 
   const swapSpeaker = () => {
     if (speakers.length < 2) return;
+    playSeqRef.current += 1;
     stopSpeaking();
+    setIsSpeaking(false);
+    setActiveWordIndex(-1);
     const other = speakers.find((s) => s.speaker !== userSpeaker) ?? speakers[0];
     setUserSpeaker(other.speaker);
     setRoleplayIndex(0);
@@ -195,12 +218,15 @@ export function ConversationStation({
           )}
         </div>
 
-        <div className="flex flex-wrap items-center gap-3">
+        <div className="flex flex-wrap items-center gap-3 relative z-10">
           <button
             type="button"
-            onClick={() => playLine(activeLine.textEn)}
-            disabled={isSpeaking}
-            className="flex-1 min-w-[160px] py-3.5 px-5 rounded-2xl bg-[#CCFBF1] hover:bg-[#99F6E4] text-[#115E59] font-bold text-base inline-flex items-center justify-center gap-2 transition active:scale-[0.99] disabled:opacity-70"
+            onClick={() => void playLine(activeLine.textEn)}
+            className={`flex-1 min-w-[160px] py-3.5 px-5 rounded-2xl font-bold text-base inline-flex items-center justify-center gap-2 transition active:scale-[0.99] cursor-pointer ${
+              isSpeaking
+                ? 'bg-[#99F6E4] text-[#0F766E]'
+                : 'bg-[#CCFBF1] hover:bg-[#99F6E4] text-[#115E59]'
+            }`}
           >
             <Volume2 className="w-5 h-5" />
             <span>{isUserTurn ? 'اسمعي النطق للمساعدة' : 'استمعي للجملة'}</span>
