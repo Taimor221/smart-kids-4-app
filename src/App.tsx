@@ -14,6 +14,8 @@ import {
   ArrowRight,
   Lock,
   ArrowLeft,
+  Target,
+  FileCheck2,
 } from 'lucide-react';
 import { ALL_UNITS, getUnitById } from './data/units';
 import type { StationId, UnitData } from './types/curriculum';
@@ -36,6 +38,8 @@ import { ReadingStation } from './components/stations/ReadingStation';
 import { ReviewStation } from './components/stations/ReviewStation';
 import { SettingsModal } from './components/SettingsModal';
 import { CameraTutorModal } from './components/CameraTutorModal';
+import { WordSprintStation } from './components/exam/WordSprintStation';
+import { MidtermExamStation } from './components/exam/MidtermExamStation';
 
 interface StationMeta {
   id: StationId;
@@ -126,6 +130,7 @@ function buildStationsForUnit(unit: UnitData): StationMeta[] {
 export default function App() {
   const [selectedUnitId, setSelectedUnitId] = useState<string | null>(null);
   const [activeStation, setActiveStation] = useState<StationId | null>(null);
+  const [examMode, setExamMode] = useState<'word_sprint' | 'midterm' | null>(null);
   const [speechRate, setSpeechRate] = useState<SpeechRate>(() => getStoredSpeechRate());
   const [progress, setProgress] = useState<ProgressMap>(() => getProgressMap());
   const [settingsOpen, setSettingsOpen] = useState(false);
@@ -155,7 +160,29 @@ export default function App() {
   const exitStation = () => {
     stopSpeaking();
     setActiveStation(null);
+    setExamMode(null);
   };
+
+  // --- SINGLE-FOCUS EXAM PREP VIEW (all menus/sidebars hidden) ---
+  if (examMode === 'word_sprint') {
+    return (
+      <WordSprintStation
+        speechRate={speechRate}
+        onToggleRate={toggleSpeechRate}
+        onExit={exitStation}
+      />
+    );
+  }
+
+  if (examMode === 'midterm') {
+    return (
+      <MidtermExamStation
+        speechRate={speechRate}
+        onToggleRate={toggleSpeechRate}
+        onExit={exitStation}
+      />
+    );
+  }
 
   // --- SINGLE-FOCUS STATION VIEW (all menus/sidebars hidden) ---
   if (selectedUnit && activeStation) {
@@ -335,6 +362,86 @@ export default function App() {
       <main className="flex-1 w-full max-w-3xl mx-auto px-4 py-6 pb-20 space-y-6">
         {!selectedUnit ? (
           <>
+            {/* Exam Prep Section: Units 1 to 3 (Pinned at top of Home screen) */}
+            <section className="bg-white border-2 border-[#0F766E]/30 rounded-3xl p-5 sm:p-6 space-y-4 shadow-xs">
+              <div className="space-y-1">
+                <span className="inline-block text-xs font-bold px-3 py-1 rounded-full bg-[#CCFBF1] text-[#115E59]">
+                  الاستعداد للاختبار (الوحدات 1 إلى 3)
+                </span>
+                <h2 className="text-xl font-bold text-[#1F2937]">
+                  تدريب مركّز للاختبار النصفي
+                </h2>
+                <p className="text-xs sm:text-sm text-[#4B5563] leading-relaxed">
+                  يغطي المنهج من بداية الوحدة الأولى حتى نهاية درس صفات الملكية (Possessive Adjectives) في الوحدة الثالثة، بهدوء ودون مؤقتات.
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                {/* Word Sprint Card */}
+                <button
+                  type="button"
+                  onClick={() => setExamMode('word_sprint')}
+                  className="text-right p-5 rounded-2xl bg-[#F0FDFA] border-2 border-[#0F766E]/35 hover:border-[#0F766E] transition flex flex-col justify-between gap-4 active:scale-[0.99] cursor-pointer"
+                >
+                  <div className="space-y-2.5">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="w-10 h-10 rounded-xl bg-[#0F766E] text-white flex items-center justify-center shrink-0">
+                        <Target className="w-5 h-5" />
+                      </span>
+                      <span className="font-en text-xs font-bold px-2.5 py-1 rounded-lg bg-white text-[#0F766E] border border-[#99F6E4]">
+                        Word Sprint
+                      </span>
+                    </div>
+                    <div>
+                      <h3 className="text-base font-bold text-[#1F2937]">
+                        معسكر حفظ الكلمات الـ 10
+                      </h3>
+                      <p className="text-xs text-[#4B5563] leading-relaxed mt-1">
+                        3 خطوات قصيرة (استماع ← تركيب حروف ← كتابة) للكلمات الأساسية:
+                      </p>
+                      <p className="font-en text-[11px] font-semibold text-[#0F766E] mt-1.5 leading-relaxed">
+                        work, mop, care, brush, feed, sweep, cook, doctors, singers, policeman
+                      </p>
+                    </div>
+                  </div>
+                  <div className="flex items-center justify-end gap-1 text-xs font-bold text-[#0F766E]">
+                    <span>بدء المعسكر</span>
+                    <ArrowLeft className="w-3.5 h-3.5" />
+                  </div>
+                </button>
+
+                {/* Midterm Exam Simulator Card */}
+                <button
+                  type="button"
+                  onClick={() => setExamMode('midterm')}
+                  className="text-right p-5 rounded-2xl bg-[#FAF9F6] border-2 border-[#E5E2DC] hover:border-[#0F766E] transition flex flex-col justify-between gap-4 active:scale-[0.99] cursor-pointer"
+                >
+                  <div className="space-y-2.5">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="w-10 h-10 rounded-xl bg-[#1F2937] text-white flex items-center justify-center shrink-0">
+                        <FileCheck2 className="w-5 h-5" />
+                      </span>
+                      <span className="font-en text-xs font-bold px-2.5 py-1 rounded-lg bg-white text-[#374151] border border-[#E5E2DC]">
+                        6 Rounds
+                      </span>
+                    </div>
+                    <div>
+                      <h3 className="text-base font-bold text-[#1F2937]">
+                        الاختبار الشامل: الوحدات 1–3
+                      </h3>
+                      <p className="text-xs text-[#4B5563] leading-relaxed mt-1">
+                        6 جولات قصيرة (توصيل، كتابة، اختصارات، نفي، صفات الملكية، ترتيب الجمل) مع تقرير ومراجعة الأخطاء فقط.
+                      </p>
+                    </div>
+                  </div>
+                  <div className="flex items-center justify-end gap-1 text-xs font-bold text-[#0F766E]">
+                    <span>بدء الاختبار الشامل</span>
+                    <ArrowLeft className="w-3.5 h-3.5" />
+                  </div>
+                </button>
+              </div>
+            </section>
+
             <section className="bg-white border border-[#E5E2DC] rounded-3xl p-6 space-y-2">
               <h2 className="text-xl font-bold text-[#1F2937]">خطة المنهج الدراسي الكاملة</h2>
               <p className="text-sm text-[#4B5563] leading-relaxed">
